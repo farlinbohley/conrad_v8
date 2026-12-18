@@ -6,7 +6,7 @@ const labels=new Map([
   ['No port selected.','还没选择串口。请确认使用数据线并选择新出现的设备。'],
   ['Checking the chip and flash size…','正在核对芯片和闪存容量，请稍候。'],
   ['Stopped. This board does not report an ESP32-S3.','已停止。没有检测到 ESP32-S3，请核对型号和串口。'],
-  ['Stopped. This board is locked.','已停止。此设备已锁定，请联系板卡供应商。'],
+  ['Stopped. This board is locked.','已停止。此设备已锁定，无法写入。'],
   ['Stopped. Use a dedicated, unprotected development board.','已停止。无法确认设备安全配置，请使用未启用加密或安全启动的专用开发板。'],
   ['Stopped. Could not confirm 16 MB of flash.','已停止。未确认有 16 MB 闪存，请核对型号。'],
   ['ESP32-S3 and 16 MB confirmed. Verify the board label and 8 MB OPI PSRAM before installing.','已检测到 ESP32-S3 和 16 MB 闪存。请再核对板上 4.3B 型号及 8 MB OPI PSRAM。'],

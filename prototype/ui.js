@@ -160,16 +160,15 @@ function stats(){
   put('caveat',r.alerts+' follow-ups for '+r.n+' scored visits. '+(interval?'95% '+(group==='james_test'?'station':'watershed')+' bootstrap interval for recall '+pct(interval.lo95)+' to '+pct(interval.hi95)+'. ':'')+
     (james?'Very few sites. Includes public records from both the archive and A.':group==='james_test'?'Public agency records paired by time, not partner results.':'No physical accuracy or safety claim.'));
 }
-function budgets(){
-  const pick=$('budgetSet').value,w=$('budgetRain').value,band=$('budgetBand').value;
+function compareSensors(){
+  const pick=$('sensorSet').value,w=$('sensorRain').value,band=$('sensorBand').value;
   const riv=pick==='rivanna',cohort=riv?'james_test':pick;
   $('route').querySelector('[value=known]').disabled=riv;
   if(riv&&$('route').value==='known')$('route').value='auto';
   const route=$('route').value;
   const scope=riv?'rivanna':route==='known'?'known':'all';
   const frames=results.sensors.filter(r=>r.cohort===cohort&&r.weather===w&&r.band===band&&r.scope===scope);
-  const costs=['<500 target*','721–921','731–931','991–1,191','991–1,191','Existing data'];
-  const body=$('budgetRows');body.replaceChildren();
+  const body=$('sensorRows');body.replaceChildren();
   const mode=['temp','ph','ec','full'].map(id=>route==='none'?id:'auto_'+id);
   if(route==='none')mode.push('map');
   if(route==='known')mode.unshift('s_baseline');
@@ -178,7 +177,7 @@ function budgets(){
     const k=['temp','ph','ec','full','map','s_baseline'].indexOf(id.replace('auto_',''));
     const tr=document.createElement('tr');
     if(k===3)tr.className='picked';
-    for(const [col,data] of [probeNames[k],costs[k],pct(r.accuracy),pct(r.recall),pct(r.precision),r.fn,r.fp].entries()){
+    for(const [col,data] of [probeNames[k],pct(r.accuracy),pct(r.recall),pct(r.precision),r.fn,r.fp].entries()){
       const cell=document.createElement(col?'td':'th');cell.textContent=data;tr.append(cell);
     }
     body.append(tr);
@@ -187,7 +186,7 @@ function budgets(){
   const note=route==='none'?'The final row adds coordinates for comparison. The first four use no location.':
     route==='known'?'The baseline uses earlier results, date, time, coordinates and any supplied rain. It is a research control only.':
     a.profiled+' had station history. Other visits used coordinates for the combination probe and no location for reduced probe sets.';
-  put('priceNote','*Under ¥500 is an unconfirmed goal for a temperature demonstration. Each row uses the same '+num(+a.n)+' in-range visits at simulated register precision, including '+a.positives+' elevated results. '+note+' With rain on, only records with complete weather are scored.');
+  put('sensorNote','Each row uses the same '+num(+a.n)+' in-range visits at simulated register precision, including '+a.positives+' elevated results. '+note+' With rain on, only records with complete weather are scored.');
 }
 function directory(){
   const q=$('directory').value.trim().toUpperCase();
@@ -234,7 +233,7 @@ function go(next){
     }else if(replay)search();else manual();
     viewBefore=section;
   }
-  if(section==='proof'){stats();budgets()}
+  if(section==='proof'){stats();compareSensors()}
   if(section==='kit')directory();
   window.scrollTo(0,0);
 }
@@ -254,7 +253,7 @@ $('measures').addEventListener('input',e=>{
   display();
 });
 for(const id of ['group','subset','sensitive'])$(id).onchange=stats;
-for(const id of ['budgetSet','budgetRain','budgetBand','route'])$(id).onchange=budgets;
+for(const id of ['sensorSet','sensorRain','sensorBand','route'])$(id).onchange=compareSensors;
 $('directory').oninput=directory;
 $('jump').onclick=()=>$('result').scrollIntoView({block:'start'});
 $('james').onclick=()=>{go('replay');fill('set','rivanna');fill('find','');search()};

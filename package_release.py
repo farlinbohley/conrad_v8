@@ -9,7 +9,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parent
 BASE=ROOT.parent
-PAGES={'Guide.html','Markets.html','Model.html','Pilot.html','Regional.html','Sources.html','Taobao.html','USB.html'}
+PAGES={'Guide.html','Model.html','Pilot.html','Regional.html','Sources.html','USB.html'}
 NOTES={'README.md','Model.md','SOURCES.md','verify.py'}
 TESTS={'native.py','mock_hal.h','board.cpp','screen.cpp','probe.cpp','merge.cjs','field.cjs'}
 ROOT_CODE={'field_model.py','context_model.py','enhance.py','evaluate.py','field_extension.py','field_release.py','freeze.py',
@@ -21,7 +21,6 @@ def include(rel,full):
     if ext in ('.log','.part','.pyc','.url','.bak'):return False
     if len(parts)==1:return f in PAGES|NOTES or (full and f in ROOT_CODE)
     d=parts[0]
-    if d=='output':return str(rel) in ['output/pdf/Markets.pdf','output/pdf/Shenzhen.pdf']
     if d=='hardware':return ext in {'.ino','.cpp','.h','.txt','.py'}
     if d in {'licenses','installer','firmware'}:return ext in {'.txt','.zip','.bin','.json','.js','.py','.html'}
     if d=='docs':return (ext=='.png' and f!='lab-2.png') or (full and ext in {'.py','.cjs','.js','.html'})

@@ -1,4 +1,4 @@
-"""Station-aware price comparison, same raw quality filters and device resolution throughout."""
+"""Compare sensor inputs with the same quality filters and device resolution at each station."""
 from pathlib import Path
 import sys,json
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -89,7 +89,7 @@ def run():
                         stats=counts(rows.high,vals,0)
                         summary.append(dict(**group,model=m,sites=rows.site_id.nunique(),profiled=int(rows.profile.sum()),**stats))
                         if tag=='james_test' and m=='auto_full' and scope in ['all','known','rivanna','unknown']:
-                            # This is one targeted market. Cluster by station for this descriptive interval.
+                            # Cluster the James River observations by station for this descriptive interval.
                             ci=grouped_ci(dict(**group,model=m,cluster='station'),rows.assign(huc8=rows.site_id,pred=vals.ge(0)))
                             intervals.extend(ci)
                     if scope in ['all','known','rivanna','rivanna_known']:

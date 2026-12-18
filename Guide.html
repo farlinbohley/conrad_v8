@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: file:; base-uri 'none'; form-action 'none'">
-<title>Conrad Field · From the box to the first saved reading</title>
+<title>Conrad Field · Device setup and first reading</title>
 <style>
 :root{--sea:#006c63;--ink:#123440;--text:#3e5964;--dim:#495f69;--mint:#ddf3ed;--edge:#cededf;--cloud:#f0f5f5;--amber:#ffbe63;font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--cloud);font-variant-numeric:tabular-nums;scroll-padding-top:18px}
 *{box-sizing:border-box}body,h1,h2,h3,figure,p,ol,ul{margin:0}main{max-width:1100px;padding:24px 23px 60px;margin:auto}
@@ -52,39 +52,33 @@ footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;bo
 @media(max-width:605px){main{padding:18px 12px 34px}header,section{padding:21px 17px}.split{flex-direction:column;gap:15px}table{font-size:13.3px}td,th{padding:8px 6px}.logo{width:100%;justify-content:flex-start}nav{gap:9px 14px}nav a{font-size:13.5px}li{padding-left:0}.actions{gap:13px}header img{max-width:100%}}
 @media print{body,:root{background:white;font-size:11pt}aside,nav,.actions,button{display:none}main{padding:0}.grid{display:block}section,header{break-before:page;border:0;padding:12px 0;margin:0}header{break-before:auto}.top{display:block}header,header p,header .over,header h1{background:white;color:var(--ink)}header img{width:85%;margin-top:24px}figure,.note,.warn,.check,details,tr{break-inside:avoid}h2,h3{break-after:avoid}figure img{max-width:480px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head>
-<body><main>
-<nav><span class="logo"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 9L13 4L28 11L37 6M3 21L13 16L28 23L37 18"/></svg>Conrad Field</span><a href="../Conrad%20V8.html">Demo</a><a href="Taobao.html">Taobao list</a><a href="USB.html">USB setup</a><a href="Markets.html">Markets</a><a href="Regional.html">Regional test</a></nav>
+<body><main id="top">
+<nav><span class="logo"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 9L13 4L28 11L37 6M3 21L13 16L28 23L37 18"/></svg>Conrad Field</span><a href="../Conrad%20V8.html">Demo</a><a href="USB.html">USB setup</a><a href="Pilot.html">Visit log</a><a href="Regional.html">Regional test</a></nav>
 <header class="top">
 <div><div class="over">Build guide　 /　 V8.1</div>
-<h1>From the box to your first saved reading</h1>
+<h1>Set up the device and save a reading</h1>
 <p>Use a single RS485 water probe and a touchscreen. Once programmed, the display reads the probe, runs the model and stores the log without Wi-Fi, a phone or a laptop.</p>
-<div class="actions"><a class="button" href="../Conrad%20V8.html">Try it without parts ↗</a><a href="#order">Start building ↓</a></div></div>
+<div class="actions"><a class="button" href="../Conrad%20V8.html">Try the demo ↗</a><a href="#compatibility">Check compatibility ↓</a></div></div>
 <img src="docs/tagged.png" alt="Software rendering of the Live screen in readings-only mode with a local tag">
 </header>
 <div class="grid">
 <aside><div class="over">On this page</div>
-<a href="#order">01　Check the parts</a><a href="#flash">02　Install and replay</a><a href="#wire">03　Connect the probe</a><a href="#check">04　Verify readings</a><a href="#place">05　Set the context</a><a href="#save">06　Save and export</a><a href="#region">07　Test a new region</a><a href="#help">08　Troubleshoot</a>
+<a href="#compatibility">01　Check compatibility</a><a href="#flash">02　Install and replay</a><a href="#wire">03　Connect the probe</a><a href="#check">04　Verify readings</a><a href="#place">05　Set the context</a><a href="#save">06　Save and export</a><a href="#region">07　Test a new region</a><a href="#help">08　Troubleshoot</a>
 <div class="box"><strong id="status" role="status">0 of 6 checks</strong><progress id="bar" max="6" value="0" aria-label="Bench checks complete"></progress><p id="storage">Tick each step as you go. These are your own checks.</p></div></aside>
 <div>
-<section id="order">
-<div class="over">01　/　Before ordering</div><h2>Match the exact versions</h2>
-<p><strong>For Shenzhen, start with the combination kit.</strong> Budget about ¥991–1,191 plus shipping and assembly. The lower-cost pH and temperature option is about ¥721–921. These estimates use mainland reference prices and an accessory allowance. Confirm the total and delivery date on Taobao.</p>
-<div class="actions"><a class="button" href="Taobao.html">Chinese seller messages ↗</a><a href="output/pdf/Shenzhen.pdf">中文采购与接线图 ↓</a></div>
-<table><thead><tr><th>Item</th><th>Required configuration</th></tr></thead><tbody>
-<tr><td>Touchscreen</td><td>Waveshare 微雪 <b>ESP32-S3-Touch-LCD-4.3B-BOX</b> 28141, or the bare 4.3B 27848. Look for 800 × 480, N16R8, RS485 A/B, 7–36 V DC and matching terminal plugs. Other 4.3-inch variants can have different wiring.</td></tr>
-<tr><td>Combo probe</td><td>Renke 建大仁科 <b>RS-PHEC5-N01-3</b>, freshwater K=1, RS485 Modbus RTU. Ask the seller to confirm temperature, pH and conductivity corrected to 25 °C (EC25), 1–2,000 µS/cm. Request the register table and the serial settings below.</td></tr>
-<tr><td>Power and cables</td><td>Enclosed protected, fixed 12 V DC supply rated for at least 2 A, with a switch and matching charger. Confirm it stays on at low loads. Ask a technician for a fused, insulated two-way harness with matching plugs, a dry junction box and strain relief. Add a USB-C data cable.</td></tr>
-<tr><td>Checks and care</td><td>Ask what comes in the box. Order compatible ready-made pH and EC check standards, correct electrode storage solution, rinse water and separate cups as needed. Ask a teacher for a reference thermometer.</td></tr>
-</tbody></table>
+<section id="compatibility">
+<div class="over">01　/　Compatibility</div><h2>Check the board and probe before connecting</h2>
+<p>Match the board label to the firmware target. The Waveshare <b>ESP32-S3-Touch-LCD-4.3B-BOX</b> (28141) and bare 4.3B (27848) have an 800 × 480 display, N16R8 memory, RS485 A/B terminals and a 7–36 V DC input. Other 4.3-inch variants may use different wiring.</p>
+<p>The wiring example uses a Renke <b>RS-PHEC5-N01-3</b> freshwater probe with K=1. It reports temperature, pH and conductivity corrected to 25 °C (EC25) over RS485 Modbus RTU. Check the <a href="#profiles">register map and serial settings</a> against the manual for the exact probe revision.</p>
 <p class="warn"><b>Prototype status.</b> The firmware compiled and passed software tests. The screen images here come from the actual display code running in a simulator. No physical board, probe, battery life, accuracy or water resistance has been verified.</p>
-<label class="check"><input type="checkbox" id="parts">Seller confirmed the suffixes, plugs, power, protocol, total and delivery date.</label>
+<label class="check"><input type="checkbox" id="hardwareOK">I verified the board model, memory configuration and probe protocol against the hardware manuals.</label>
 </section>
 <section id="flash">
 <div class="over">02　/　USB only</div><h2>Load the program on the screen</h2>
-<p>Use the new screen at a dry desk. Keep the probe, battery and external DC source disconnected. The USB installer contains all four firmware images. No Python or Arduino installation is needed to use it.</p>
+<p>Set the screen on a dry desk. Keep the probe, battery and external DC source disconnected. The USB installer contains all four firmware images. No Python or Arduino installation is needed to use it.</p>
 <ol>
 <li>Unzip the whole package. Open <a href="USB.html">USB.html</a> in desktop Chrome or Edge with Web Serial. Connect the board’s USB-C port using a data cable. Close other serial monitors.</li>
-<li>Compare the printed label to the list. Select the exact model and press <b>Connect &amp; check</b>. Choose the board’s serial port. The installer checks the chip and flash. It cannot recognize the screen from the chip alone.</li>
+<li>Check the model printed on the board. Select the exact model and press <b>Connect &amp; check</b>. Choose the board’s serial port. The installer checks the chip and flash. It cannot recognize the screen from the chip alone.</li>
 <li>Installation replaces the current firmware and partition table. Back up existing data before continuing. When the checks pass, confirm and press <b>Install &amp; verify</b>. Keep the cable attached until completion. Press RESET if Live does not open.</li>
 <li>Open <b>Replay</b>. Advance through the ten archived examples and reveal their lab values. On the computer, switch to <b>Export readings → Run replay check</b>. Expect <code>Replay self-test 10/10</code>. The probe can stay disconnected for this test.</li>
 </ol>
@@ -94,7 +88,8 @@ footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;bo
 </section>
 <section id="wire">
 <div class="over">03　/　Power off</div><h2>Connect four probe wires</h2>
-<p>Disconnect USB and switch off the supply. Ask a teacher or qualified technician to identify the terminals and verify polarity, insulation, strain relief and the fuse before energizing the harness. Use the connector labels on the delivered unit. Wire colors below apply to the documented combo only.</p>
+<p>Disconnect USB and switch off the supply. Use a protected, regulated 12 V DC supply rated for at least 2 A. Confirm it stays on at low loads. Have a teacher or qualified technician check the fused two-way harness, polarity, insulation, strain relief and dry junction box before applying power.</p>
+<p>Identify the terminals by their labels. The wire colors below apply only to the original cable on the RS-PHEC5-N01-3 probe.</p>
 <table class="wires"><thead><tr><th>Probe</th><th>Connect to</th><th>Purpose</th></tr></thead><tbody>
 <tr><td><i class="dot" style="background:#935830"></i>Brown</td><td>Fused +12 V branch also feeding board <b>DC +</b></td><td>Probe power</td></tr>
 <tr><td><i class="dot" style="background:#192831"></i>Black</td><td>DC return shared with board <b>DC GND / −</b></td><td>Power return</td></tr>
@@ -102,31 +97,31 @@ footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;bo
 <tr><td><i class="dot" style="background:#2674b9"></i>Blue</td><td>Board <b>RS485 B</b></td><td>Data B</td></tr>
 </tbody></table>
 <p class="warn"><b>12 V goes only to the marked 7–36 V DC input and the approved probe power pair.</b> Keep it away from data terminals, GPIO, USB, I²C and the 3.7 V battery connector. Keep the screen, power pack, transmitter and every connection dry. Use the 12 V supply alone for operation. Power off and disconnect everything external before using USB.</p>
-<p>The screen already has the RS485 interface. No extra Arduino, ADC, converter, SD card, GPS module or soldering should be needed with the correct harness.</p>
-<div class="actions"><a class="button" href="output/pdf/Shenzhen.pdf#page=2">Open the wiring drawing ↗</a><a href="https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/">Board documentation</a></div>
-<label class="check"><input type="checkbox" id="wireOK">A qualified adult checked the unpowered connections against the delivered documentation.</label>
+<p>The screen has a built-in RS485 interface. If a cable adapter changes the wire colors, check the pin assignments in its documentation.</p>
+<div class="actions"><a class="button" href="https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/">Board documentation ↗</a></div>
+<label class="check"><input type="checkbox" id="wireOK">A qualified adult checked the unpowered connections against the board and probe manuals.</label>
 </section>
 <section id="check">
 <div class="over">04　/　Controlled demonstration</div><h2>Verify each sensor before using the model</h2>
 <ol>
-<li>With the connections checked and USB removed, power the device. In <b>Setup → Probe profile</b> tap to cycle to your exact model. Use <b>Combo K=1</b> for the recommended single probe.</li>
+<li>With the connections checked and USB removed, power the device. In <b>Setup → Probe profile</b> tap to cycle to your exact model. Use <b>Combo K=1</b> for the RS-PHEC5-N01-3 shown here.</li>
 <li>Set <b>Local date and time</b> using twelve digits. For example, <code>202704051430</code> means April 5, 2027 at 2:30 pm local time. Check the clock after each power cycle and when changing time zones or daylight saving time.</li>
-<li>Open <b>Check</b> to see the latest unfiltered values. Verify temperature against a reference. With supervision, use separate ready-made check standards compatible with the supplied sensor and follow the <a href="https://save.0531yun.com/%E4%BA%A7%E5%93%81%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/%E6%99%AE%E9%80%9A%E5%9E%8B%E4%BA%A7%E5%93%81/%E6%B0%B4%E4%BA%A7%E6%B0%B4%E8%B4%A8/RS-PHEC5-N01-3%E4%B8%80%E4%BD%93%E5%BC%8F%E4%BA%94%E8%A6%81%E7%B4%A0%E5%8F%98%E9%80%81%E5%99%A8%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf">manufacturer’s instructions</a>. Check the values at the standards’ specified temperatures. Keep a written record of the comparison and the stated tolerances.</li>
-<li>If a check fails, pause. Request service or recalibration per the manual. The firmware makes read-only Modbus queries. It cannot calibrate an electrode or tell if the supplier’s unit scaling is wrong.</li>
+<li>Open <b>Check</b> to see the latest unfiltered values. Verify temperature against a reference thermometer. With supervision, use separate ready-made check standards compatible with the supplied sensor and follow the <a href="https://save.0531yun.com/%E4%BA%A7%E5%93%81%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/%E6%99%AE%E9%80%9A%E5%9E%8B%E4%BA%A7%E5%93%81/%E6%B0%B4%E4%BA%A7%E6%B0%B4%E8%B4%A8/RS-PHEC5-N01-3%E4%B8%80%E4%BD%93%E5%BC%8F%E4%BA%94%E8%A6%81%E7%B4%A0%E5%8F%98%E9%80%81%E5%99%A8%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf">manufacturer’s instructions</a>. Check the values at the standards’ specified temperatures. Keep a written record of the comparison and the stated tolerances.</li>
+<li>If a check fails, pause. Request service or recalibration per the manual. The firmware makes read-only Modbus queries. It cannot calibrate an electrode or tell if the device uses the wrong units.</li>
 <li>For a classroom demonstration, use a cup of clean tap water with the probe’s permitted sensing end only. Allow the manufacturer’s full settling time, then look for a stable window in <b>Live</b>. Stay in <b>Readings only</b>. Follow the manual for rinsing and storage, including the specified pH storage solution and protective cap.</li>
 </ol>
 <div class="split">
 <figure><a href="docs/setup.png"><img src="docs/setup.png" alt="Setup tiles for probe, local time, location and past rainfall"></a><figcaption>Tap the top left tile to change profile.</figcaption></figure>
 <figure><a href="docs/check.png"><img src="docs/check.png" alt="Unfiltered readings and recheck button"></a><figcaption>Use Recheck after correcting a setting.</figcaption></figure>
 </div>
-<details><summary>Supported probe configurations and register checks</summary>
-<p>All profiles use <b>RS485 Modbus RTU, 4800 baud, 8N1, function 03</b>. Use address 01 for a single probe. Verify these zero-based register addresses with the seller before payment.</p>
+<details id="profiles"><summary>Supported probe configurations and register checks</summary>
+<p>All profiles use <b>RS485 Modbus RTU, 4800 baud, 8N1, function 03</b>. Use address 01 for a single probe. Verify these zero-based register addresses against the probe manual before use.</p>
 <table><thead><tr><th>Profile</th><th>Required output</th></tr></thead><tbody>
 <tr><td>Combo K=1</td><td>RS-PHEC5-N01-3. Read five words at 0x0000. First three are pH ×100, EC25 ×10 and signed water temperature ×10. Automatic temperature flag 0x0060 must be zero. Four words at 0x0056 are the big-endian floats 0.02 and nominal K=1.</td></tr>
 <tr><td>pH + temp</td><td>RS-PH-N01-3. Two words at 0x0000 give pH ×100 and signed temperature ×10. Check 0x0060 = 0.</td></tr>
 <tr><td>EC K=1 + temp</td><td>RS-EC-N01-3. Two words at 0x0000 give EC25 ×10 and signed temperature ×10. Check coefficient and K at 0x0052–55.</td></tr>
 <tr><td>Temperature</td><td>RS-WD-N01-2-1 with a manufacturer-approved immersion tip. Read two words at 0x0000. Use the second as signed temperature ×10. Keep the transmitter dry.</td></tr>
-<tr><td>Two probes</td><td>Optional separate pH and EC models above on one bus. Supplier must set pH to ID 01 and EC to ID 02 in advance. Use the EC probe’s temperature. A difference over 1 °C blocks the reading. Check for interference against independent references.</td></tr>
+<tr><td>Two probes</td><td>Optional separate pH and EC models above on one bus. The pH probe must be set to ID 01 and the EC probe to ID 02 before connection. Use the EC probe’s temperature. A difference over 1 °C blocks the reading. Check for interference against independent references.</td></tr>
 </tbody></table>
 <p>Example combo request and reply from the register specification, with CRC bytes last</p>
 <pre>01 03 00 00 00 05 85 C9
@@ -140,9 +135,9 @@ footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;bo
 <p>Each restart defaults to <strong>Readings only</strong>. No GPS runs on this board. In <b>Setup → Location and use</b>, choose one option. A change starts a fresh measurement window and clears previous rain totals.</p>
 <figure><img src="docs/location.png" alt="Location screen with global readings, saved station, USA options and a local tag"></figure>
 <ul>
-<li><b>Shenzhen, Southeast Asia, other regions or a blind trial.</b> Use <b>Local tag</b>. Enter one to eight digits. Tag <code>000017</code> becomes <code>L000017</code> in the log. Reuse the exact tag for the same location. Use a separate tag list for each partner. The device records readings without a U.S. score.</li>
+<li><b>Sites outside the U.S. or a blind trial.</b> Use <b>Local tag</b>. Enter one to eight digits. Tag <code>000017</code> becomes <code>L000017</code> in the log. Reuse the exact tag for the same location. Use a separate tag list for each partner. The device records readings without a U.S. score.</li>
 <li><b>Exact U.S. monitoring station.</b> Check the full agency ID and coordinates in the <a href="data/firmware_sites.csv" download>911-station directory</a> or the demo’s station search. Enter its <b>code</b> with leading zeros. Some are assigned numeric aliases. For USGS-06893830 the code is <code>06893830</code>. Never borrow a nearby station’s history.</li>
-<li><b>Other contiguous U.S. freshwater sites.</b> If authorized for U.S. research, choose <b>Coordinates</b> and enter positive degrees north and positive degrees west. A longitude of −78.45 is entered as <code>78.45</code>. The combo uses those coordinates. The lower-cost sets use the same model as <b>No location</b> when a saved station is unavailable. A coordinate range check cannot verify the country or water type.</li>
+<li><b>Other contiguous U.S. freshwater sites.</b> If authorized for U.S. research, choose <b>Coordinates</b> and enter positive degrees north and positive degrees west. A longitude of −78.45 is entered as <code>78.45</code>. The combo uses those coordinates. Profiles with fewer than three measurements use the same model as <b>No location</b> when a saved station is unavailable. A coordinate range check cannot verify the country or water type.</li>
 </ul>
 <h3>Rainfall is optional</h3>
 <p>Leave <b>No rain data</b> for ordinary offline work. With reliable complete local records, enter cumulative millimeters for 1, 2, 3 and 7 whole days ending yesterday. Example totals of 5, 7, 7 and 12 mm are valid. Do not enter today’s rain, four daily amounts or invented zeros. Values must stay level or increase. Changing location or clock, restarting or crossing midnight clears them.</p>
@@ -168,7 +163,7 @@ footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;bo
 <label class="check"><input type="checkbox" id="logOK">A saved entry survived a restart and its site, time, readings and status match the CSV.</label>
 </section>
 <section id="region">
-<div class="over">07　/　Before expanding</div><h2>Check whether the model helps locally</h2>
+<div class="over">07　/　Local evaluation</div><h2>Check whether the model helps locally</h2>
 <p>Start with a qualified monitoring partner’s historical reports. In a silent pilot, keep all regular testing and reporting unchanged. Leave field devices in <b>Local tag</b> mode. Keep the team making real decisions unaware of model outputs.</p>
 <ol>
 <li>Agree on the freshwater sites, lab method, minimum useful performance, workload and evaluation dates before reviewing test results. Keep an independent ledger of visits, time zones, failed checks, device IDs and equipment servicing.</li>
@@ -179,7 +174,7 @@ footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;bo
 <li>For new locations, use the <a href="Regional.html#transfer">other-watershed check</a>. Supply the additional area column and group connected locations consistently. Compare the same number of follow-ups with and without sensors before proposing wider use.</li>
 <li>Compare history alone, history plus season, and history plus season and sensors. Count missed elevated results, false alarms and the number of extra follow-ups the partner could manage. Set a follow-up limit to compare the same workload across methods. Expand the seasonal table to check each quarter. The regional tool is a separate research experiment. It produces no firmware update or public alert.</li>
 </ol>
-<div class="actions"><a class="button" href="Regional.html">Run the local comparison ↗</a><a href="Markets.html">Markets and pilot costs</a><a href="Model.html">Model notes</a></div>
+<div class="actions"><a class="button" href="Regional.html">Run the local comparison ↗</a><a href="Model.html">Model notes</a></div>
 </section>
 <section id="help">
 <div class="over">08　/　If a check fails</div><h2>Find the first failing step</h2>
@@ -187,17 +182,17 @@ footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;bo
 <p>Check the 4.3B suffix, disconnect external power and the probe, and use a known data cable. Close competing serial monitors. If needed, hold BOOT, tap RESET, then release BOOT. Reconnect the new serial port and retry the verified installer. Press RESET afterward. Stop for an incompatible model or device-protection warning.</p>
 <p>For a custom build, verify the 16 MB flash, OPI PSRAM, USB CDC on boot and app partition. An unresponsive panel or touch controller needs physical verification before the unit can be used.</p></details>
 <details><summary>Waiting for probe, incorrect ID or checksum error</summary>
-<p>Power down. Ask the technician to compare A/B and DC polarity, supply and terminal labeling with the actual manuals. Check the selected probe, address, 4800 baud and 8N1. A Modbus exception can indicate an incompatible register map. Ask the seller for the shipped revision rather than guessing conversion factors.</p></details>
+<p>Power down. Ask the technician to compare A/B and DC polarity, supply and terminal labeling with the actual manuals. Check the selected probe, address, 4800 baud and 8N1. A Modbus exception can indicate an incompatible register map. Confirm the probe revision in its manual before interpreting the values.</p></details>
 <details><summary>Check K=1, enable automatic temperature or factor-of-ten error</summary>
-<p>Ask the supplier to verify EC25, K=1, the 0.02 coefficient, auto temperature where applicable, register order, decimal scaling and firmware revision. The app checks a plausible K range of 0.5–1.5 and coefficient 0.02 ±0.0005. It cannot verify the physical electrode. Do not use TDS, salinity or uncompensated EC as substitutes.</p></details>
+<p>Check the probe manual for EC25, K=1, the 0.02 coefficient, auto temperature where applicable, register order, decimal scaling and firmware revision. The app checks a plausible K range of 0.5–1.5 and coefficient 0.02 ±0.0005. It cannot verify the physical electrode. Do not use TDS, salinity or uncompensated EC as substitutes.</p></details>
 <details><summary>Outside range, collecting, settling or expired</summary>
-<p>Allowed input ranges are 0–45 °C, pH 2–12 and 1 ≤ EC25 &lt; 2,000 µS/cm for applicable channels. The five-reading window accepts a span up to 0.41 °C, 0.101 pH and the larger of 10 µS/cm or 4% of median EC. Over three seconds without a fresh reading invalidates the window. These are software checks, independent of vendor accuracy or response time.</p></details>
+<p>Allowed input ranges are 0–45 °C, pH 2–12 and 1 ≤ EC25 &lt; 2,000 µS/cm for applicable channels. The five-reading window accepts a span up to 0.41 °C, 0.101 pH and the larger of 10 µS/cm or 4% of median EC. Over three seconds without a fresh reading invalidates the window. These are software checks, independent of the sensor’s accuracy or response time.</p></details>
 <details><summary>Custom build or manual export</summary>
 <p>Source starts in <a href="hardware/ConradField/ConradField.ino">ConradField.ino</a>. The <a href="firmware/manifest.json">build manifest</a> lists the board options, image addresses and checksums. See the <a href="README.md">rebuild notes</a> in the full project.</p>
 <p>At a USB serial monitor set to 115200 and newline, send <code>INFO</code> for hardware status, <code>TEST</code> for the ten replays, or <code>EXPORT</code> for records. Save the header and rows between <code>BEGIN_CONRAD_CSV</code> and <code>END_CONRAD_CSV</code>. Disconnect the serial monitor before opening the web reader.</p></details>
 </section>
 </div></div>
-<footer><span>Conrad Field · Research prototype · V8.1</span><a href="Sources.html">Sources and credits</a><a href="#order">Back to top ↑</a></footer>
+<footer><span>Conrad Field · Research prototype · V8.1</span><a href="Sources.html">Sources and credits</a><a href="#top">Back to top ↑</a></footer>
 </main>
 <script>
 const list=[...document.querySelectorAll('.check input')],key='conrad-bench-v8.1';

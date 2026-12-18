@@ -101,13 +101,13 @@ br.mobile{display:none}
 <div class="scroll" tabindex="0"><table>
 <thead><tr><th>Comparison</th><th>Visits</th><th>Elevated</th><th>Slots</th><th>Season caught</th><th>+ sensors caught</th><th>+ sensors missed</th><th>+ sensors false alerts</th></tr></thead>
 <tbody id="areaBody"></tbody></table></div>
-<p class="muted">Read across each row. The second row applies the same ranking with a separate budget for each area. The final row uses a station’s own history and may cover different visits. Fractional counts share credit when scores tie. No historical ranking can set a live cutoff.</p>
+<p class="muted">Read across each row. The second row applies the same ranking with a separate follow-up limit for each area. The final row uses a station’s own history and may cover different visits. Fractional counts share credit when scores tie. No historical ranking can set a live cutoff.</p>
 <p id="areaRead"></p>
 <button id="areaSave" class="link">Save area results ↓</button>
 </div>
 <details><summary>What happened in four additional U.S. networks?</summary>
 <p>Among 1,320 eligible visits, the season-only approach caught 167.25 elevated results in 439 follow-ups. Adding sensors caught 167, missing 282 of 449. A paired 95% interval for the change was −5.4 to +3.3 per 100 follow-ups. With separate limits by basin, the sensor model caught 161 compared with about 168 for season alone.</p>
-<p>All four agency files use 2013–24 records for the earlier period and 2025–26 for evaluation. The example files apply the instrument limits and simulate register resolution. All 1,577 later visits, including exclusions, remain in the full study. See the <a href="Markets.html#networks">four-state comparison</a> and <a href="Model.html">methods</a>.</p></details>
+<p>All four agency files use 2013–24 records for the earlier period and 2025–26 for evaluation. The example files apply the instrument limits and simulate register resolution. All 1,577 later visits, including exclusions, remain in the full study. See the <a href="Model.html#part3">four-state comparison and methods</a>.</p></details>
 <details><summary>How are these groups held out?</summary><p>Choose a split before seeing results. Each target area is removed from the earlier data. The remaining areas need at least 30 prior in-range visits, three stations and two distinct areas. One local intercept and shared slopes are refit from up to 12 prior years through December 17 of the preceding year. The two fits use the seasonal and sensor features of the main comparison. There is no U.S. location or time-of-day input.</p>
 <p>Allow one follow-up in three and round down, once across all later visits in a network and again separately by area. Different training areas can change the baseline, so compare both rows. The last row reuses the original local method on sites with at least three earlier in-range records. Local files are restricted to 6 MB and 1.6 million combinations of prior visits and test areas for browser speed.</p></details>
 <div class="inline"><button id="areaDownload" class="link">Save selected example ↓</button><button id="areaTemplate" class="link">Save eight-column template ↓</button></div>
@@ -140,7 +140,7 @@ br.mobile{display:none}
 <p>Adapted from Ribolzi and colleagues, IRD DataSuds, <a href="https://doi.org/10.23708/1YZQHH" target="_blank" rel="noreferrer">10.23708/1YZQHH</a> and <a href="https://doi.org/10.23708/EWOYNK" target="_blank" rel="noreferrer">10.23708/EWOYNK</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Columns were renamed, dates normalized and the first complete in-range station-day retained. One-off surveys are excluded. See <a href="https://essd.copernicus.org/articles/14/2883/2022/" target="_blank" rel="noreferrer">Boithias et al. (2022)</a>. Local conductivity conventions and methods may differ from the device. The example is a sensitivity study.</p>
 <button class="secondary" id="download">Download Laos example CSV ↓</button>
 </article>
-<footer><span>Conrad Field　/　Regional research</span><a href="Markets.html">Pilot brief ↗</a></footer>
+<footer><span>Conrad Field　/　Regional research</span><a href="Pilot.html">Pilot log ↗</a></footer>
 </main>
 <script>
 @@AUDIT@@

@@ -103,27 +103,16 @@ async function workload(page){
     p.setDefaultTimeout(4200);
     p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
     p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
-    for(const name of ['Model','Sources','Markets','Regional']){
+    for(const name of ['Model','Sources','Regional']){
       await p.goto(pathToFileURL(path.join(base,name+'.html')).href);
       if(['Model','Sources'].includes(name)){
         assert.equal(await p.locator('article').count(),await p.locator('.list a').count());
         assert(await p.locator('article').count()>=3);
-        assert.equal(await p.locator('table').count(),name==='Model'?7:2);
+        assert.equal(await p.locator('table').count(),name==='Model'?7:1);
         assert(!/\]\(|\*\*|@@/.test(await p.innerText('body')));
         await p.locator('.list a').last().click();
         assert(new URL(p.url()).hash.startsWith('#part'));
         await p.locator('footer a').last().click();
-      }else if(name==='Markets'){
-        assert.equal(await p.locator('article.sheet').count(),7);
-        assert.match(await p.innerText('#total'),/1,191 for 72/);
-        await p.fill('#fixed','15');await p.fill('#variable','2');
-        assert.match(await p.innerText('#total'),/1,350 for 72/);
-        await p.fill('#visits','-1');assert.match(await p.innerText('#total'),/Check/);
-        await p.fill('#visits','6');
-        await p.emulateMedia({media:'print'});
-        const clearances=await p.evaluate(()=>[...document.querySelectorAll('.sheet')].map(a=>{const f=a.querySelector('footer');return f.getBoundingClientRect().top-f.previousElementSibling.getBoundingClientRect().bottom}));
-        assert(Math.min(...clearances)>9,JSON.stringify(clearances));
-        await p.emulateMedia({media:'screen'});
       }else {await workload(p);await checkAreas(p)}
       for(const width of [1240,910,815,430,360,320]){
         await p.setViewportSize({width,height:870});

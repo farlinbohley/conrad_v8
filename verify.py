@@ -181,7 +181,7 @@ def area_results():
             total('ranking','caught',policy='returning',method='profile')==199,'Reconstructed profiles')
     print('Four-network coverage, tied follow-ups, separate watershed limits and returning-site comparisons verified')
 
-def price_results():
+def sensor_results():
     for method,region,totals,catches in [
         ('device','B',(545,135,181),(94,94,90,90)),
         ('device','James',(1662,270,554),(139,149,151,157)),
@@ -193,18 +193,18 @@ def price_results():
         ('other','networks',(1320,449,439),(161,159,163,167)),
         ('other','LAO',(762,492,254),(172,174,153,154))]:
         for probe,expected in zip(['temp','ph','ec','full'],catches):
-            item=row('prices_rank',region=region,method=method,probe=probe)
+            item=row('sensor_rank',region=region,method=method,probe=probe)
             require(numbers(item,'n events slots')==totals and float(item['caught'])==expected,
-                    (method,region,probe,'Matched budget result'))
+                    (method,region,probe,'Matched workload result'))
             if region=='networks':
-                combined=sum(float(row('prices_rank',region=k,method=method,probe=probe)['caught']) for k in ('AZ','FL','IN','MN'))
+                combined=sum(float(row('sensor_rank',region=k,method=method,probe=probe)['caught']) for k in ('AZ','FL','IN','MN'))
                 require(combined==expected,'Regional sum')
-        pair=row('prices_paired',method=method,region=region,left='full',right='ph')
+        pair=row('sensor_paired',method=method,region=region,left='full',right='ph')
         require(abs(100*(catches[-1]-catches[1])/totals[-1]-float(pair['estimate']))<1e-9,'Full vs pH estimate')
-    require(float(row('prices_rank',region='networks',method='device',probe='control')['caught'])==209,'No-coordinate check')
-    for r in rows('prices_flags'):
+    require(float(row('sensor_rank',region='networks',method='device',probe='control')['caught'])==209,'No-coordinate check')
+    for r in rows('sensor_flags'):
         n,p,a,tp,fp,tn,fn=numbers(r,'n positives alerts tp fp tn fn')
-        require(tp+fp+fn+tn==n and tp+fn==p and tp+fp==a,'Budget confusion totals')
+        require(tp+fp+fn+tn==n and tp+fn==p and tp+fp==a,'Sensor confusion totals')
         if r['region'] in ('B','James') and r['probe']!='control':
             source=row('field_budget',cohort='regional_test' if r['region']=='B' else 'james_test',
                        model='auto_'+r['probe'],scope='all',weather='dry',band=r['band'])
@@ -332,7 +332,7 @@ if __name__=='__main__':
     firmware()
     metrics()
     area_results()
-    price_results()
+    sensor_results()
     if '--field' not in sys.argv and (ROOT/'field_extension.py').is_file():
         locked()
         sample()

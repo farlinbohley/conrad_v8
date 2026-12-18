@@ -39,7 +39,7 @@ nav button[aria-pressed=true]{background:#294b58;color:white}
 .benchGrid{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
 .paper,.dark,.care{border-radius:18px;padding:24px;margin-bottom:18px;min-width:0}
 .paper{background:white;border:1px solid var(--edge);box-shadow:0 1px 1px #0e3a4905}
-.paper h2+.inline,.paper .over+h2,.market h2{margin-top:10px}
+.paper h2+.inline,.paper .over+h2,.study h2{margin-top:10px}
 .inline{gap:13px;flex-wrap:wrap}
 .equal{align-items:flex-start;flex-wrap:nowrap}
 .equal>*,.inline.pick select{flex:1;min-width:0}
@@ -109,7 +109,7 @@ th,td{padding:12px;border-bottom:1px solid var(--edge)}
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:13px;color:#385662;background:#f2f7f7}
 .picked th,.picked td{background:#e2f4ef;color:#11564f;font-weight:700}
-.market h2{font-size:28px}
+.study h2{font-size:28px}
 .bigNumber{margin:19px 0 14px;border-top:1px solid #94aeb453;padding-top:15px}
 .bigNumber small{display:inline-block;letter-spacing:0}
 .paper .bigNumber small{color:var(--dim)}
@@ -121,7 +121,7 @@ figcaption{margin-top:10px}
 footer{display:flex;align-items:center;padding:19px 0 32px;border-top:1px solid #c7dada;margin-top:16px}
 @media(min-width:910px){#resultCol{position:sticky;top:15px}}
 @media(max-width:980px){.wrap{width:calc(100% - 36px)}nav button{padding:10px}.local{display:none}.grid,.benchGrid{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.paper,.dark{padding:18px}.measures label{padding:9px}.measures input:not([type=checkbox]){font-size:23px}.headline{margin-top:27px}}
-@media(max-width:820px){.top{flex-wrap:wrap;padding:14px 0 11px;gap:10px}.mark{font-size:20px}.local{display:flex;order:1}nav{order:2;width:100%;justify-content:space-between}nav button{padding:10px 12px;min-height:40px}.grid,.benchGrid{display:block}.wrap{max-width:690px}.headline{display:block}.headline button,.headline .button{margin-top:14px}.paper,.dark,.care{margin-bottom:14px}.measures input:not([type=checkbox]){font-size:25px}.performance{min-height:0}.market h2{font-size:25px}footer{align-items:flex-start}}
+@media(max-width:820px){.top{flex-wrap:wrap;padding:14px 0 11px;gap:10px}.mark{font-size:20px}.local{display:flex;order:1}nav{order:2;width:100%;justify-content:space-between}nav button{padding:10px 12px;min-height:40px}.grid,.benchGrid{display:block}.wrap{max-width:690px}.headline{display:block}.headline button,.headline .button{margin-top:14px}.paper,.dark,.care{margin-bottom:14px}.measures input:not([type=checkbox]){font-size:25px}.performance{min-height:0}.study h2{font-size:25px}footer{align-items:flex-start}}
 @media(max-width:540px){.wrap{width:calc(100% - 24px)}nav{gap:0}nav button{padding:10px 5px;font-size:13px;letter-spacing:-.18px}.mark svg{width:30px}.mark{font-size:19px}.headline{margin:23px 3px 17px}.headline p{font-size:15px}h1{font-size:31px}h2{font-size:20px}.paper,.dark{border-radius:14px;padding:16px}.search{padding:15px}.inline,.triplet,.rain{gap:8px}.pick{gap:5px}.pick button{width:39px;min-width:39px}.measures label{padding:8px 8px 5px;font-size:13px}.measures input:not([type=checkbox]){font-size:22px}.measures label small{display:block;font-size:12px;margin-left:0}.rain{grid-template-columns:1fr 1fr}.equal{flex-wrap:wrap}.equal>label{min-width:min(135px,100%)}.muted,small{font-size:13px}#when label{min-width:min(149px,100%)}.care{padding:14px 16px}.matrix>div{padding:8px 11px}.matrix small{font-size:13px}#rates strong{font-size:22px}#rates small{font-size:12px}.over{font-size:11px}.top{gap:7px}#scopeInfo{margin-bottom:0}.marks{gap:5px;font-size:12px}th,td{padding:9px 10px}}
 @media(max-width:370px){nav button{font-size:12px;padding:10px 3px}.local{font-size:12px}.triplet{gap:5px}.measures input:not([type=checkbox]){font-size:19px}.measures label{padding:8px 6px 3px}}
 @media print{header,.headline>button,.headline>.button,#switch,.help,.pick button,#reset{display:none}.wrap{width:100%}.grid{display:block}.paper,.dark,.care{break-inside:avoid}*{print-color-adjust:exact}.scroll{overflow:visible}table{font-size:11px}th,td{padding:5px}.headline{margin-top:10px}#resultCol{position:static}}
@@ -129,7 +129,7 @@ footer{display:flex;align-items:center;padding:19px 0 32px;border-top:1px solid 
 .jump{display:none}
 #route{max-width:490px}
 #result{scroll-margin:12px}
-#budgetSet,#budgetRain,#budgetBand{min-width:0}
+#sensorSet,#sensorRain,#sensorBand{min-width:0}
 #proof article>.inline+.inline{margin-top:13px}
 @media(max-width:820px){.jump{display:block;margin-bottom:16px}}
 @media(max-width:540px){#browse .equal,#measures>.equal:not(#when):not(#coords),#proof .equal{display:grid;grid-template-columns:1fr;gap:10px}#browse .equal input,#browse .equal select{min-height:40px}}
@@ -232,13 +232,13 @@ br.mobile{display:none}
 <div class="scroll" tabindex="0"><table>
 <thead><tr><th>Comparison</th><th>Visits</th><th>Elevated</th><th>Slots</th><th>Season caught</th><th>+ sensors caught</th><th>+ sensors missed</th><th>+ sensors false alerts</th></tr></thead>
 <tbody id="areaBody"></tbody></table></div>
-<p class="muted">Read across each row. The second row applies the same ranking with a separate budget for each area. The final row uses a station’s own history and may cover different visits. Fractional counts share credit when scores tie. No historical ranking can set a live cutoff.</p>
+<p class="muted">Read across each row. The second row applies the same ranking with a separate follow-up limit for each area. The final row uses a station’s own history and may cover different visits. Fractional counts share credit when scores tie. No historical ranking can set a live cutoff.</p>
 <p id="areaRead"></p>
 <button id="areaSave" class="link">Save area results ↓</button>
 </div>
 <details><summary>What happened in four additional U.S. networks?</summary>
 <p>Among 1,320 eligible visits, the season-only approach caught 167.25 elevated results in 439 follow-ups. Adding sensors caught 167, missing 282 of 449. A paired 95% interval for the change was −5.4 to +3.3 per 100 follow-ups. With separate limits by basin, the sensor model caught 161 compared with about 168 for season alone.</p>
-<p>All four agency files use 2013–24 records for the earlier period and 2025–26 for evaluation. The example files apply the instrument limits and simulate register resolution. All 1,577 later visits, including exclusions, remain in the full study. See the <a href="Markets.html#networks">four-state comparison</a> and <a href="Model.html">methods</a>.</p></details>
+<p>All four agency files use 2013–24 records for the earlier period and 2025–26 for evaluation. The example files apply the instrument limits and simulate register resolution. All 1,577 later visits, including exclusions, remain in the full study. See the <a href="Model.html#part3">four-state comparison and methods</a>.</p></details>
 <details><summary>How are these groups held out?</summary><p>Choose a split before seeing results. Each target area is removed from the earlier data. The remaining areas need at least 30 prior in-range visits, three stations and two distinct areas. One local intercept and shared slopes are refit from up to 12 prior years through December 17 of the preceding year. The two fits use the seasonal and sensor features of the main comparison. There is no U.S. location or time-of-day input.</p>
 <p>Allow one follow-up in three and round down, once across all later visits in a network and again separately by area. Different training areas can change the baseline, so compare both rows. The last row reuses the original local method on sites with at least three earlier in-range records. Local files are restricted to 6 MB and 1.6 million combinations of prior visits and test areas for browser speed.</p></details>
 <div class="inline"><button id="areaDownload" class="link">Save selected example ↓</button><button id="areaTemplate" class="link">Save eight-column template ↓</button></div>
@@ -271,7 +271,7 @@ br.mobile{display:none}
 <p>Adapted from Ribolzi and colleagues, IRD DataSuds, <a href="https://doi.org/10.23708/1YZQHH" target="_blank" rel="noreferrer">10.23708/1YZQHH</a> and <a href="https://doi.org/10.23708/EWOYNK" target="_blank" rel="noreferrer">10.23708/EWOYNK</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Columns were renamed, dates normalized and the first complete in-range station-day retained. One-off surveys are excluded. See <a href="https://essd.copernicus.org/articles/14/2883/2022/" target="_blank" rel="noreferrer">Boithias et al. (2022)</a>. Local conductivity conventions and methods may differ from the device. The example is a sensitivity study.</p>
 <button class="secondary" id="download">Download Laos example CSV ↓</button>
 </article>
-<footer><span>Conrad Field　/　Regional research</span><a href="Markets.html">Pilot brief ↗</a></footer>
+<footer><span>Conrad Field　/　Regional research</span><a href="Pilot.html">Pilot log ↗</a></footer>
 </main>
 <script>
 // Aggregate only. Credit tied alternatives equally when a follow-up limit falls inside a tie.

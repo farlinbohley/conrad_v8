@@ -23,27 +23,27 @@ The public checkout includes the processed data, saved models and source manifes
 
 ### From a Field or Project release archive
 
-Extract the **whole ZIP** to a folder. Keep the folder structure and open [Conrad V8.html](../Conrad%20V8.html) in a modern browser. The research demo, installer, results and logs work locally. External shops, references and downloads from third parties require internet access. No account is needed for the local pages.
+Extract the full archive and open `Conrad V8.html` in a modern browser. The demo, installer, results and logs work offline. External references and third-party downloads require internet access.
+
+### Explore the project
 
 | Goal | Open | First action |
 |---|---|---|
-| Show the model before buying | [Interactive demo](../Conrad%20V8.html) | Reveal the lab result for each of the first four visits. They include a false alert and a miss. |
-| Choose a sensor budget | [Compare kits by region](Taobao.html#compare) | Switch between fixed numbers of follow-ups and the usual U.S. flag rules. Try the four U.S. networks and then the local Lao study. |
-| Buy online in Shenzhen | [Taobao checklist](Taobao.html) · [中文采购与接线图](output/pdf/Shenzhen.pdf) | Confirm the K=1 probe, board suffix, register map, low-load power and delivery date. Use the copyable Chinese seller messages. |
-| Assemble a device | [Build guide](Guide.html) | Review the wiring, calibration checks and six-step checklist with a teacher or technician. |
-| Install or export | [USB tool](USB.html) | Connect only the correct display by USB at a dry desk. Check the printed model and flash before installing. |
-| Choose a market | [Pilot brief and calculator](Markets.html) · [7-page PDF](output/pdf/Markets.pdf) | Start with one U.S. monitoring team. Treat Laos as a research test and Vietnam as a customer interview lead. |
-| Track a pilot | [Visit schedule and log](Pilot.html) | Try the 118-visit historical example. Combine overlapping backups from one device and check lost visits. |
-| Test another region | [Regional comparison](Regional.html) | Try Virginia and Laos for returning sites. For a new watershed, try the four U.S. networks or upload a partner’s historical file with area codes. |
-| Explain the numbers | [Model evidence](Model.html) · [Sources](Sources.html) | Check which visits, sensor settings, workloads, thresholds and exclusions apply. |
+| Replay historical visits | `Conrad V8.html` | Reveal the lab results for the first four visits. Look for a false alert and a missed result. |
+| Compare sensor inputs | [Model evidence](Model.md) | Compare temperature, pH and conductivity on the same visits with the same number of follow-ups. |
+| Check device compatibility | [Setup guide](Guide.html) | Review the board and probe specifications, wiring and calibration with a teacher or technician. |
+| Install or export | [USB tool](USB.html) | Verify the display model and flash size before connecting by USB at a dry desk. |
+| Track a pilot | [Visit schedule and log](Pilot.html) | Try the 118-visit historical example. Combine overlapping backups from one device and check for lost visits. |
+| Test another region | [Regional comparison](Regional.html) | Try Virginia and Laos for returning sites. Use the four U.S. networks to test a new watershed. |
+| Review the data | [Sources and credits](SOURCES.md) | Check the original monitoring programs, study populations and data limitations. |
 
-**Recommended kit** — Waveshare ESP32-S3-Touch-LCD-4.3B-BOX 28141 and Renke RS-PHEC5-N01-3, K=1, water version, RS485 Modbus RTU. Budget ¥991–1,191 before freight and assembly. This includes a planning allowance for a protected regulated 12 V DC supply, fused harness, connectors, dry box, tools and check supplies. Prices are external references and estimates. Taobao variant, stock, shipping and Shenzhen arrival require seller confirmation. No orders have been placed.
+### Device setup and logging
 
 **First power-up** — Use the USB guide with a new 4.3B display, all external wiring and DC power disconnected. Installation replaces the board’s firmware and partition table. Back up existing data first. Replay all ten archived cases and run the USB replay check. Power down and disconnect USB. Have a qualified adult verify the unpowered harness and polarity against the actual manuals. Use the approved low-voltage DC supply by itself for operation. Keep all electronics and connections dry. Check every measurement against an independent reference before relying on the log.
 
 **In use** — The board runs without a phone or internet after programming. Select the probe, set the local clock and verify it at each start. There is no GPS or automatic rain download. A confirmed U.S. station code or coordinates and complete prior rainfall are optional. Missing rain selects a separate model. Never use nearby station IDs or manufacture zero totals. Use the default readings-only mode with a numeric Local tag for a blind pilot or outside the U.S. The device retains **32 saves**. Export after every session. Check the original CSV, keep leading zeros and store a separate folder for each board and reset history.
 
-**At a new partner** — Agree on the sites, method, scheduled visits and follow-up capacity before looking at the results. Keep a record of every failed visit. Work with one consistent lab method and independent reports. Preserve exact times and verify the same visit ID. The pilot log helps reconcile files. Use the seven-column comparison for sites with earlier history. Use the eight-column comparison to withhold a whole watershed and learn from earlier visits elsewhere in that network. Both return retrospective summaries. Neither installs an international scoring rule.
+**Planning a field study** — Agree on the sites, method, scheduled visits and follow-up capacity before looking at the results. Keep a record of every failed visit. Work with one consistent lab method and independent reports. Preserve exact times and verify the same visit ID. The pilot log helps reconcile files. Use the seven-column comparison for sites with earlier history. Use the eight-column comparison to withhold a whole watershed and learn from earlier visits elsewhere in that network. Both return retrospective summaries. Neither installs an international scoring rule.
 
 ### Evidence in one minute
 
@@ -55,7 +55,7 @@ Extract the **whole ZIP** to a folder. Keep the folder structure and open [Conra
 
 ## What's included
 
-The **Field** archive has the offline pages, both PDFs, the complete Arduino sketch, firmware images, offline installer, station directory, reference tables, example data, licenses, checks and native smoke tests. The **Project** archive also has the analysis code, processed data snapshots, selected public source downloads, saved models, browser generators and extended tests. Prior Conrad versions are unchanged.
+The **Field** archive has the offline pages, the complete Arduino sketch, firmware images, offline installer, station directory, reference tables, example data, licenses, checks and native smoke tests. The **Project** archive also has the analysis code, processed data snapshots, selected public source downloads, saved models, browser generators and extended tests. Prior Conrad versions are unchanged.
 
 Both archives include CHECKSUMS.sha256. From inside the extracted top folder on macOS, run the following optional check.
 
@@ -108,7 +108,7 @@ python tests/parity.py --js
 ```
 
 - `verify.py` checks the supplied file manifest if present, relative links, image hashes, station IDs, 39 reported comparisons, the additional four-network study, input locks, time and basin separation, available public files and regenerated pages.
-- Run `python research/price_regions.py` after the regional analyses to compare sensor budgets at equal workload. Then run `python docs/cart.py` to refresh the embedded tables on the shopping page.
+- Run `python research/sensor_comparison.py` after the regional analyses to compare sensor combinations at the same follow-up workload.
 - To rerun only the new-watershed study, use `python research/agency_eval.py study` then `python research/agency_sensitivity.py` in a working Project copy. The original 64 WQP result downloads are in `research/agency/`. Processed snapshots and source manifests start with `data/agency_`. Check the eligibility counts in `results/agency_coverage.csv` alongside the catch counts in `results/agency_ranking.csv` and `results/agency_within.csv`.
 - `tests/reproduce.py` reruns the studies and regenerates the portable files in a temporary copy. `tests/refit.py` independently refits all seven training stages from the processed historical snapshots in another temporary copy. Both accept an optional new folder path to keep intermediates. Refitting took about 15 minutes on the development machine. All 97 saved tree files and seven checkpoints matched exactly in that environment.
 - `tests/parity.py --js` needs Node and a C++17 compiler. It regenerates results/parity.json. Across 76,690 model and record combinations, desktop C++, JS and the original Python scores produced identical decisions at both cutoffs. The browser table test separately runs the shipped engine on 4,603 historical visits.
@@ -123,12 +123,12 @@ The tests used Node 24.1.0, playwright-core 1.55.0 and a local Chrome installati
 ```sh
 npm install --prefix ../../conrad-tools --ignore-scripts playwright-core@1.55.0
 export NODE_PATH="$(cd ../../conrad-tools/node_modules && pwd)"
-for name in app cart guide pages regional pilot usb
+for name in app guide pages regional pilot usb
 do
   node "tests/$name.cjs" || exit 1
 done
 ```
 
-Use `python prototype/app.py`, `python docs/cart.py`, `python regional/build.py`, `python pilot/build.py`, `python docs/notes.py` and `python installer/build.py` for the individual HTML files. Guide.html and Markets.html are authored directly. To regenerate both PDFs in a working copy, run `python docs/shop.py` with ReportLab 4.4.9 installed, then `node docs/print.cjs` and `node docs/brief.cjs` with Chrome and appropriate Chinese fonts. To package this verified snapshot, run `python package_release.py` from an intact Project copy. Recompilation or editing the snapshot changes its checksums.
+To rebuild the offline pages, run `python prototype/app.py`, `python regional/build.py`, `python pilot/build.py`, `python docs/notes.py` and `python installer/build.py`. Edit `Guide.html` directly. To package a verified snapshot, run `python package_release.py` from an intact Project copy. Recompilation or editing the snapshot changes its checksums.
 
-See [sources and third-party notices](Sources.html) for licensing and the original public programs. Keep the credits with extracts, especially the adapted Lao examples. Buyer interviews, partnership discussions and procurement remain proposals.
+See [sources and third-party notices](SOURCES.md) for licensing and the original public programs. Keep the credits with extracts, especially the adapted Lao examples.

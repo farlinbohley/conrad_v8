@@ -10,4 +10,3 @@ threadpoolctl==3.8.0
 # Used only to regenerate the embedded typeface.
 matplotlib==3.11.2
 Pillow==13.0.0
-# Generating the print shopping sheet is optional and additionally uses reportlab==4.4.9.

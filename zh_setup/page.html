@@ -49,7 +49,7 @@ footer{padding:21px 5px}#wire h3{margin-top:19px}.guide svg{max-width:100%}
 @media(max-width:680px){main{padding:12px 10px 32px}.grid,.screens,.wires{grid-template-columns:minmax(0,1fr);gap:12px}.grid{margin-top:13px}.paper,header{padding:17px 15px;border-radius:15px}nav{gap:5px}
 nav button,nav .btn{font-size:14px;line-height:1.4;min-height:45px;padding:8px 2px}.id,header .id{font-size:11px;letter-spacing:1px}.action button,.action .btn{flex:auto}.swipe{display:block;font-size:13px;margin:4px 0 7px}.wires{margin-top:12px}
 #diagram{margin-top:6px}.guide{padding:12px 13px}select{padding:10px 4px;font-size:15px}#logsView .guide img{max-width:340px}.head{gap:6px}}
-@media print{html,body,main{background:white;padding:0;margin:0;font-size:12px}header,nav,#usb,footer,#first .screens,#first details,#first .ref,#wire details,.head a,.swipe{display:none}
+@media print{html,body,main{background:white;padding:0;margin:0;font-size:12px}header,nav,#usb,footer,#first .screens,#first details,#first .ref,.head a,.swipe{display:none}
 .paper{padding:4mm;border:none;margin:0}#diagram>svg{width:100%;min-width:0;max-height:102mm}.notice{font-size:12px}.wires{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.wires p{padding:6px}h2{font-size:20px}h3,#wire h3{font-size:15px;margin-top:8px}#first{padding-top:0}#diagram{overflow:visible}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head>
 <body><main>
@@ -117,11 +117,9 @@ nav button,nav .btn{font-size:14px;line-height:1.4;min-height:45px;padding:8px 2
 <path d="M91 37H30L41 27M30 37L41 47" fill="none" stroke="#087569" stroke-width="4" stroke-linecap="round"/></svg>
 <figcaption><b>③ 拧紧检查</b><br>轻拉不松动，金属不外露。</figcaption></figure>
 </div>
-<ol><li>请卖家配好屏幕的电源和 RS485 端子插头、绝缘分线束及压好冷压端头的线。探头已有四根散线时，无需另外买 0.7 m 公头线。</li>
+<ol><li>在断电状态下，请老师或技术人员核对电源和 RS485 端子标记，检查分线束的绝缘、保险和冷压端头。</li>
 <li>如果是螺丝端子，断电后将对应螺丝稍微拧松，把压好端头的线插入夹线孔，再拧紧螺丝。轻拉确认夹牢，金属部分不能外露。若是弹簧端子，按插头说明操作。不要把多根裸线缠在一起。</li>
-<li>只在探头线尾是母头、没有配线且商家确认针脚匹配时，才选公头转四芯散线。转接后的颜色可能改变，请按线序表确认每根线的功能。固定好防拉脱线夹和接线盒。</li></ol>
-<details><summary>发给淘宝客服的配线要求</summary>
-<p>你好，微雪 4.3B-BOX（28141）要接建大仁科 RS-PHEC5-N01-3，K=1。想要免焊接线，请确认是否配齐 DC 电源和 RS485 端子插头。需要 12 V 稳压直流电源配带保险的一分二绝缘线束，一路给屏幕 DC 输入，一路给探头供电，另两根信号线进屏幕 RS485 A/B。请按实物配好端头、标清正负和 A/B，发接头照片及针脚表。探头如需 0.7 米对插线请一并说明。</p></details>
+<li>如果使用转接线，线色可能与图示不同。请按线序表核对针脚和每根线的功能，固定好防拉脱线夹和接线盒。</li></ol>
 </section>
 <section class="paper" id="first">
 <div class="id">04　 /　 FIRST READING</div><div class="head"><h2>第一次读数</h2><a href="#wire">回到接线图 ↑</a></div>
@@ -132,10 +130,10 @@ nav button,nav .btn{font-size:14px;line-height:1.4;min-height:45px;padding:8px 2
 <div class="screens"><figure><img src="@@SETUP@@" alt="Setup 屏幕左上选探头，右上设时间"><figcaption>模拟界面 · 左上选探头，右上设时间。</figcaption></figure>
 <figure><img src="@@CHECK@@" alt="Check 显示三项读数及重新检查按钮"><figcaption>模拟界面 · Check 里的示例数值不能作为校准标准。</figcaption></figure></div>
 <details><summary>接好探头却读不到数据？</summary>
-<p><b>Waiting for probe</b>　断电后核对探头供电、A/B 与实际线序，让卖家确认 Modbus RTU，地址 01，4800 波特，8N1。</p>
-<p><b>Enable auto temp</b> 或 <b>Check K=1 setting</b>　让卖家确认实测水温、自动温补（0x0060 = 0）、温补系数 0.02、EC25 和 K=1。固件只读，不会改写探头参数。</p>
+<p><b>Waiting for probe</b>　断电后核对探头供电、A/B 与实际线序。对照探头手册检查串口设置，应为 Modbus RTU、地址 01、4800 波特、8N1。</p>
+<p><b>Enable auto temp</b> 或 <b>Check K=1 setting</b>　请按探头手册核对实测水温、自动温补（0x0060 = 0）、温补系数 0.02、EC25 和 K=1。固件只读，不会改写探头参数。</p>
 <p><b>Outside range</b>　该版本接受水温 0–45 °C、pH 2–12、电导率 1 至小于 2,000 µS/cm。若读数差十倍，请先核对寄存器倍率，不要直接使用。</p></details>
-<div class="ref"><a href="https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/" target="_blank" rel="noreferrer">微雪接口图（3、13、16）↗</a><a href="@@MANUAL@@#page=6" target="_blank" rel="noreferrer">建大仁科手册第 6 页 ↗</a><a href="https://www.rkckth.com/product/qbcp/4832.html?id=214" target="_blank" rel="noreferrer">探头官网 ↗</a></div>
+<div class="ref"><a href="https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/" target="_blank" rel="noreferrer">微雪接口图（3、13、16）↗</a><a href="@@MANUAL@@#page=6" target="_blank" rel="noreferrer">建大仁科手册第 6 页 ↗</a></div>
 </section>
 <footer>Conrad Field V8.1　·　固件 @@BUILD@@　·　离线操作，外部说明书需联网。软件经模拟测试，实物接线及性能待验证。
 <details><summary>开源软件与许可</summary>@@NOTICES@@</details></footer>

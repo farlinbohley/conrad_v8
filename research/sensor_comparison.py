@@ -1,4 +1,4 @@
-"""Exploratory, matched comparisons for the purchasing decision.
+"""Compare sensor combinations on the same visits with equal follow-up capacity.
 
 No outcome-based choice of probe, threshold or new deployment model. Keep the
 published eligibility criteria in each study. Compare all four options on
@@ -132,7 +132,7 @@ def run():
     ranked=pd.DataFrame(rank)
     for name,frame in [('rank',ranked),('flags',pd.DataFrame(ordinary)),('paired',pd.DataFrame(uncertainty)),
                        ('predictions',pd.concat(pred,ignore_index=True))]:
-        frame.to_csv(OUT/('prices_'+name+'.csv'),index=False)
+        frame.to_csv(OUT/('sensor_'+name+'.csv'),index=False)
     print(ranked.pivot(index=['method','region','n','slots'],columns='probe',values='caught').round(1).to_string())
     print(pd.DataFrame(uncertainty).round(2).to_string(index=False))
 

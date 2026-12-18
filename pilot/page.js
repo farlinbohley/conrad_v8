@@ -45,7 +45,7 @@ function show(result,demo=false){
       'No matched entry times available. Time savings have not been established.');
   $('paired').hidden=!result.paired3;
   $('issues').hidden=result.files.issues.trim().split('\n').length<2;
-  put('pairNote',result.paired3+' matched three-sensor pairs. '+(demo?'This simulated workflow uses public Water Quality Portal reports from 11 sites. No device, purchase or partnership was involved.':'Check the time draft against visit IDs before adding independent results. Retain all exceptions.'));
+  put('pairNote',result.paired3+' matched three-sensor pairs. '+(demo?'This simulated workflow uses public Water Quality Portal reports from 11 sites. No field trial took place.':'Check the time draft against visit IDs before adding independent results. Retain all exceptions.'));
   $('us').hidden=!us;
   if(us){
     put('study',t.scored+' of '+t.paired+' paired visits scored. '+(t.paired-t.scored)+' paired visits lacked a confirmed location. '+t.review.unscoredElevated+' of '+t.elevated+' elevated reports had no score. '+(t.scored?'':'No score comparison is available.'));

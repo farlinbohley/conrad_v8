@@ -45,16 +45,19 @@ const path=require('path'),{pathToFileURL}=require('url'),assert=require('node:a
        await page.setChecked('#sensitive',v);assert.doesNotMatch(await txt('rates'),/NaN/);
      }
    }
+   assert.deepEqual(await page.locator('#sensorRows').locator('xpath=../thead/tr/th').allTextContents(),
+       ['Model inputs','Accuracy','Recall','Precision','Missed','False alerts']);
+   assert.equal(await page.locator('#sensorRows tr:first-child > *').count(),6);
    await choose('group','combined');assert(await page.isDisabled('#subset'));
    for(const a of ['archive','transfer','regional_test','james_test','rivanna'])for(const b of ['wet','dry'])for(const v of ['standard','review']){
-     await choose('budgetSet',a);await choose('budgetRain',b);await choose('budgetBand',v);
-     assert.equal(await page.locator('#budgetRows tr').count(),4);assert.doesNotMatch(await txt('budgetRows'),/NaN/);
+     await choose('sensorSet',a);await choose('sensorRain',b);await choose('sensorBand',v);
+     assert.equal(await page.locator('#sensorRows tr').count(),4);assert.doesNotMatch(await txt('sensorRows'),/NaN/);
    }
-   await choose('budgetSet','james_test');
-   await choose('route','known');assert.equal(await page.locator('#budgetRows tr').count(),5);
-   await choose('route','none');assert.equal(await page.locator('#budgetRows tr').count(),5);
+   await choose('sensorSet','james_test');
+   await choose('route','known');assert.equal(await page.locator('#sensorRows tr').count(),5);
+   await choose('route','none');assert.equal(await page.locator('#sensorRows tr').count(),5);
    await go('read');assert.equal(await txt('mode'),'map_dry');
-   await go('regions');await bounds();await shot('markets');await click('james');
+   await go('regions');await bounds();await shot('regions');await click('james');
    assert.equal(await page.locator('#visit option').count(),118);await choose('set','james');assert.equal(await page.locator('#visit option').count(),68);
    await fill('find','BRO001.35');assert.equal(await txt('label'),'Readings only');await click('reveal');assert.equal(await txt('tag'),'No prediction');
    await go('kit');await bounds();await shot('kit');await fill('directory','06893830');

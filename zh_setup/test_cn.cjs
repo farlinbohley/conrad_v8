@@ -61,6 +61,7 @@ function stub(){
     if(process.env.RENDER)await page.screenshot({path:path.join(process.env.RENDER,'usb-'+mode+'.png')});
    }
    if(mode==='intact'){
+     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="https://"]')].map(a=>a.hostname).sort()),['docs.waveshare.net','save.0531yun.com']);
      await page.selectOption('#board','27848');assert(await page.isEnabled('#connect'));
      await page.selectOption('#board','28141');
      for(const width of [320,375,430,720,1000,1280]){

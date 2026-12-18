@@ -16,9 +16,9 @@ STEPS=[
     'research/adaptation.py','research/adapt_results.py','research/optical.py',
     'regional/local.py','research/capacity.py study',
     'research/agency_eval.py study','research/agency_sensitivity.py',
-    'research/price_regions.py',
+    'research/sensor_comparison.py',
     'prototype/pack.py','prototype/examples.py','prototype/app.py',
-    'regional/build.py','pilot/build.py','installer/build.py','docs/cart.py','docs/notes.py'
+    'regional/build.py','pilot/build.py','installer/build.py','docs/notes.py'
 ]
 
 def play(tmp):

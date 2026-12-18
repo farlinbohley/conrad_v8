@@ -8,12 +8,15 @@ const path=require('path'),{pathToFileURL}=require('url');
   const errors=[];
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
   await p.goto(pathToFileURL(path.join(__dirname,'../Guide.html')).href);
+  assert(await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.querySelector(a.hash))));
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('a[href^="https://"]')].map(a=>a.hostname).sort()),['docs.waveshare.net','save.0531yun.com']);
   assert.equal(await p.locator('.check input').count(),6);
   assert.equal(await p.textContent('#status'),'0 of 6 checks');
-  await p.check('#probeOK');await p.check('#logOK');
-  assert.equal(await p.textContent('#status'),'2 of 6 checks');
+  await p.check('#hardwareOK');await p.check('#probeOK');await p.check('#logOK');
+  assert.equal(await p.textContent('#status'),'3 of 6 checks');
   await p.reload();
-  assert.equal(await p.textContent('#status'),'2 of 6 checks');
+  assert.equal(await p.textContent('#status'),'3 of 6 checks');
+  assert(await p.isChecked('#hardwareOK'));
   assert(await p.evaluate(()=>[...document.images].length===7&&[...document.images].every(x=>x.naturalWidth===800&&x.naturalHeight===480)));
   for(let i=0;i<await p.locator('summary').count();i++)await p.locator('summary').nth(i).click();
   for(const width of [1220,910,820,425,360,320]){
