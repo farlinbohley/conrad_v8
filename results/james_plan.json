@@ -1,0 +1,18 @@
+{
+  "market": "Virginia James basin, with specific breakout for Rivanna 02080204",
+  "scope": "New public reporting stations in familiar watersheds. Not a test of a named volunteer program or a geographically independent evaluation.",
+  "rule": "All Virginia WQP STORET stream sites listed for E. coli in 2025 through 11 Dec 2026 within 020802 excluding station IDs in prior extracts. Apply the original same-activity or same-time strict quality filters and first paired daily match. Fixed profiles using 2013 through Dec 17 2024. No selection on lab results.",
+  "main": "Combo in range with simulated register precision, no prior rainfall. V8.0 station then map fallback. Report flags and review separately. Check against historical station rate and match three cheaper probes on eligible profiled visits. Shared T, pH, EC inputs to define the matched cohort. Do not use these visits to refit.",
+  "secondary": "Rain where available, basin coverage, smaller probes with and without profile, context-only comparator. Evaluate extra model results retrospectively on earlier US groups separately.",
+  "sha256": {
+    "results/compact/lock.json": "0ab50f6f98fe0dbb1ae8ced2cd837047a2f854b0a0e6c90d9a88c15c1d4fa575",
+    "results/release.json": "71ed0456461566a19b7daea915b903df2ab2187fbd769c38f78c80a5150aa2a7",
+    "research/raw/51_station.zip": "51b2a4ee72a9ecfd74f4ace865d2c3ab4eb133c3c6c401ee89716adca5812a3f",
+    "results/review.json": "b450bab128c5670eb1bb6d913e6ae609fd13cbf603107da84d39fbd9ec44d487",
+    "data/james_candidates.csv": "6b37c067fede5aefcc63ff6d40ab3324eb4aab1d1f7c08b747d932c16331dda3",
+    "research/james_data.py": "2cdd3c17ffa4f92cf710f723831ac8ee2e400604a67fccf71006721f28569544",
+    "research/more_rows.py": "b1bdb043432fb280f28215fb76f18f4adbd4874b2659765675cbc142293433da",
+    "research/transfer.py": "0767be71899a22a0a1856067d114f41a8fd66c84e94239450cf2134e220b5cb9",
+    "research/field_check.py": "035621b5643be40f464d525569204a9913d0866f9934dee773efb3dd2a88d1e2"
+  }
+}

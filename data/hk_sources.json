@@ -1,0 +1,98 @@
+[
+  {
+    "year": 2010,
+    "sha256": "8c0da74d08fb3a9d72de014c2b138030a40d58e4e116cd238c2c9a17372b9713",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2010-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2011,
+    "sha256": "c5caa636289a1d38def7241d46d2949dba4be24e7d5cd80643522f14531dbb14",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2011-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2012,
+    "sha256": "f81160780a600d9db8bdce375f68663a0217ec4870d1c1d13305f51961d985a9",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2012-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2013,
+    "sha256": "e9b6fc3ffb8541a359eaf72857aacc7596e5dc2209d485ea3b98862d03946a4f",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2013-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2014,
+    "sha256": "85bfc10712f02d3383230adf8cb19d5d692134f1318cb382b2db89aa9d0fbe27",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2014-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2015,
+    "sha256": "1cb9fcb8306c9cb1538fa853eb1bff83a44a5e683f219bdae75e954e97bb3c83",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2015-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2016,
+    "sha256": "81b9e836c4f3c83845187b638f91a6d2c46831b789e351c79b3fa6dca90ae207",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2016-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2017,
+    "sha256": "e79b461f4756c4fad3a0f5f6d65dd1b31a1d07b41ef303a151d2047503ebd1a4",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2017-en.csv",
+    "rows": 968
+  },
+  {
+    "year": 2018,
+    "sha256": "cac7a7d6d7bfcc0a5451efadd46d2182c61707ef98dcdf888f927388a3bf242e",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2018-en.csv",
+    "rows": 976
+  },
+  {
+    "year": 2019,
+    "sha256": "5e217a6585e4770b20a65d82a998878f885e8204d0b099d0a71dea31702c1a2f",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2019-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2020,
+    "sha256": "e40ee887e59cc66188bc3818261a706af3dccc1ef9cd02923b17d66539e8a227",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2020-en.csv",
+    "rows": 665
+  },
+  {
+    "year": 2021,
+    "sha256": "3cfbf04f587c14eefda954519d56a5ed14abcf447486a0e0d039b0525e6f047e",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2021-en.csv",
+    "rows": 887
+  },
+  {
+    "year": 2022,
+    "sha256": "c4dd359cde535a6c63fc2fb0333c1aeee0b78b02940c13085d458ace6bbe5ce1",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2022-en.csv",
+    "rows": 917
+  },
+  {
+    "year": 2023,
+    "sha256": "24145f0f89a83f7605c49e0d68c2f5e989932db0be3bf3d91a0e55548ccbb1fd",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2023-en.csv",
+    "rows": 984
+  },
+  {
+    "year": 2024,
+    "sha256": "7e85040c021b2dd44d7e81ab8591e2ad3f4da73464ebe5e13829885cc856bff9",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2024-en.csv",
+    "rows": 976
+  },
+  {
+    "year": 2025,
+    "sha256": "93bbd3a8dbe1e5b0e74f3b5ef9e503248cff1c1517de6ce22be1a72e49355ae9",
+    "url": "https://cd.epic.epd.gov.hk/riverpsi/en/riverhistorical/river-historical-2025-en.csv",
+    "rows": 984
+  }
+]

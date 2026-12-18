@@ -1,0 +1,62 @@
+{
+  "test_000.zip": {
+    "sha256": "a46aa7254b78ee6a848f6853c8eecb501063a9c6f6082ae836fe56afe7949138",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-BFL000.90&siteid=21VASWCB-3-BFL002.90&siteid=21VASWCB-3-BLC001.08&siteid=21VASWCB-3-BLK002.54&siteid=21VASWCB-3-BLS000.08&siteid=21VASWCB-3-BLU000.80&siteid=21VASWCB-3-BRW000.29&siteid=21VASWCB-3-BTL000.94&siteid=21VASWCB-3-BUC001.54&siteid=21VASWCB-3-CAE000.25&siteid=21VASWCB-3-CAT011.62&siteid=21VASWCB-3-CLB000.50&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_012.zip": {
+    "sha256": "6e24145c2813134bc69701145477ffcbe5b0f877bc5a0d2328694f838cc8012a",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-CON002.26&siteid=21VASWCB-3-DPR001.70&siteid=21VASWCB-3-DRN001.81&siteid=21VASWCB-3-ELM002.92&siteid=21VASWCB-3-FIR002.35&siteid=21VASWCB-3-FLA001.93&siteid=21VASWCB-3-GAR000.95&siteid=21VASWCB-3-GAR005.59&siteid=21VASWCB-3-GLC002.03&siteid=21VASWCB-3-GLL001.98&siteid=21VASWCB-3-GRT001.70&siteid=21VASWCB-3-HAL000.57&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_024.zip": {
+    "sha256": "874678c60164e7c337d050dd8f5d1a7dc62759e1ec8ab5437684e9c3c6c2e5aa",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-HAZ005.98&siteid=21VASWCB-3-HAZ018.29&siteid=21VASWCB-3-HAZ026.16&siteid=21VASWCB-3-HAZ032.54&siteid=21VASWCB-3-HAZ034.96&siteid=21VASWCB-3-HAZ039.26&siteid=21VASWCB-3-HIT001.37&siteid=21VASWCB-3-HOK011.45&siteid=21VASWCB-3-HRN000.80&siteid=21VASWCB-3-HUE000.20&siteid=21VASWCB-3-HUE007.31&siteid=21VASWCB-3-HUE009.13&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_036.zip": {
+    "sha256": "a7e3402208d55b0b1ee3ad7455f534512e5ba210d0b2d469713313971a0bc5a5",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-INA000.38&siteid=21VASWCB-3-IND001.14&siteid=21VASWCB-3-JOA000.80&siteid=21VASWCB-3-JOR000.50&siteid=21VASWCB-3-LIK002.12&siteid=21VASWCB-3-MIC001.66&siteid=21VASWCB-3-MLR001.11&siteid=21VASWCB-3-MTL004.82&siteid=21VASWCB-3-MTN000.59&siteid=21VASWCB-3-MTN005.79&siteid=21VASWCB-3-MTN014.88&siteid=21VASWCB-3-MTN022.01&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_048.zip": {
+    "sha256": "636568f877279926932f2a58ac5d51415f016c4ce12df3a37fc142dc343f9e18",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-MTN027.08&siteid=21VASWCB-3-MTR003.51&siteid=21VASWCB-3-MUU000.82&siteid=21VASWCB-3-MUY003.63&siteid=21VASWCB-3-PEE004.46&siteid=21VASWCB-3-PIS009.24&siteid=21VASWCB-3-RAP006.53&siteid=21VASWCB-3-RAP030.21&siteid=21VASWCB-3-RAP055.84&siteid=21VASWCB-3-RAP066.54&siteid=21VASWCB-3-RAP077.28&siteid=21VASWCB-3-RIC003.85&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_060.zip": {
+    "sha256": "a1a0c62b29b91024473ddfafb1a31684b4ff41cf8f699e9c5e331400e7c5b341",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-RIP000.22&siteid=21VASWCB-3-ROB001.90&siteid=21VASWCB-3-ROB017.24&siteid=21VASWCB-3-ROE000.75&siteid=21VASWCB-3-ROE002.83&siteid=21VASWCB-3-RPP110.57&siteid=21VASWCB-3-RPP142.36&siteid=21VASWCB-3-RPP147.49&siteid=21VASWCB-3-RPP150.32&siteid=21VASWCB-3-RPP163.41&siteid=21VASWCB-3-RPP170.36&siteid=21VASWCB-3-RPP175.51&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_072.zip": {
+    "sha256": "221584101a68967e0c7089ea40ae413a8b5ed59d8b0624a635c0cbbe1b2b255a",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-RPP186.59&siteid=21VASWCB-3-RUF000.81&siteid=21VASWCB-3-RUS003.23&siteid=21VASWCB-3-SOT001.00&siteid=21VASWCB-3-SUT002.62&siteid=21VASWCB-3-TBS001.08&siteid=21VASWCB-3-THM001.40&siteid=21VASWCB-3-THO000.08&siteid=21VASWCB-3-THO006.50&siteid=21VASWCB-3-THO014.37&siteid=21VASWCB-3-THO024.12&siteid=21VASWCB-3-THR000.50&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_084.zip": {
+    "sha256": "cb7748ff8e280fa11700fa1e13f8d05f0cf46fcc5629b062ac0a0cd6416c1858",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-3-THU004.69&siteid=21VASWCB-3-THW000.55&siteid=21VASWCB-3-WAE000.72&siteid=21VASWCB-3-WAF000.82&siteid=21VASWCB-3-WNR000.88&siteid=21VASWCB-3-XBO000.26&siteid=21VASWCB-3-XHH000.24&siteid=21VASWCB-8-ACQ001.35&siteid=21VASWCB-8-BEV003.16&siteid=21VASWCB-8-BEV006.78&siteid=21VASWCB-8-BEV008.47&siteid=21VASWCB-8-BRC001.88&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_096.zip": {
+    "sha256": "60ff44c718d0b2053889197bcc6d8408f8215ddf6f17dd493d1cfefb86cd3caf",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-8-CON005.38&siteid=21VASWCB-8-CPL004.15&siteid=21VASWCB-8-CPL011.27&siteid=21VASWCB-8-CPN000.05&siteid=21VASWCB-8-DKW000.12&siteid=21VASWCB-8-DOC000.69&siteid=21VASWCB-8-DRL000.85&siteid=21VASWCB-8-FBC003.35&siteid=21VASWCB-8-FRK006.02&siteid=21VASWCB-8-GMC002.19&siteid=21VASWCB-8-GVL000.56&siteid=21VASWCB-8-HBS001.85&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_108.zip": {
+    "sha256": "75f5873179fa899870eab606a6b63091753903f8b9937100f156112cec6e412b",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-8-HCN000.20&siteid=21VASWCB-8-HER000.33&siteid=21VASWCB-8-HER005.12&siteid=21VASWCB-8-HSN002.12&siteid=21VASWCB-8-LTL009.54&siteid=21VASWCB-8-LTL030.55&siteid=21VASWCB-8-MAR003.24&siteid=21VASWCB-8-MAR008.23&siteid=21VASWCB-8-MAR011.09&siteid=21VASWCB-8-MAR014.20&siteid=21VASWCB-8-MAT001.87&siteid=21VASWCB-8-MCP002.42&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_120.zip": {
+    "sha256": "84462b1d9b8a3fd8b391ce8c2e548469f09377565a051b66b6c6045d1ee1af3b",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-8-MLL001.19&siteid=21VASWCB-8-MNQ004.19&siteid=21VASWCB-8-MOT002.62&siteid=21VASWCB-8-MPN054.17&siteid=21VASWCB-8-MPN075.84&siteid=21VASWCB-8-MPN083.62&siteid=21VASWCB-8-MPN090.74&siteid=21VASWCB-8-MPN094.79&siteid=21VASWCB-8-MPN101.86&siteid=21VASWCB-8-MTA001.69&siteid=21VASWCB-8-MTA008.96&siteid=21VASWCB-8-NAR005.42&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_132.zip": {
+    "sha256": "651c625682605f99da589f5ab22c7503ad1987b8a4364c86a009607a2d09bc29",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-8-NAR033.92&siteid=21VASWCB-8-NAR061.09&siteid=21VASWCB-8-NFD002.26&siteid=21VASWCB-8-NIR003.96&siteid=21VASWCB-8-NST003.46&siteid=21VASWCB-8-PCT002.29&siteid=21VASWCB-8-PCT006.34&siteid=21VASWCB-8-PCT010.10&siteid=21VASWCB-8-PGN002.42&siteid=21VASWCB-8-PMC009.85&siteid=21VASWCB-8-PMC014.75&siteid=21VASWCB-8-PMK082.34&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_144.zip": {
+    "sha256": "bae4b969d30300eb35072ed6a69124c9dda231aab5dcd9a044bf6811cbccf468",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-8-PNI002.43&siteid=21VASWCB-8-POR004.13&siteid=21VASWCB-8-POR008.97&siteid=21VASWCB-8-POR015.70&siteid=21VASWCB-8-POR023.95&siteid=21VASWCB-8-RDY003.43&siteid=21VASWCB-8-ROT001.09&siteid=21VASWCB-8-SAR001.11&siteid=21VASWCB-8-SAR035.05&siteid=21VASWCB-8-SAR068.57&siteid=21VASWCB-8-SAR089.35&siteid=21VASWCB-8-SLN001.46&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "test_156.zip": {
+    "sha256": "92d3fe127c1e4af18d894a4478deec805f5d68d8f6ec726bd1eca118bb045ea2",
+    "url": "https://www.waterqualitydata.us/wqx3/Result/search?siteid=21VASWCB-8-STH004.37&siteid=21VASWCB-8-STH010.79&siteid=21VASWCB-8-TAR002.40&siteid=21VASWCB-8-TPT004.37&siteid=21VASWCB-8-TRY004.98&siteid=21VASWCB-8-XHZ000.15&siteid=21VASWCB-8-XJV001.81&providers=STORET&characteristicName=Escherichia+coli&characteristicName=Temperature%2C+water&characteristicName=Specific+conductance&characteristicName=pH&dataProfile=basicPhysChem&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  },
+  "51_station.zip": {
+    "sha256": "51b2a4ee72a9ecfd74f4ace865d2c3ab4eb133c3c6c401ee89716adca5812a3f",
+    "url": "https://www.waterqualitydata.us/wqx3/Station/search?statecode=US%3A51&providers=STORET&characteristicName=Escherichia+coli&startDateLo=01-01-2025&startDateHi=12-11-2026&mimeType=csv&zip=yes"
+  }
+}

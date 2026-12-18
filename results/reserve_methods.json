@@ -1,0 +1,19 @@
+{
+  "title": "Third Virginia study. Research ranking only.",
+  "primary": "Among 2025–26 retained visits to sites with at least three valid earlier CFU/100 mL station-days, compare the existing Regional audit combo vs its historical-rate control on the same records. Freeze through 17 Dec 2024. No annual updating, time-of-day, coordinates or rain in the regional methods. Round eligible Virginia historical and later meter values to the supported resolution. The shared research event is strictly >235 per 100 mL. Selection cannot use labels.",
+  "endpoint": "Count of elevated visits among the highest scoring floor(n/3) visits in the entire retained later cohort. Split ties evenly at the quota (expected count). Compare gain over historical rate. Two-sided 95% paired bootstrap interval for that difference per 100 slots by HUC8 with 5000 resamples, recomputing the quota. Retrospective ranking only, no contemporaneous capacity or field-performance claim.",
+  "secondary": "Also one sixth and one half, by calendar year and calendar quarter, a quota within each year-month, AUROC, and ordinary fixed cutoffs. Flags from local models at 0.50 and 0.35. V8 station model with only the same historical records at the published standard and review cutoffs. Separate exploratory hybrid fixed at a 50/50 average of V8 and the local combo for ranking only. No threshold search. No coefficients or station entries from this follow-up are included in the device.",
+  "comparison": "Use the same ranking diagnostic retrospectively on James and previous Virginia records restricted to CFU/100 mL and on the public Laos example at the original file precision using pre-2018 local histories. Do not apply V8 geography abroad. The previous cohorts have been examined and are exploratory. Report coverage, seasons and failures, even when the simple control wins.",
+  "inputs": {
+    "results/reserve_plan.json": "e05c0deb88f1b89f55c13be658400874783d883568c098508557783a8248d803",
+    "research/capacity.py": "13ea28705eb4cdf47824ee46d0e37af1cc6cbb40c49e7d72c1b658a881008e45",
+    "data/reserve_past.csv": "33cf8a47a401f940e37cd193fb83aa4b00d6195970ec96a66bfc15a4eb474f0d",
+    "data/reserve_past_sources.json": "e88fd216a7ec59379948a146262c864d48e8744e7fdc23005cd9218fb0a1eb11",
+    "field_release.py": "93bf5f37e4036d905f7006417232bb7d87f1ec45343c9006de6929c30a07e1c2",
+    "field_model.py": "3618135ecabd4d837bf3b38e1e4eca484ef25405ce226e5737e84ab62b999828",
+    "season.py": "6977c96c7637f9cddbff4b8b183123d2c587b6d1f0066e1710c62d945c350e48",
+    "context_model.py": "d13b768b5742866596c269182e47ce618ed87d1fa4ac45a89c5c9ac5beb15e1f",
+    "research/hardware_effect.py": "cef53b6b8836002647f37ef3cb8688a4c836ee7310c5de6175fd96c217959985",
+    "research/field_check.py": "035621b5643be40f464d525569204a9913d0866f9934dee773efb3dd2a88d1e2"
+  }
+}

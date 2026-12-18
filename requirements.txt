@@ -1,0 +1,13 @@
+# Research environment used for the published fits (CPython 3.13.3, macOS ARM64).
+# No Python packages are required for the offline web pages or the USB installer.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+xgboost==3.4.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+# Used only to regenerate the embedded typeface.
+matplotlib==3.11.2
+Pillow==13.0.0
+# Generating the print shopping sheet is optional and additionally uses reportlab==4.4.9.

@@ -1,0 +1,22 @@
+# Local tools, credentials and build caches
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+*.bak
+*.part
+*.url
+
+# Raw monitoring downloads can include personal contact details.
+# Keep the processed snapshots and source manifests in data/ instead.
+/research/*/*.zip
+/research/hk/
+
+# Regenerable training intermediates and print previews
+/results/**/development/
+/results/seasonal/*.csv.gz
+/docs/lab-2.png

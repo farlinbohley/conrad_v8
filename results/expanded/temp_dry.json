@@ -1,0 +1,15 @@
+{
+  "weights": {
+    "small:c:80": 0.125,
+    "balanced:c:150": 0.5,
+    "balanced:r:150": 0.375
+  },
+  "cutoff": 0.298,
+  "inputs": [
+    "temp",
+    "sin",
+    "cos",
+    "hour"
+  ],
+  "n_train": 39882
+}

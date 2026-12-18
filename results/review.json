@@ -1,0 +1,27 @@
+{
+  "standard": "71ed0456461566a19b7daea915b903df2ab2187fbd769c38f78c80a5150aa2a7",
+  "date_range": "2025-01-01 through 2026-12-11",
+  "selection": "At most 40 sites per state, diverse basins first then stable SHA256 rank. No training, V7 archive or first transfer HUC/site IDs. Compare the identical matched future rows.",
+  "primary": "US route with frozen station profiles through 2024-12-17 where available, map otherwise. Compare standard against additional review band. Report accuracy, recall, false positives and profile coverage. Secondary study without weather. No refitting.",
+  "formula": "Largest cutoff rounded down to 0.001 meeting at least 85% pooled recall separately in both historical development designs, capped at the existing cutoff.",
+  "sha256": {
+    "research/review_band.py": "dd4f46497a469a7029b0f6ef879a906a83d528e9bedb7a06dbf34e476acb327c",
+    "research/regions.py": "2a05ddf1530d95909deb799a4bd3bc1fc5c713ab2826fc0765671614dbca1e55",
+    "research/us_local.py": "3987d3715810e50a35ce4a071bc8963bc0f3731af1623c127e952fcc91ad9152",
+    "data/regional_candidates.csv": "5e3c9beab9d3fc99c080889a019dd0d0ba853c683af7ac57adb69852ce468302"
+  },
+  "review": {
+    "temp_dry": 0.217,
+    "temp_wet": 0.264,
+    "ph_dry": 0.226,
+    "ph_wet": 0.26,
+    "ec_dry": 0.23,
+    "ec_wet": 0.259,
+    "full_dry": 0.244,
+    "full_wet": 0.265,
+    "map_dry": 0.213,
+    "map_wet": 0.222,
+    "station_dry": 0.229,
+    "station_wet": 0.24
+  }
+}

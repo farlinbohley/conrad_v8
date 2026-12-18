@@ -1,0 +1,30 @@
+{
+  "weights": {
+    "balanced:c:240": 0.375,
+    "balanced:r:260": 0.375,
+    "detail:c:80": 0.25
+  },
+  "cutoff": 0.244,
+  "inputs": [
+    "temp",
+    "ph",
+    "log_ec",
+    "sin",
+    "cos",
+    "hour",
+    "lat",
+    "lon",
+    "log_n",
+    "level",
+    "rate",
+    "normal_ec",
+    "normal_ph",
+    "normal_temp",
+    "spread",
+    "last_age",
+    "delta_ec",
+    "delta_ph",
+    "delta_temp"
+  ],
+  "n_train": 32554
+}

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Conrad Field • USB setup & logs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff4f4;color:#103642;font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{width:min(730px,100%);padding:30px 17px 55px;margin:auto}
+header{background:#112f3c;color:white;padding:27px 27px 22px;border-radius:18px}
+h1,h2,p{margin:0}h1{margin:15px 0 5px;font-size:clamp(29px,5vw,38px);line-height:1.13;letter-spacing:-1.3px}
+p{margin:9px 0 16px;color:#465f68}header p{color:#d1e6ea;margin-bottom:0}
+header strong{font:700 12px Arial;color:#93e3d2;letter-spacing:1.45px}
+header svg{vertical-align:middle;margin-right:12px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:18px 0}
+button,a.btn{border:0;border-radius:10px;background:#006a64;color:white;font:650 16px -apple-system,Arial;min-height:47px;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;justify-content:center}
+button:disabled{background:#d5e1e3;color:#4d6670;cursor:default}nav button,.quiet{background:white;color:#305766}nav button[aria-pressed=true]{background:#143a48;color:white}
+section{border-radius:16px;background:white;border:1px solid #d1dddf;padding:24px}
+[hidden]{display:none!important}h2{font-size:23px;line-height:1.2}
+.warning{background:#fff2de;color:#723914;border-radius:10px;padding:13px 15px;font-size:15px;margin:15px 0}
+label{display:flex;gap:10px;margin:18px 0;align-items:flex-start}input[type=checkbox]{height:22px;width:22px;min-width:22px;accent-color:#006963;margin:2px 0 0}select{font:inherit;background:white;border:1px solid #9cb6bd;max-width:100%;width:100%;padding:12px;border-radius:7px;color:inherit}progress{width:100%;height:17px;accent-color:#007d72}
+#status{font-weight:600;margin:9px 0 0;overflow-wrap:anywhere}#status[data-error=true]{color:#893717}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 13px}small,footer{color:#4a646e;font-size:13px}footer{padding:16px 4px}
+details{margin-top:14px}summary{font-weight:600;cursor:pointer}pre{font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;max-height:310px;overflow:auto;background:#e1eaeb;padding:12px;border-radius:9px}
+#events:empty{display:none}code{font-size:.94em}button:focus-visible,select:focus-visible{outline:3px solid #e8a248;outline-offset:2px}a{color:#006761}
+</style></head><body><main>
+<header><strong><svg width="30" height="23" viewBox="0 0 36 26"><path d="M3 8Q10 1 18 7T33 7M3 18Q10 11 18 17T33 17" stroke="#80e0cf" stroke-width="4" fill="none" stroke-linecap="round"/></svg>CONRAD FIELD　/　V8</strong>
+<h1>USB setup &amp; logs</h1><p>For the Waveshare ESP32-S3-Touch-LCD-4.3B only. Open locally in desktop Chrome or Edge. The firmware and installer are embedded here.</p></header>
+<nav><button id="installTab" aria-pressed="true">Install firmware</button><button id="logsTab" aria-pressed="false">Export readings</button></nav>
+<section>
+<div id="installView">
+<h2>Check the label on the board</h2>
+<p>Unplug the probe and 12 V supply. Attach only the screen, using a USB-C <b>data</b> cable. Close any open serial monitor. Connect to the new USB serial port.</p>
+<select id="board" aria-label="Printed board model">
+<option value="">Choose the matching model…</option><option value="28141">28141 · ESP32-S3-Touch-LCD-4.3B-BOX</option>
+<option value="27848">27848 · ESP32-S3-Touch-LCD-4.3B</option></select>
+<div class="warning">Connecting restarts the board. Installing replaces its current application and partition table. Back up anything important first. Use a dedicated development board. A chip ID alone cannot confirm the screen model.</div>
+<div class="row"><button id="connect" disabled>1　Connect &amp; check</button><button class="quiet" id="disconnect" hidden>Disconnect</button></div>
+<div id="step2" hidden><label><input type="checkbox" id="confirm"><span>I checked the 4.3B model, disconnected external power and want to replace the existing firmware.</span></label>
+<button id="flash" disabled>2　Install &amp; verify</button></div>
+</div>
+<div id="logsView" hidden>
+<h2>Read a Conrad Field device</h2>
+<p>Power off first. Disconnect the probe and external supply. Connect the programmed board using USB only and wait for Live. This reads saved data without installing firmware, clearing records or sending data to a server.</p>
+<div class="row"><button id="export" disabled>Read device log</button><button id="test" disabled>Run replay check</button><a class="btn" id="download" hidden>Save CSV</a></div>
+<small>Up to 32 readings, oldest first. Import the site_code column as text to keep leading zeros.</small></div>
+<progress id="progress" value="0" max="100" aria-label="Progress"></progress>
+<p id="status" role="status">Checking the embedded firmware…</p>
+<pre id="events"></pre>
+<details><summary>Connection help</summary>
+<p>Use the board’s Type-C port and a data cable. If the port is busy, close other USB tools. To enter the bootloader manually, hold BOOT, tap RESET, release BOOT and reconnect to the USB serial port. Press RESET after installation if Live does not start. Keep external power off until you disconnect USB.</p>
+<p>If a write fails, reconnect in bootloader mode and retry the same package. Stop if the model or flash size differs. The probe can be absent during Replay. See the <a href="output/pdf/Shenzhen.pdf">wiring guide</a> before a powered test.</p>
+</details>
+</section>
+<footer>Build <span id="build">@@TAG@@</span> · 16 MB flash · OPI PSRAM · Four images verified separately. USB helper tested with simulated serial responses. Physical verification pending.
+<details><summary>Open-source notices</summary><pre>@@NOTICES@@</pre></details></footer>
+</main>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script type="module">
+const driver=()=>import("data:text/javascript;base64,@@DRIVER@@");
+@@USB@@
+</script></body></html>

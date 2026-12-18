@@ -1,0 +1,14 @@
+{
+  "count_rule": ">235 MPN/100mL only for project comparison",
+  "comparison": "2018-2021 later visits across seven sites. Refit local models on 2011-17 only. Also exclude each target site in a secondary fit. No US location in any fit.",
+  "base_release": "71ed0456461566a19b7daea915b903df2ab2187fbd769c38f78c80a5150aa2a7",
+  "cuts": {
+    "False": 0.157,
+    "True": 0.117
+  },
+  "inputs": {
+    "lao.csv": "04290bb963c398699111522a4288c6eaec2cc06de4d6467f5324621f291bab01",
+    "lao_estimates.csv": "0da3853ee5d428432817c34761ce9037b77a0bd08b4ec7a95533938d96601fd1",
+    "lao_test.py": "72ec06a690f325a6bde18379e0252fcf77406906ceacc3cdda40da67f757d004"
+  }
+}

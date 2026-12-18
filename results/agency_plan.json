@@ -1,0 +1,61 @@
+{
+  "title": "Regional generalization study on additional U.S. stations. Retrospective public records only.",
+  "sampling": "Previously unused station identifiers. Four agencies with usable MPN reporting in earlier project work, representing different U.S. regions. Use the existing 2025-26 WQP station lists. Exclude earlier site-specific requests and prior study data. Within agency, take one station per HUC8 at a time in deterministic digest order until 96. These are familiar agencies and some familiar basins. Station lists are conditional on having some E. coli data.",
+  "networks": {
+    "AZ": {
+      "network": "AZDEQ_SW",
+      "eligible": 216,
+      "selected": 96,
+      "basins": 20
+    },
+    "FL": {
+      "network": "21FLGW_WQX",
+      "eligible": 238,
+      "selected": 96,
+      "basins": 48
+    },
+    "IN": {
+      "network": "INSTOR_WQX",
+      "eligible": 341,
+      "selected": 96,
+      "basins": 11
+    },
+    "MN": {
+      "network": "MNPCA",
+      "eligible": 297,
+      "selected": 96,
+      "basins": 33
+    }
+  },
+  "dates": "History 2013-01-01 through 2024-12-17. Later visits 2025-01-01 through 2026-12-11.",
+  "criteria": "Retain MPN/100ML only. Existing exact-activity or exact timestamp parser. One day per site, prefer common activity, then earliest time and activity ID. No weather. Use raw and register-rounded instrument limits. No substitution for missing or censored data. Report eligible visits, agencies and excluded reports.",
+  "goals": "Compare an agency fit with other watersheds only against the same fit without sensors. Also test the existing local method with the station history available. Use a fixed retrospective follow-up workload within agency. Do not change the device.",
+  "inputs": {
+    "research/agency_source.py": "702270c3a4ebd423aa2b4cd06fdf51b4e8a6809e24297b906db77ba6192ee39d",
+    "data/agency_previously_queried.csv": "a105dd0387d5c5e44efcc3b1eeb19b94d43530bb3c72c994ece90f300cf8401d",
+    "research/collect.py": "d93cd4b623e8cadda1055915badbd0428b2c2f83bd6e9e94f54e8dda34196203",
+    "research/more_rows.py": "b1bdb043432fb280f28215fb76f18f4adbd4874b2659765675cbc142293433da",
+    "research/transfer.py": "0767be71899a22a0a1856067d114f41a8fd66c84e94239450cf2134e220b5cb9",
+    "data/train.csv": "ee19411366623ec16de11a578bf1ca6b2fab3c52fe64faf146d24d493638d3dc",
+    "data/additional.csv": "0d3fbff839db1598dadfeb3570943b784b2897e75e53843cd7950bfab5897586",
+    "data/archive.csv": "6ec1cc195fabd21e2d99e67261387649e4c5002e08551cdec010d8709cff27a7",
+    "data/transfer.csv": "c0c1bbf2f73d7dc53871ad907df20a6db7a514e2bded3192b17bfee70469ce2f",
+    "data/regional_test.csv": "550112e0c870d97fd4a775aa8a5ef347b4ba21c3a44333f0ee976262f14aa487",
+    "data/regional_pilot.csv": "686d4a829e581eb19c5a177a68126ce7c98ff1791b78179f5b1b9b04e156e01a",
+    "data/regional_history.csv": "8b88b0339cc5ab4d716b0d2a13a78fccc9ba664385aba89c4a6b7af51f5ab661",
+    "data/james_past.csv": "135f5011005773159d37d09f22f57a33a397405cd90677cd0e38a3027d03dd57",
+    "data/james_test.csv": "194013ec43ead58f4dd71af7c2c0e40923e7d4f3f2f91796308fb712ca8ee634",
+    "data/virginia_past.csv": "da1989d36271c54f9cd049c11627c01fc17c12370dba03c7fd6048801e7dd442",
+    "data/virginia_test.csv": "e0a95174a7b93c9be341cafcd2de599b492b5b11ebea65e6b8404e9dbbb41144",
+    "data/reserve_past.csv": "33cf8a47a401f940e37cd193fb83aa4b00d6195970ec96a66bfc15a4eb474f0d",
+    "data/reserve_test.csv": "94810d922bad1c3b05ba94bfab1755da1a005f7f2c33e06034c95e5f07d06648",
+    "data/transfer_measurements.csv": "169aa26b5e6bb8e1e55a548aa87b0fa4f7e27905ffa0c72c434ad508fb6fe5e6",
+    "data/additional_measurements.csv": "9607f63edb6e218a97262d4a05b32b5dd0f28c1e0dbef22e7a9c777ea5416c5d",
+    "data/regional_future.csv": "e13df190f880ca245cabc0631bb2e9fed94a9696de8e49ad6e717389b407d758",
+    "research/raw/04_station.zip": "67d6b74ad9a623e306d4bc19280aa2033f559808921421af056910bba4e1a752",
+    "research/regions/12_station.zip": "b9bd9855ed7e52a3a398f1839f6f286bb8c69251038b23fc405b1491aaa0afd9",
+    "research/raw/18_station.zip": "47f9ed3a43bda205255e78451325c12445ef03c6afc07a55f897acddfb4b10a1",
+    "research/regions/27_station.zip": "dd188e3a8dfba88d05da3b5f8b9e786429c715c40e72851f8752161ccec2ad9c",
+    "data/agency_candidates.csv": "4622acaa45b92372c69032cbdfb4c3ef5f0de3350041276862597ce25a62b20a"
+  }
+}

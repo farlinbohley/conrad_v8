@@ -1,0 +1,11 @@
+cohort,weather,scope,rows,sites,basins,positives,range_only,meter_high,same_activity,scored,scored_sites,known,known_sites,missed_coverage
+archive,dry,overall,1681,210,64,699,1557,112,,1557,199,1405,181,53
+archive,wet,overall,1681,210,64,699,1557,112,,1542,196,1390,178,57
+transfer,dry,overall,674,108,67,185,647,26,42.0,647,105,419,54,9
+transfer,wet,overall,674,108,67,185,647,26,42.0,646,105,419,54,9
+regional_test,dry,overall,583,110,67,149,545,38,160.0,545,109,436,73,14
+regional_test,wet,overall,583,110,67,149,545,38,160.0,535,105,431,73,20
+james_test,dry,overall,1665,162,7,271,1662,0,0.0,1662,162,1407,136,1
+james_test,dry,rivanna,118,11,1,20,118,0,0.0,118,11,107,10,0
+james_test,wet,overall,1665,162,7,271,1662,0,0.0,1662,162,1407,136,1
+james_test,wet,rivanna,118,11,1,20,118,0,0.0,118,11,107,10,0

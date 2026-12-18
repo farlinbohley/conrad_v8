@@ -1,0 +1,52 @@
+{
+  "board": "Waveshare ESP32-S3-Touch-LCD-4.3B-BOX 28141 or 4.3B 27848",
+  "core": "esp32:esp32@3.3.7",
+  "build": "5a852e1aa446",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB",
+  "flash_mode": "dio",
+  "flash_freq": "80m",
+  "flash_size": "16MB",
+  "images": [
+    {
+      "name": "bootloader.bin",
+      "address": 0,
+      "bytes": 19984,
+      "sha256": "5403ba8cdf81cbb47f2debe13c0f5ff5903540075ccaf3fac65f0ee68213cb7d"
+    },
+    {
+      "name": "partitions.bin",
+      "address": 32768,
+      "bytes": 3072,
+      "sha256": "ace02503447d0f470692e65fa76002f2d77a92dc81cd3813d8aa66718d716da9"
+    },
+    {
+      "name": "boot_app0.bin",
+      "address": 57344,
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "name": "application.bin",
+      "address": 65536,
+      "bytes": 3000128,
+      "sha256": "d0979ac3d1acb13ec5b51f038c92824998cc3a341940879baab2f2a5415eda3b"
+    }
+  ],
+  "source": {
+    "App.h": "4895810e3e7dcdb97c6e684de1523d413b65ffa8743e742383ba3e77e5b48d3d",
+    "Board.h": "3267dcb7f22ae0d27b2978f8fc367b84e5fee6f918a6723707bd937d019096f9",
+    "Clock.h": "be3d2ab0f1275e2f61fa28582d482898788a7e00847a6f799b295dae722b7f19",
+    "ConradField.ino": "005812c0fb23e82cd6ede20ae40a669e94395a81a293b4bb681a9ca3d7c45846",
+    "Log.h": "cda6363ab7ed3fb5e75c82e34e2c75c5771e2a9a7b3cb806c553f09af096383b",
+    "Model.h": "8cf78ea016900d90df23f43ee4cccf3251871fd409cf088c345a9420ed3a9b95",
+    "Packed.h": "82544484fb0eb3746a04c7a7b30cf067d2f00dc95561073f522f356b66283468",
+    "Probe.h": "a21fb04a22e2f1975b58c65e1caa27f02d89ccd0a28c0463cf938d64497b818f",
+    "Replay.h": "139fe95ec47eebb448a38fd09528e7e575e5ca17bec3964435f89c49372801cc",
+    "Screen.h": "7c6cfde5c8280af0c9aa980224257af505e72c53086703a626bcb97bd875df54",
+    "Sites.cpp": "db20fe163aae7d3d89667aef6df87f3873e4c946102c041c882af535ea181190",
+    "Type.cpp": "9ff04f470c74c9d718073e4c4c35879ea29ba9bca00291c9528c3f28d81f26ad",
+    "Type.h": "698a37928c9463bfeb59170f33a177842f6a721e1b41d585fc36efb39b62007d",
+    "Views.h": "569f943853c5c3faa9c6e6f013a4f8c9dceeea373ad6b7da9992cf26d4b5f1c1",
+    "Weights.cpp": "2d7cd5fc72ce76dc1b74ef7949304388cb2d09321a6e120fa26ce89635bb70cb"
+  }
+}

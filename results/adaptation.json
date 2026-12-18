@@ -1,0 +1,64 @@
+{
+  "description": "New station study. V8 weights fixed. Apply known and no-profile models to earlier 2014-24 visits, recomputing eligible station history each January. Prior to the new test, choose the highest cutoff rounded down to thousandths catching 85% of older elevated results in each of the two groups. Primary transfer is James cutoffs on other Virginia watersheds. Local cutoffs and the equal-weight average are secondary. Include missing station fallback in all results.",
+  "inputs": {
+    "results/virginia_plan.json": "5d3c0c3328b6d25e2e06d615ac6f026adf1dde74c31bf742baf647d919510634",
+    "research/adaptation.py": "cede5ae950ac23f514fc421796e58fdbf63fe7549dea052b611345b4aa2f6e5d",
+    "data/james_past.csv": "135f5011005773159d37d09f22f57a33a397405cd90677cd0e38a3027d03dd57",
+    "data/virginia_past.csv": "da1989d36271c54f9cd049c11627c01fc17c12370dba03c7fd6048801e7dd442",
+    "field_extension.py": "fb03592d6a361cb266373e2116a7131c6cfff3bd88896c3033656034a5e2b5fb"
+  },
+  "thresholds": {
+    "james": {
+      "no_profile": {
+        "n": 867,
+        "events": 176,
+        "sites": 109,
+        "cutoff": {
+          "temp": 0.183,
+          "ph": 0.233,
+          "ec": 0.184,
+          "full": 0.239,
+          "mean_ph_combo": 0.237
+        }
+      },
+      "station": {
+        "n": 4909,
+        "events": 963,
+        "sites": 112,
+        "cutoff": {
+          "temp": 0.144,
+          "ph": 0.153,
+          "ec": 0.145,
+          "full": 0.144,
+          "mean_ph_combo": 0.164
+        }
+      }
+    },
+    "virginia": {
+      "no_profile": {
+        "n": 1096,
+        "events": 349,
+        "sites": 124,
+        "cutoff": {
+          "temp": 0.226,
+          "ph": 0.268,
+          "ec": 0.19,
+          "full": 0.283,
+          "mean_ph_combo": 0.289
+        }
+      },
+      "station": {
+        "n": 3731,
+        "events": 953,
+        "sites": 94,
+        "cutoff": {
+          "temp": 0.183,
+          "ph": 0.201,
+          "ec": 0.184,
+          "full": 0.182,
+          "mean_ph_combo": 0.199
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+cohort,sites,total,scored,elevated,elevated_unscored,same_activity,min_date,max_date,min_huc,unit
+james,162,1665,1662,271,1,0,2025-01-02,2026-11-30,7,CFU/100ML
+virginia,162,1512,1506,407,0,0,2025-01-15,2026-11-30,4,CFU/100ML

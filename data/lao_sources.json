@@ -1,0 +1,44 @@
+{
+  "9229.tab": {
+    "sha256": "fb63e116cde84df46596387acf6073bf422c3efa1e83c383606b028058933e3c",
+    "url": "https://dataverse.ird.fr/api/access/datafile/9229",
+    "doi": "10.23708/1YZQHH",
+    "version": "3.2",
+    "credit": "Ribolzi et al., DataSuds, IRD, CC BY 4.0"
+  },
+  "8847.tab": {
+    "sha256": "fd5aa6afb9cd21a3fa679dafd791dfb2073a093812d4b07a684cc25d33fe74e9",
+    "url": "https://dataverse.ird.fr/api/access/datafile/8847",
+    "doi": "10.23708/1YZQHH",
+    "version": "3.2",
+    "credit": "Ribolzi et al., DataSuds, IRD, CC BY 4.0"
+  },
+  "9230.tab": {
+    "sha256": "2f912fcf935bf18f66468d244702ab3d32268770bce1fcaa123697a256693108",
+    "url": "https://dataverse.ird.fr/api/access/datafile/9230",
+    "doi": "10.23708/EWOYNK",
+    "version": "4.2",
+    "credit": "Ribolzi et al., DataSuds, IRD, CC BY 4.0"
+  },
+  "8850.tab": {
+    "sha256": "fd5aa6afb9cd21a3fa679dafd791dfb2073a093812d4b07a684cc25d33fe74e9",
+    "url": "https://dataverse.ird.fr/api/access/datafile/8850",
+    "doi": "10.23708/EWOYNK",
+    "version": "4.2",
+    "credit": "Ribolzi et al., DataSuds, IRD, CC BY 4.0"
+  },
+  "8852.tab": {
+    "sha256": "3c0632b34ac7a1a4cb9c10a7140044d9cf20908c1d9029f9172d664e089286d7",
+    "url": "https://dataverse.ird.fr/api/access/datafile/8852",
+    "doi": "10.23708/ZRSBM4",
+    "version": "1.2",
+    "credit": "Ribolzi et al., DataSuds, IRD, CC BY 4.0"
+  },
+  "8851.tab": {
+    "sha256": "fd5aa6afb9cd21a3fa679dafd791dfb2073a093812d4b07a684cc25d33fe74e9",
+    "url": "https://dataverse.ird.fr/api/access/datafile/8851",
+    "doi": "10.23708/ZRSBM4",
+    "version": "1.2",
+    "credit": "Ribolzi et al., DataSuds, IRD, CC BY 4.0"
+  }
+}

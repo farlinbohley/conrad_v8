@@ -1,0 +1,417 @@
+{
+  "version": "8.0",
+  "threshold": "strictly above 235 per 100 mL",
+  "through": "2024-12-17",
+  "slots": [
+    "temp",
+    "ph",
+    "log_ec",
+    "sin",
+    "cos",
+    "hour",
+    "r1",
+    "r2",
+    "r3",
+    "r7",
+    "day2",
+    "day3",
+    "day4_7",
+    "weighted",
+    "lat",
+    "lon",
+    "log_fnu",
+    "log_n",
+    "level",
+    "rate",
+    "normal_ec",
+    "normal_ph",
+    "normal_temp",
+    "spread",
+    "last_age",
+    "delta_ec",
+    "delta_ph",
+    "delta_temp",
+    "season_level",
+    "season_rate",
+    "season_ec",
+    "season_ph",
+    "season_temp",
+    "season_d_ec",
+    "season_d_ph",
+    "season_d_temp"
+  ],
+  "policy": {
+    "default": "full_dry",
+    "rain": "prior 1, 2, 3 and 7 complete local days, all required",
+    "location": "Optional USGS station history when known. US coordinates otherwise. Omit both for field demo.",
+    "selection": "Greedy ensemble on matching forward observations. 70% basin and 30% time. Expanded must improve objective by 0.001, seasonal by 0.002.",
+    "primary": "Unseen US watersheds, transfer complete cases. Compare V7 to V8 map_wet using identical inputs. Also report full_wet and full_dry without location.",
+    "device": "Withhold measurements outside 0–45 C, 2–12 pH, 1–<2000 uS/cm. All complete archived records remain in scientific comparisons."
+  },
+  "models": {
+    "temp_dry": {
+      "pool": "core",
+      "directory": "results/models",
+      "weights": {
+        "medium:r:150": 0.375,
+        "medium:r:240": 0.25,
+        "balanced:r:80": 0.375
+      },
+      "cutoff": 0.241,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "temp_wet": {
+      "pool": "expanded",
+      "directory": "results/expanded",
+      "weights": {
+        "small:c:150": 0.625,
+        "medium:r:80": 0.125,
+        "detail:r:80": 0.25
+      },
+      "cutoff": 0.289,
+      "inputs": [
+        "temp",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ],
+      "n_train": 37868
+    },
+    "ph_dry": {
+      "pool": "core",
+      "directory": "results/models",
+      "weights": {
+        "medium:r:150": 0.375,
+        "balanced:r:240": 0.375,
+        "balanced:r:260": 0.25
+      },
+      "cutoff": 0.256,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "ph",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "ph_wet": {
+      "pool": "expanded",
+      "directory": "results/expanded",
+      "weights": {
+        "small:r:240": 0.375,
+        "detail:c:150": 0.375,
+        "detail:r:80": 0.25
+      },
+      "cutoff": 0.29,
+      "inputs": [
+        "temp",
+        "ph",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ],
+      "n_train": 37868
+    },
+    "ec_dry": {
+      "pool": "core",
+      "directory": "results/models",
+      "weights": {
+        "medium:r:80": 0.25,
+        "medium:r:240": 0.375,
+        "balanced:r:260": 0.375
+      },
+      "cutoff": 0.261,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "ec_wet": {
+      "pool": "expanded",
+      "directory": "results/expanded",
+      "weights": {
+        "small:r:80": 0.125,
+        "medium:r:150": 0.375,
+        "detail:c:80": 0.5
+      },
+      "cutoff": 0.282,
+      "inputs": [
+        "temp",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ],
+      "n_train": 37868
+    },
+    "full_dry": {
+      "pool": "core",
+      "directory": "results/models",
+      "weights": {
+        "medium:r:240": 0.375,
+        "balanced:r:150": 0.25,
+        "detail:r:150": 0.375
+      },
+      "cutoff": 0.283,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "full_wet": {
+      "pool": "expanded",
+      "directory": "results/expanded",
+      "weights": {
+        "small:c:80": 0.125,
+        "small:c:150": 0.5,
+        "detail:r:150": 0.375
+      },
+      "cutoff": 0.302,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ],
+      "n_train": 37868
+    },
+    "map_dry": {
+      "pool": "expanded",
+      "directory": "results/expanded",
+      "weights": {
+        "balanced:c:260": 0.25,
+        "detail:c:360": 0.25,
+        "detail:r:360": 0.5
+      },
+      "cutoff": 0.261,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "lat",
+        "lon"
+      ],
+      "n_train": 39882
+    },
+    "map_wet": {
+      "pool": "expanded",
+      "directory": "results/expanded",
+      "weights": {
+        "detail:c:360": 0.625,
+        "detail:r:360": 0.375
+      },
+      "cutoff": 0.272,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted",
+        "lat",
+        "lon"
+      ],
+      "n_train": 37868
+    },
+    "station_dry": {
+      "pool": "seasonal",
+      "directory": "results/seasonal",
+      "weights": {
+        "small:c:150": 0.25,
+        "balanced:c:240": 0.25,
+        "balanced:r:150": 0.5
+      },
+      "cutoff": 0.289,
+      "n_train": 32554,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "lat",
+        "lon",
+        "log_n",
+        "level",
+        "rate",
+        "normal_ec",
+        "normal_ph",
+        "normal_temp",
+        "spread",
+        "last_age",
+        "delta_ec",
+        "delta_ph",
+        "delta_temp",
+        "season_level",
+        "season_rate",
+        "season_ec",
+        "season_ph",
+        "season_temp",
+        "season_d_ec",
+        "season_d_ph",
+        "season_d_temp"
+      ]
+    },
+    "station_wet": {
+      "pool": "seasonal",
+      "directory": "results/seasonal",
+      "weights": {
+        "small:c:240": 0.5,
+        "medium:r:300": 0.125,
+        "balanced:c:80": 0.375
+      },
+      "cutoff": 0.294,
+      "n_train": 31120,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted",
+        "lat",
+        "lon",
+        "log_n",
+        "level",
+        "rate",
+        "normal_ec",
+        "normal_ph",
+        "normal_temp",
+        "spread",
+        "last_age",
+        "delta_ec",
+        "delta_ph",
+        "delta_temp",
+        "season_level",
+        "season_rate",
+        "season_ec",
+        "season_ph",
+        "season_temp",
+        "season_d_ec",
+        "season_d_ph",
+        "season_d_temp"
+      ]
+    }
+  },
+  "hashes": {
+    "context_model.py": "d13b768b5742866596c269182e47ce618ed87d1fa4ac45a89c5c9ac5beb15e1f",
+    "data/additional.csv": "0d3fbff839db1598dadfeb3570943b784b2897e75e53843cd7950bfab5897586",
+    "data/archive.csv": "6ec1cc195fabd21e2d99e67261387649e4c5002e08551cdec010d8709cff27a7",
+    "data/train.csv": "ee19411366623ec16de11a578bf1ca6b2fab3c52fe64faf146d24d493638d3dc",
+    "data/transfer.csv": "c0c1bbf2f73d7dc53871ad907df20a6db7a514e2bded3192b17bfee70469ce2f",
+    "enhance.py": "2385b680f032f081d28483281ee9ba88d1c10e5040d26e3b5ba65b2935ddfac2",
+    "field_model.py": "3618135ecabd4d837bf3b38e1e4eca484ef25405ce226e5737e84ab62b999828",
+    "field_release.py": "93bf5f37e4036d905f7006417232bb7d87f1ec45343c9006de6929c30a07e1c2",
+    "freeze.py": "e5884bdb687358ac53bcd7a7899454f5776520c721ad8087d1e839eb878d4936",
+    "results/candidates.csv": "0cbf81d0ce73e2de87dac94c31e41bcc099e12bd66a088830040d1828ee6fea2",
+    "results/expanded/ec_wet-detail-c-80.ubj": "d3c1b1b0780842cbd6d3e735836211366aa77d23bc721b73cbf8328d2718f7d6",
+    "results/expanded/ec_wet-medium-r-150.ubj": "9e2c9df654c12f3a6375c2ceeb0d468a94563e7520f1cb23f873d1b5db256f26",
+    "results/expanded/ec_wet-small-r-80.ubj": "0e8ed999da2e6399c8e6ff21deca4ecd9b95c14f4c57850ed97bd100b9bf9958",
+    "results/expanded/full_wet-detail-r-150.ubj": "96a1933dd0a833c2947fe215f1672d38a24d8ce0ac78e197f08a086e74cc3104",
+    "results/expanded/full_wet-small-c-150.ubj": "11c866a8526b47fffeffa0ee20b612b1528917c058ed4752389c364d72c3f4db",
+    "results/expanded/full_wet-small-c-80.ubj": "751f4ce845d939289ed107e8967355e17f85902a6c016332d03b39f127730523",
+    "results/expanded/map_dry-balanced-c-260.ubj": "4f3cb4cc116e2ea0da38bb108d82f2ab62b0f8a37641f84642551b3477d73cf8",
+    "results/expanded/map_dry-detail-c-360.ubj": "fc2b28f627cd1f36da1d821b124a476189ba2f05cb4e33d171d51e6fc4c672f7",
+    "results/expanded/map_dry-detail-r-360.ubj": "7e9fb1bb6616d63f3bc3b66058d91bcfcc15fc14340d2a1692a05360dcdc9a68",
+    "results/expanded/map_wet-detail-c-360.ubj": "1f819d1307e6d0ec73647c781706c675a5c8dd75e894f03d3898964ecbdaa8fa",
+    "results/expanded/map_wet-detail-r-360.ubj": "c3e0f7351f9b4d1590086633bd255abaf596c4a402b012e8e486bbe42da8f1d8",
+    "results/expanded/ph_wet-detail-c-150.ubj": "a3de33fd6c75d80f1e59d5b48ccdf35ad871837f08d223a0af2935d3b77555d9",
+    "results/expanded/ph_wet-detail-r-80.ubj": "b95b098a953886f42b28d7625cb26d184a0b6e76b2eefe0c25052aed3dd79edc",
+    "results/expanded/ph_wet-small-r-240.ubj": "1a7279535770b14d35cdc78a7f7e55a0a346a328d25df26235663a78d5286cb1",
+    "results/expanded/sites.csv": "3afb1fc61852e40de4f1a84c91335395efccf38845957005ab15261a02b5946e",
+    "results/expanded/temp_wet-detail-r-80.ubj": "9b770db8857e160028d84e281c0c22980a7daeada1de57911789878450d07907",
+    "results/expanded/temp_wet-medium-r-80.ubj": "51cd24352d2dea3db85c39b98f335932e5802b46608997ef3d1b785f3d7a027f",
+    "results/expanded/temp_wet-small-c-150.ubj": "108a15eeb1ce0c9cff50e5fcee29e4a9f7b9b7f3edc6c6c980cfc5c93db8c6ce",
+    "results/models/ec_dry-balanced-r-260.ubj": "587ff58d18747bb0452d5fd2e0fd6218ded005517c72a1081cb6d561db22111e",
+    "results/models/ec_dry-medium-r-240.ubj": "ab3432915e731b37cc4dfd17c46723a8c4dc7f1588b0ce38a6173fd19073218b",
+    "results/models/ec_dry-medium-r-80.ubj": "87adcac3a03c5ad6cb3de0d93760d0fb89446adcc4fce833947a712b1670cf54",
+    "results/models/full_dry-balanced-r-150.ubj": "35e540b427a6d5f56e1bb15845e6421cb92a0d202327df5a716a674520f86e8b",
+    "results/models/full_dry-detail-r-150.ubj": "a4b970a76ae1559f34f3867a4a3aa04a7ba2d8daad8ff052924bbbd92870769c",
+    "results/models/full_dry-medium-r-240.ubj": "7deb5c97b800946d8e7d84b184a53d6278d916402b4dfe059db54832a5359b85",
+    "results/models/ph_dry-balanced-r-240.ubj": "4bc95ae851e156e45cf626df552132f942fd09ee29ffdfdea44172382743aa55",
+    "results/models/ph_dry-balanced-r-260.ubj": "2b241799034f1e9b4f9ec658c8dba41e07395545fe992471497b976a0d566871",
+    "results/models/ph_dry-medium-r-150.ubj": "8b7658d20c64cba292596268621042fbf19922bf2225dd40aab0de7bfd3e29cf",
+    "results/models/temp_dry-balanced-r-80.ubj": "6853f7cb61a5cb284a0bb55d82a0b5f50d2ac5478ada8c64e9924f99471c906e",
+    "results/models/temp_dry-medium-r-150.ubj": "3e7100a1f1fd0c5961e836acd240a360e0ca97bb71654cde9c3f9910c763661d",
+    "results/models/temp_dry-medium-r-240.ubj": "2867e8335f529df224e347713e0ff96b523ae8b1f51dc2ba3846fc4919756948",
+    "results/seasonal/seasons.csv": "8e6c18ebd70508ee5d41a8e29e21b8b95d9dd4b8dc81e056ff131f100ab2fe52",
+    "results/seasonal/station_dry-balanced-c-240.ubj": "003cc1b2dfc22c6df770840bcca1538d3d4ff650d0712bb0596847a6221a81de",
+    "results/seasonal/station_dry-balanced-r-150.ubj": "46d8a0ece54d2d0157f189e24d19a7fe15aec776ac5bb013d005c6c760e8ecc1",
+    "results/seasonal/station_dry-small-c-150.ubj": "8bafaae30281eeb5549ae71b8907862832f3d0c05715de9182ef514825853423",
+    "results/seasonal/station_wet-balanced-c-80.ubj": "e34a7411efa3b56d84e306484a3995462257b2641c5cca857b1834fa168ce5d4",
+    "results/seasonal/station_wet-medium-r-300.ubj": "ad307d3a0d53af45da575127e8e35ad071a871771726cd15c7e81b1f8ac0f0b6",
+    "results/seasonal/station_wet-small-c-240.ubj": "fcdc0aec7469b3aa4c1c202f88aa05ea7b3373cebfb79896d7d454a264d72c23",
+    "season.py": "6977c96c7637f9cddbff4b8b183123d2c587b6d1f0066e1710c62d945c350e48",
+    "train.py": "f21df4c7fc15025821af999ee9f0ccaffc9f0561938973989eed56c918e38d22"
+  }
+}

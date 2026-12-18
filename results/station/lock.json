@@ -1,0 +1,84 @@
+{
+  "models": {
+    "station_wet": {
+      "weights": {
+        "small:c:240": 0.125,
+        "medium:c:150": 0.5,
+        "medium:r:300": 0.375
+      },
+      "cutoff": 0.269,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted",
+        "lat",
+        "lon",
+        "log_n",
+        "level",
+        "rate",
+        "normal_ec",
+        "normal_ph",
+        "normal_temp",
+        "spread",
+        "last_age",
+        "delta_ec",
+        "delta_ph",
+        "delta_temp"
+      ],
+      "n_train": 13649
+    },
+    "station_dry": {
+      "weights": {
+        "medium:c:240": 0.375,
+        "medium:r:240": 0.5,
+        "balanced:c:150": 0.125
+      },
+      "cutoff": 0.253,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "lat",
+        "lon",
+        "log_n",
+        "level",
+        "rate",
+        "normal_ec",
+        "normal_ph",
+        "normal_temp",
+        "spread",
+        "last_age",
+        "delta_ec",
+        "delta_ph",
+        "delta_temp"
+      ],
+      "n_train": 15032
+    }
+  },
+  "hashes": {
+    "data/train.csv": "ee19411366623ec16de11a578bf1ca6b2fab3c52fe64faf146d24d493638d3dc",
+    "context_model.py": "d13b768b5742866596c269182e47ce618ed87d1fa4ac45a89c5c9ac5beb15e1f",
+    "results/station/sites.csv": "6973857bc90a58641db21a53f477f02ab0e8ca26b0f171304cc56aac5b4f258f",
+    "results/station/validation.csv": "595f44c870ab0fe4b9029d49405207351913cd948a56d3b5f3194c9ab168d7b1",
+    "results/station/station_wet-small-c-240.ubj": "37e5d7fd1f9fa982b91614c60f8dfeff52e390ed4a18421bfa17d334c56abb69",
+    "results/station/station_wet-medium-c-150.ubj": "d0836022a40256fcea581322aae71dfe2c51d95258362d6b83f275b75b136dcd",
+    "results/station/station_wet-medium-r-300.ubj": "54fc9ef8df83c8f4e1a33fba4da28c60f33627f2ae9e929a1158f04f98229005",
+    "results/station/station_dry-medium-c-240.ubj": "b476de1433cdc85e4f7e07cb6ab69722c40be4bb8b05d631f89a9e7ce695bc5f",
+    "results/station/station_dry-medium-r-240.ubj": "869cd5ab7dbfbc5f47e24322f36f43acd3373a670997f3708548de5d91696617",
+    "results/station/station_dry-balanced-c-150.ubj": "5102b3b1d832c93745242f4e4959a3ff7566532c85d952954d6102007f5d30af"
+  }
+}

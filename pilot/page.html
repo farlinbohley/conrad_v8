@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Conrad Field · Pilot log</title>
+<style>@@CSS@@
+.top a{color:#9eebdc;font-size:14px}.top{flex-wrap:wrap;padding:15px 0}
+.intro{margin-bottom:21px}.intro p{max-width:770px}
+.cardLabel{font-size:12px;text-transform:uppercase;letter-spacing:.105em;font-weight:700}
+.dark .cardLabel,.dark a{color:#a4eede}
+.bigValue{font-size:clamp(28px,4.5vw,48px);font-weight:720;letter-spacing:-.026em;color:var(--gold);line-height:1.15;margin:6px 0 3px}
+.dark p{color:#d3e5e8;margin:5px 0 0}
+#figures{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+#figures>div+div{border-left:1px solid #395a65;padding-left:23px}
+#source{color:#9eeddb}.paired{color:var(--sea)}
+#identity{font-weight:650;margin:5px 0;color:#385562}
+input[type=file]{text-overflow:ellipsis;cursor:pointer;overflow:hidden}input::file-selector-button{cursor:pointer;background:#dceaea;border:0;padding:6px 11px;font:inherit;border-radius:6px;font-size:14px}
+label.file{margin:12px 0}
+label.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;line-height:1.4}
+label.check input{flex:0 0 auto;width:19px;height:19px;accent-color:var(--sea);margin:2px 0 0}
+#feedback{overflow-wrap:anywhere;margin-bottom:8px}#feedback[data-error=true]{color:#8c3810;font-weight:650}
+#planFields{display:grid;grid-template-columns:minmax(155px,1.8fr) 1fr 1fr;gap:9px;margin:12px 0}
+#planFields label{min-width:0}input[type=date]{min-width:0;max-width:100%}
+.scroll{margin-top:14px}.scroll table{width:100%}
+td,th{padding:10px 12px}
+.explain{font-size:14px}details{margin-top:17px}li{margin:9px 0;color:#3b555f}
+ol{padding-left:21px}code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+#output{scroll-margin-top:20px}footer{display:flex}
+@media(max-width:940px){#planFields{grid-template-columns:1fr 1fr}#planFields label:first-child{grid-column:1/-1}}
+@media(max-width:610px){#figures{grid-template-columns:1fr;gap:14px}#figures>div+div{border:none;border-top:1px solid #375763;padding:14px 0 0}.top .mark{width:100%}.wrap{width:calc(100% - 24px)}.top{gap:12px}.top a{font-size:13px}#figures .bigValue{font-size:34px}.intro{align-items:flex-start}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="mark">Conrad Field <small>V8.1</small></div><a href="../Conrad%20V8.html">Demo</a><a href="Guide.html">Build</a><a href="USB.html">Export</a><a href="Regional.html">Regional test</a></div></header>
+<main class="wrap">
+<noscript>Open this offline file with JavaScript enabled.</noscript>
+<div class="headline intro"><div><div class="over">FIELD PILOT　/　ONE DEVICE</div><h1>Account for every visit</h1>
+<p>Combine overlapping USB backups and check them against a schedule. Keep the field team blind to scores. Your records stay in this tab until you close it or save a file.</p></div>
+<button id="sample">Try 118 archived visits ↓</button></div>
+<div class="grid">
+<section class="paper"><div class="over">01　/　BEFORE YOU START</div><h2>Make a visit schedule</h2>
+<p>Plan one row per tag and local date. Adjust the weekly template to your partner’s existing visits. Keep a dated copy, including visits that fail.</p>
+<div id="planFields">
+<label>First visit<input id="start" type="date" min="2025-01-01" max="2099-12-31"></label>
+<label>Sites<input id="sites" type="number" min="1" max="100" value="6"></label>
+<label>Weeks<input id="weeks" type="number" min="1" max="52" value="12"></label>
+</div>
+<button id="plan" class="secondary">Save 72 planned visits ↓</button><p id="planNote" class="explain" role="status"></p>
+<p class="explain">On the touchscreen use <b>Local tag</b>. Enter <b>000001</b> for <b>L000001</b>. Keep the same tag, clock zone and probe throughout. Save USB exports frequently, well before the 32-record limit. Use a different folder for every device or reset.</p>
+<details><summary>How to fill the ten columns</summary>
+<ol class="explain">
+<li>Keep <b>tag</b> as L plus one to eight digits, including leading zeros. Use local <b>date</b> as YYYY-MM-DD. Remove personal details and keep a separate ID key. Set the matching rule before results arrive.</li>
+<li>First run the blank schedule with backups. Save the time draft. A single available reading can fill a missing <b>local_time</b> before any report is entered. Check every proposed HH:MM:SS against the original visit ID and time. Resolve repeats using the agreed rule. Missing or ambiguous times will stay unpaired.</li>
+<li>For locations outside the U.S. leave <b>station_id</b>, <b>latitude</b> and <b>longitude</b> blank. For the optional U.S. replay, enter the full agency ID from the <a href="data/firmware_sites.csv">directory</a> for that exact station or a confirmed U.S. freshwater coordinate pair from the partner. Use positive latitude, negative longitude and up to five decimals. Keep each location consistent across every row. Do not substitute a nearby station.</li>
+<li>Have the program match the independent E. coli report to the same visit before entering <b>ecoli_per_100ml</b> and <b>ecoli_unit</b>. Use exact results from one method, all CFU/100ML or all MPN/100ML. Leave both cells blank for missing, censored or disputed reports. Preserve the originals separately.</li>
+<li>Optionally enter the comparable time spent on data entry in <b>before_seconds</b> and <b>device_seconds</b>. Keep them both or neither. Save plain UTF-8 comma-separated values with the original header. Preserve leading zeros, local dates and seconds.</li>
+</ol></details>
+</section>
+<section class="paper"><div class="over">02　/　AFTER EACH EXPORT</div><h2>Check your files</h2>
+<label class="file">One schedule or completed register<input type="file" accept=".csv,text/csv" id="ledger"></label>
+<label class="file">All USB exports from one device<input type="file" accept=".csv,text/csv" multiple id="backups"></label>
+<p class="explain">Select the original CSV files together. Identical repeats count once. Conflicting sequence numbers stop the check. Only tagged, readings-only records from this build can join a visit.</p>
+<label>Analysis<select id="region"><option value="log">Log quality only · any region</option><option value="us">U.S. retrospective replay · analyst</option></select></label>
+<div id="cert" hidden><label class="check"><input type="checkbox" id="accepted"><span>I verified these are U.S. freshwater visits, the study period is over, and independent reports and exact locations have been checked. I will keep this analysis separate from water use decisions.</span></label></div>
+<p class="explain">For Southeast Asia keep <b>Log quality only</b>. The optional U.S. comparison uses no rain and only runs on matched visits with a confirmed location and report. It returns totals, never live scores.</p>
+<div class="inline"><button id="run">Check files</button><button id="clear" class="secondary">Clear inputs</button></div>
+<p class="explain" id="feedback" role="status">No files selected. Use the archive example to explore this page.</p>
+</section></div>
+<div id="output" hidden>
+<section class="dark"><div class="spread"><span id="source" class="cardLabel"></span><span id="probe"></span></div>
+<div id="figures">
+<div><div class="cardLabel">Paired / planned</div><div class="bigValue" id="matched"></div><p id="percent"></p></div>
+<div><div class="cardLabel">Reports without a match</div><div class="bigValue" id="missing"></div><p id="elevated"></p></div>
+<div><div class="cardLabel">Backup duplicates removed</div><div class="bigValue" id="overlap"></div><p id="unique"></p></div>
+</div></section>
+<section class="paper"><h2>What needs attention?</h2><p id="collect"></p><p id="savings"></p>
+<div class="inline" id="actions">
+<button class="secondary" id="draft">Save time draft ↓</button><button class="secondary" id="issues">Save exceptions ↓</button>
+<button id="summary">Save summary ↓</button><button id="paired" class="secondary">Save regional pairs ↓</button></div>
+<p id="pairNote" class="explain"></p><p class="explain">Keep original exports and the full visit register. Regional files include complete three-sensor pairs only. Add comparable prior records for the same tags before using the <a href="Regional.html">regional test</a>. A single 12-week pilot cannot establish transfer.</p></section>
+<section class="paper" id="us" hidden><div class="over">U.S. RESEARCH ONLY　/　NO WEATHER</div><h2>How many elevated visits did each rule miss?</h2>
+<p id="study"></p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Follow-up rule</th><th>Flagged</th><th>Caught</th><th>Missed</th><th>False alerts</th><th>Recall</th><th>Precision</th></tr></thead><tbody id="usRows"></tbody></table></div>
+<p class="explain">The comparison uses an independent result above 235 per 100 mL as a research benchmark. Recall is the share of elevated, scored visits caught. Precision is the share of follow-ups that were elevated. A dash means the denominator was zero. Small samples can produce unstable percentages. Do not select a new rule using these test results.</p></section>
+<section class="paper"><h2>Coverage by tag</h2><div class="scroll" tabindex="0"><table><thead><tr id="columns"></tr></thead><tbody id="tagRows"></tbody></table></div>
+<p class="explain" id="tagNote"></p></section>
+</div>
+<aside class="care">This is a retrospective research exercise. The probe cannot detect E. coli or establish water safety. Keep all scheduled independent tests and local reporting rules in place.</aside>
+<footer><span>Conrad Field · Pilot log</span><a href="Markets.html">Pilot plan</a><a href="Model.html">Evidence</a><a href="Sources.html">Credits</a></footer>
+</main>
+<script type="application/json" id="weights">@@MODEL@@</script>
+<script type="application/json" id="example">@@MOCK@@</script>
+<script>
+@@ENGINE@@
+@@CORE@@
+const deviceHeader=@@HEADER@@;
+@@PAGE@@
+</script></body></html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: file:; base-uri 'none'; form-action 'none'">
+<title>Conrad Field · From the box to the first saved reading</title>
+<style>
+:root{--sea:#006c63;--ink:#123440;--text:#3e5964;--dim:#495f69;--mint:#ddf3ed;--edge:#cededf;--cloud:#f0f5f5;--amber:#ffbe63;font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--cloud);font-variant-numeric:tabular-nums;scroll-padding-top:18px}
+*{box-sizing:border-box}body,h1,h2,h3,figure,p,ol,ul{margin:0}main{max-width:1100px;padding:24px 23px 60px;margin:auto}
+nav,.logo,.line,.status,.split,footer,.actions,.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav,footer{flex-wrap:wrap;font-size:14px}nav{margin:0 1px 19px}
+.logo{gap:8px;margin-right:auto;font-size:19px;font-weight:720;letter-spacing:-.03em}
+.logo svg{width:34px;fill:none;stroke:var(--sea);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--sea);font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #f09d38;outline-offset:4px}
+button,.button{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;min-height:44px;border-radius:9px;font:650 15px/1.35 -apple-system,Arial,sans-serif;color:#fff;background:var(--sea);border:0;cursor:pointer}
+header{background:#102f3d;border-radius:18px;color:white;padding:36px 38px;gap:30px}
+header h1{font-size:clamp(32px,4.2vw,46px);line-height:1.09;letter-spacing:-.04em;margin:10px 0 14px;max-width:17em}
+header p{color:#d8e7e9;max-width:565px}header img{width:43%;border-radius:9px;display:block}
+header .button{background:#8ae2cb;color:var(--ink)}header a{color:white}
+.actions{flex-wrap:wrap;justify-content:flex-start;margin-top:20px;gap:12px 20px}
+.over,th{font-size:12px;line-height:1.4;letter-spacing:1.1px;text-transform:uppercase;font-weight:740;color:var(--sea)}
+header .over{color:#95e1cf}
+.grid{display:grid;grid-template-columns:218px minmax(0,1fr);gap:20px;margin:20px 0}
+aside{position:sticky;top:16px;align-self:start}
+aside a{display:block;text-decoration:none;padding:8px 4px;font-size:15px;color:var(--text)}
+aside a:hover{color:var(--sea);text-decoration:underline}
+aside .over{margin:12px 4px}
+.box,section{background:white;border:1px solid var(--edge);border-radius:14px}
+.box{padding:17px 16px;margin:18px 0}.box strong{font-size:17px}.box p{font-size:13px;margin:8px 0 0}
+progress{width:100%;accent-color:var(--sea);height:12px;margin-top:8px}
+section{padding:28px 30px;min-width:0;margin-bottom:17px}
+h2{font-size:clamp(25px,3vw,31px);line-height:1.16;letter-spacing:-.035em;margin:7px 0 15px}h3{font-size:19px;letter-spacing:-.017em;line-height:1.32;margin:19px 0 5px}
+p,li{color:var(--text)}p{margin:7px 0 13px}p:last-child{margin-bottom:0}strong,b{color:var(--ink)}
+ol,ul{padding-left:22px;margin:9px 0 17px}li+li{margin-top:9px}
+figure{margin:17px 0 18px}figure img{display:block;border-radius:9px;width:100%;border:1px solid var(--edge)}figcaption,.dim,footer{font-size:13.8px;color:var(--dim);line-height:1.49}
+figcaption{margin-top:7px}
+.split{align-items:flex-start;gap:13px;margin:16px 0}.split>*{margin:0;flex:1;min-width:0}
+.note,.warn{background:var(--mint);border-radius:10px;color:#134844;padding:14px 17px;margin:15px 0}
+.warn{color:#713c19;background:#fff2dc}.warn b{color:#713c19}
+.check{display:flex;align-items:flex-start;gap:12px;font-weight:610;font-size:15px;color:#15504c;cursor:pointer;padding:15px 0 0;margin-top:20px;border-top:1px solid var(--edge)}
+input[type=checkbox]{margin:2px 0 0;accent-color:var(--sea);width:21px;height:21px;flex:none}
+table{width:100%;border-spacing:0;font-size:15px;text-align:left;margin:16px 0;line-height:1.43}
+th{background:#edf5f4;color:var(--dim);font-size:11px}td,th{padding:10px 11px;border-bottom:1px solid var(--edge);vertical-align:top}td:first-child{font-weight:660;width:26%}
+table.wires td:first-child{width:20%}tr td{overflow-wrap:anywhere}
+code,pre{font: .92em/1.5 ui-monospace,Menlo,Consolas,monospace;background:#edf4f4;color:var(--ink);border-radius:5px;word-break:break-word;padding:1px 4px}
+pre{padding:16px;white-space:pre-wrap;font-size:13px}
+details{border-top:1px solid var(--edge);padding:13px 0}summary{font-weight:660;cursor:pointer}
+details p{font-size:15px}.inline{color:var(--sea);background:var(--mint)}
+footer{gap:8px;padding:0 3px}.dot{display:inline-block;width:11px;height:11px;border-radius:4px;vertical-align:middle;margin-right:7px;border:1px solid #0002}
+@media(max-width:880px){.grid{display:block}aside{position:static;display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px}aside .over{display:none}aside .box{width:100%;margin:7px 0 17px}aside a{padding:5px 0;font-size:14px}.top{flex-direction:column;align-items:flex-start}header img{width:100%;max-width:560px}}
+@media(max-width:605px){main{padding:18px 12px 34px}header,section{padding:21px 17px}.split{flex-direction:column;gap:15px}table{font-size:13.3px}td,th{padding:8px 6px}.logo{width:100%;justify-content:flex-start}nav{gap:9px 14px}nav a{font-size:13.5px}li{padding-left:0}.actions{gap:13px}header img{max-width:100%}}
+@media print{body,:root{background:white;font-size:11pt}aside,nav,.actions,button{display:none}main{padding:0}.grid{display:block}section,header{break-before:page;border:0;padding:12px 0;margin:0}header{break-before:auto}.top{display:block}header,header p,header .over,header h1{background:white;color:var(--ink)}header img{width:85%;margin-top:24px}figure,.note,.warn,.check,details,tr{break-inside:avoid}h2,h3{break-after:avoid}figure img{max-width:480px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body><main>
+<nav><span class="logo"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 9L13 4L28 11L37 6M3 21L13 16L28 23L37 18"/></svg>Conrad Field</span><a href="../Conrad%20V8.html">Demo</a><a href="Taobao.html">Taobao list</a><a href="USB.html">USB setup</a><a href="Markets.html">Markets</a><a href="Regional.html">Regional test</a></nav>
+<header class="top">
+<div><div class="over">Build guide　 /　 V8.1</div>
+<h1>From the box to your first saved reading</h1>
+<p>Use a single RS485 water probe and a touchscreen. Once programmed, the display reads the probe, runs the model and stores the log without Wi-Fi, a phone or a laptop.</p>
+<div class="actions"><a class="button" href="../Conrad%20V8.html">Try it without parts ↗</a><a href="#order">Start building ↓</a></div></div>
+<img src="docs/tagged.png" alt="Software rendering of the Live screen in readings-only mode with a local tag">
+</header>
+<div class="grid">
+<aside><div class="over">On this page</div>
+<a href="#order">01　Check the parts</a><a href="#flash">02　Install and replay</a><a href="#wire">03　Connect the probe</a><a href="#check">04　Verify readings</a><a href="#place">05　Set the context</a><a href="#save">06　Save and export</a><a href="#region">07　Test a new region</a><a href="#help">08　Troubleshoot</a>
+<div class="box"><strong id="status" role="status">0 of 6 checks</strong><progress id="bar" max="6" value="0" aria-label="Bench checks complete"></progress><p id="storage">Tick each step as you go. These are your own checks.</p></div></aside>
+<div>
+<section id="order">
+<div class="over">01　/　Before ordering</div><h2>Match the exact versions</h2>
+<p><strong>For Shenzhen, start with the combination kit.</strong> Budget about ¥991–1,191 plus shipping and assembly. The lower-cost pH and temperature option is about ¥721–921. These estimates use mainland reference prices and an accessory allowance. Confirm the total and delivery date on Taobao.</p>
+<div class="actions"><a class="button" href="Taobao.html">Chinese seller messages ↗</a><a href="output/pdf/Shenzhen.pdf">中文采购与接线图 ↓</a></div>
+<table><thead><tr><th>Item</th><th>Required configuration</th></tr></thead><tbody>
+<tr><td>Touchscreen</td><td>Waveshare 微雪 <b>ESP32-S3-Touch-LCD-4.3B-BOX</b> 28141, or the bare 4.3B 27848. Look for 800 × 480, N16R8, RS485 A/B, 7–36 V DC and matching terminal plugs. Other 4.3-inch variants can have different wiring.</td></tr>
+<tr><td>Combo probe</td><td>Renke 建大仁科 <b>RS-PHEC5-N01-3</b>, freshwater K=1, RS485 Modbus RTU. Ask the seller to confirm temperature, pH and conductivity corrected to 25 °C (EC25), 1–2,000 µS/cm. Request the register table and the serial settings below.</td></tr>
+<tr><td>Power and cables</td><td>Enclosed protected, fixed 12 V DC supply rated for at least 2 A, with a switch and matching charger. Confirm it stays on at low loads. Ask a technician for a fused, insulated two-way harness with matching plugs, a dry junction box and strain relief. Add a USB-C data cable.</td></tr>
+<tr><td>Checks and care</td><td>Ask what comes in the box. Order compatible ready-made pH and EC check standards, correct electrode storage solution, rinse water and separate cups as needed. Ask a teacher for a reference thermometer.</td></tr>
+</tbody></table>
+<p class="warn"><b>Prototype status.</b> The firmware compiled and passed software tests. The screen images here come from the actual display code running in a simulator. No physical board, probe, battery life, accuracy or water resistance has been verified.</p>
+<label class="check"><input type="checkbox" id="parts">Seller confirmed the suffixes, plugs, power, protocol, total and delivery date.</label>
+</section>
+<section id="flash">
+<div class="over">02　/　USB only</div><h2>Load the program on the screen</h2>
+<p>Use the new screen at a dry desk. Keep the probe, battery and external DC source disconnected. The USB installer contains all four firmware images. No Python or Arduino installation is needed to use it.</p>
+<ol>
+<li>Unzip the whole package. Open <a href="USB.html">USB.html</a> in desktop Chrome or Edge with Web Serial. Connect the board’s USB-C port using a data cable. Close other serial monitors.</li>
+<li>Compare the printed label to the list. Select the exact model and press <b>Connect &amp; check</b>. Choose the board’s serial port. The installer checks the chip and flash. It cannot recognize the screen from the chip alone.</li>
+<li>Installation replaces the current firmware and partition table. Back up existing data before continuing. When the checks pass, confirm and press <b>Install &amp; verify</b>. Keep the cable attached until completion. Press RESET if Live does not open.</li>
+<li>Open <b>Replay</b>. Advance through the ten archived examples and reveal their lab values. On the computer, switch to <b>Export readings → Run replay check</b>. Expect <code>Replay self-test 10/10</code>. The probe can stay disconnected for this test.</li>
+</ol>
+<figure><img src="docs/replay.png" alt="Replay example three shows a false alert"><figcaption>Example 3 is a deliberate false-alert demonstration. The archived value is 120 MPN/100 mL. The result came from a historical lab report.</figcaption></figure>
+<p class="note"><b>Demo without hardware.</b> The first four records in the <a href="../Conrad%20V8.html">browser demo</a> illustrate a correct flag, a correct result below the cutoff, a false alert and a miss. A replay verifies the software only.</p>
+<label class="check"><input type="checkbox" id="flashOK">Touch works, all ten examples pass and Live shows no reading with the probe disconnected.</label>
+</section>
+<section id="wire">
+<div class="over">03　/　Power off</div><h2>Connect four probe wires</h2>
+<p>Disconnect USB and switch off the supply. Ask a teacher or qualified technician to identify the terminals and verify polarity, insulation, strain relief and the fuse before energizing the harness. Use the connector labels on the delivered unit. Wire colors below apply to the documented combo only.</p>
+<table class="wires"><thead><tr><th>Probe</th><th>Connect to</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><i class="dot" style="background:#935830"></i>Brown</td><td>Fused +12 V branch also feeding board <b>DC +</b></td><td>Probe power</td></tr>
+<tr><td><i class="dot" style="background:#192831"></i>Black</td><td>DC return shared with board <b>DC GND / −</b></td><td>Power return</td></tr>
+<tr><td><i class="dot" style="background:#ebc338"></i>Yellow</td><td>Board <b>RS485 A</b></td><td>Data A</td></tr>
+<tr><td><i class="dot" style="background:#2674b9"></i>Blue</td><td>Board <b>RS485 B</b></td><td>Data B</td></tr>
+</tbody></table>
+<p class="warn"><b>12 V goes only to the marked 7–36 V DC input and the approved probe power pair.</b> Keep it away from data terminals, GPIO, USB, I²C and the 3.7 V battery connector. Keep the screen, power pack, transmitter and every connection dry. Use the 12 V supply alone for operation. Power off and disconnect everything external before using USB.</p>
+<p>The screen already has the RS485 interface. No extra Arduino, ADC, converter, SD card, GPS module or soldering should be needed with the correct harness.</p>
+<div class="actions"><a class="button" href="output/pdf/Shenzhen.pdf#page=2">Open the wiring drawing ↗</a><a href="https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/">Board documentation</a></div>
+<label class="check"><input type="checkbox" id="wireOK">A qualified adult checked the unpowered connections against the delivered documentation.</label>
+</section>
+<section id="check">
+<div class="over">04　/　Controlled demonstration</div><h2>Verify each sensor before using the model</h2>
+<ol>
+<li>With the connections checked and USB removed, power the device. In <b>Setup → Probe profile</b> tap to cycle to your exact model. Use <b>Combo K=1</b> for the recommended single probe.</li>
+<li>Set <b>Local date and time</b> using twelve digits. For example, <code>202704051430</code> means April 5, 2027 at 2:30 pm local time. Check the clock after each power cycle and when changing time zones or daylight saving time.</li>
+<li>Open <b>Check</b> to see the latest unfiltered values. Verify temperature against a reference. With supervision, use separate ready-made check standards compatible with the supplied sensor and follow the <a href="https://save.0531yun.com/%E4%BA%A7%E5%93%81%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/%E6%99%AE%E9%80%9A%E5%9E%8B%E4%BA%A7%E5%93%81/%E6%B0%B4%E4%BA%A7%E6%B0%B4%E8%B4%A8/RS-PHEC5-N01-3%E4%B8%80%E4%BD%93%E5%BC%8F%E4%BA%94%E8%A6%81%E7%B4%A0%E5%8F%98%E9%80%81%E5%99%A8%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf">manufacturer’s instructions</a>. Check the values at the standards’ specified temperatures. Keep a written record of the comparison and the stated tolerances.</li>
+<li>If a check fails, pause. Request service or recalibration per the manual. The firmware makes read-only Modbus queries. It cannot calibrate an electrode or tell if the supplier’s unit scaling is wrong.</li>
+<li>For a classroom demonstration, use a cup of clean tap water with the probe’s permitted sensing end only. Allow the manufacturer’s full settling time, then look for a stable window in <b>Live</b>. Stay in <b>Readings only</b>. Follow the manual for rinsing and storage, including the specified pH storage solution and protective cap.</li>
+</ol>
+<div class="split">
+<figure><a href="docs/setup.png"><img src="docs/setup.png" alt="Setup tiles for probe, local time, location and past rainfall"></a><figcaption>Tap the top left tile to change profile.</figcaption></figure>
+<figure><a href="docs/check.png"><img src="docs/check.png" alt="Unfiltered readings and recheck button"></a><figcaption>Use Recheck after correcting a setting.</figcaption></figure>
+</div>
+<details><summary>Supported probe configurations and register checks</summary>
+<p>All profiles use <b>RS485 Modbus RTU, 4800 baud, 8N1, function 03</b>. Use address 01 for a single probe. Verify these zero-based register addresses with the seller before payment.</p>
+<table><thead><tr><th>Profile</th><th>Required output</th></tr></thead><tbody>
+<tr><td>Combo K=1</td><td>RS-PHEC5-N01-3. Read five words at 0x0000. First three are pH ×100, EC25 ×10 and signed water temperature ×10. Automatic temperature flag 0x0060 must be zero. Four words at 0x0056 are the big-endian floats 0.02 and nominal K=1.</td></tr>
+<tr><td>pH + temp</td><td>RS-PH-N01-3. Two words at 0x0000 give pH ×100 and signed temperature ×10. Check 0x0060 = 0.</td></tr>
+<tr><td>EC K=1 + temp</td><td>RS-EC-N01-3. Two words at 0x0000 give EC25 ×10 and signed temperature ×10. Check coefficient and K at 0x0052–55.</td></tr>
+<tr><td>Temperature</td><td>RS-WD-N01-2-1 with a manufacturer-approved immersion tip. Read two words at 0x0000. Use the second as signed temperature ×10. Keep the transmitter dry.</td></tr>
+<tr><td>Two probes</td><td>Optional separate pH and EC models above on one bus. Supplier must set pH to ID 01 and EC to ID 02 in advance. Use the EC probe’s temperature. A difference over 1 °C blocks the reading. Check for interference against independent references.</td></tr>
+</tbody></table>
+<p>Example combo request and reply from the register specification, with CRC bytes last</p>
+<pre>01 03 00 00 00 05 85 C9
+01 03 0A 02 A3 11 68 00 FF 00 DF 00 F5 A5 24
+→ 6.75 pH, 445.6 µS/cm, 25.5 °C</pre>
+</details>
+<label class="check"><input type="checkbox" id="probeOK">Probe settings, clock and reference values have been checked and recorded.</label>
+</section>
+<section id="place">
+<div class="over">05　/　Site selection</div><h2>Use a location the model recognizes</h2>
+<p>Each restart defaults to <strong>Readings only</strong>. No GPS runs on this board. In <b>Setup → Location and use</b>, choose one option. A change starts a fresh measurement window and clears previous rain totals.</p>
+<figure><img src="docs/location.png" alt="Location screen with global readings, saved station, USA options and a local tag"></figure>
+<ul>
+<li><b>Shenzhen, Southeast Asia, other regions or a blind trial.</b> Use <b>Local tag</b>. Enter one to eight digits. Tag <code>000017</code> becomes <code>L000017</code> in the log. Reuse the exact tag for the same location. Use a separate tag list for each partner. The device records readings without a U.S. score.</li>
+<li><b>Exact U.S. monitoring station.</b> Check the full agency ID and coordinates in the <a href="data/firmware_sites.csv" download>911-station directory</a> or the demo’s station search. Enter its <b>code</b> with leading zeros. Some are assigned numeric aliases. For USGS-06893830 the code is <code>06893830</code>. Never borrow a nearby station’s history.</li>
+<li><b>Other contiguous U.S. freshwater sites.</b> If authorized for U.S. research, choose <b>Coordinates</b> and enter positive degrees north and positive degrees west. A longitude of −78.45 is entered as <code>78.45</code>. The combo uses those coordinates. The lower-cost sets use the same model as <b>No location</b> when a saved station is unavailable. A coordinate range check cannot verify the country or water type.</li>
+</ul>
+<h3>Rainfall is optional</h3>
+<p>Leave <b>No rain data</b> for ordinary offline work. With reliable complete local records, enter cumulative millimeters for 1, 2, 3 and 7 whole days ending yesterday. Example totals of 5, 7, 7 and 12 mm are valid. Do not enter today’s rain, four daily amounts or invented zeros. Values must stay level or increase. Changing location or clock, restarting or crossing midnight clears them.</p>
+<p class="note">In the U.S., switching from a saved site to an unknown one changes which model runs. The station history is fixed through December 2024. Saving new visits does not update it automatically.</p>
+<label class="check"><input type="checkbox" id="placeOK">I confirmed the site, the correct regional mode and the source of any rain totals.</label>
+</section>
+<section id="save">
+<div class="over">06　/　Retain the original data</div><h2>Save a visit and read it back</h2>
+<ol>
+<li>Before each visit verify the site and tap <b>New</b>. After the probe has settled, wait for <b>Stable 5/5</b>. The app shows the median of five consecutive valid readings. A stale sample or a failed check clears the window.</li>
+<li>Tap <b>Save</b> once, then <b>Log</b> to check the stored time and site. The log keeps the newest <strong>32</strong> successful saves, including across restarts. Export after each session and before the 33rd record overwrites the first. Track failed visits separately.</li>
+<li>Power off and disconnect external power and probe. Connect the screen to USB only. In <a href="USB.html">USB.html</a> select <b>Export readings → Read device log → Save CSV</b>. No firmware installation is required for export.</li>
+<li>Keep the original CSV. Import <code>site_code</code> as text so leading zeros survive. Repeat exports include earlier saves. Deduplicate with device identity, sequence, build and timestamp. A sequence can restart after memory is erased. Record the device identifier separately.</li>
+</ol>
+<div class="split">
+<figure><a href="docs/live.png"><img src="docs/live.png" alt="Simulated Live display in authorized US research mode"></a><figcaption>Simulated U.S. research display.</figcaption></figure>
+<figure><a href="docs/log.png"><img src="docs/log.png" alt="Log with saved example readings"></a><figcaption>The on-screen list starts with the latest save. CSV starts with the oldest.</figcaption></figure>
+</div>
+<p><a href="Pilot.html">Combine overlapping backups and check the schedule ↗</a></p>
+<h3>How to read a research score</h3>
+<p>Scores rank records for further review. They are neither concentrations nor calibrated probabilities. <b>Flagged</b> means the score met the standard cutoff. <b>Review band</b> is the extra range included in the more sensitive comparison. <b>Below cutoff</b> still includes missed elevated results. Never use the device to approve swimming, drinking or any other water use.</p>
+<p>For the combo, <b>Recheck</b> or <b>near limit</b> means small changes may affect the result or fall outside the allowed range. Check the instrument again and record the discrepancy. The eight simulated tolerance combinations cannot prove stability or estimate a probability of error.</p>
+<label class="check"><input type="checkbox" id="logOK">A saved entry survived a restart and its site, time, readings and status match the CSV.</label>
+</section>
+<section id="region">
+<div class="over">07　/　Before expanding</div><h2>Check whether the model helps locally</h2>
+<p>Start with a qualified monitoring partner’s historical reports. In a silent pilot, keep all regular testing and reporting unchanged. Leave field devices in <b>Local tag</b> mode. Keep the team making real decisions unaware of model outputs.</p>
+<ol>
+<li>Agree on the freshwater sites, lab method, minimum useful performance, workload and evaluation dates before reviewing test results. Keep an independent ledger of visits, time zones, failed checks, device IDs and equipment servicing.</li>
+<li>For a new pilot, make a dated schedule in <a href="Pilot.html">Pilot.html</a>. Use one set of tags and a dedicated folder for a single device. Load all overlapping exports together. Check the draft times against visit IDs and keep a record of missed visits. See the 118-visit Rivanna simulation for an example.</li>
+<li>Open <a href="Regional.html">Regional.html</a> and switch between the Laos and Virginia examples. For your own records, use <b>Optional V8 device log</b> to save a draft, or start with the <a href="regional/template.csv" download>seven-column CSV</a>. The three-reading audit needs all three sensors and an exact site ID. It cannot fill in a missing sensor.</li>
+<li>Have the partner pair the same visit and time with an independently reported E. coli value. Keep one consistent method per file, one row per station-day and a pre-agreed rule for repeated measurements. Keep censored or missing reports separate and count them. No score, fecal-coliform summary or placeholder zero should replace a missing report.</li>
+<li>Include earlier and later years. Set the first test year, choose <b>Fixed at start</b> and test on later visits. The audit requires at least three earlier eligible visits at a site. A new site without history is excluded. Report exclusions and the results at every site, including failures.</li>
+<li>For new locations, use the <a href="Regional.html#transfer">other-watershed check</a>. Supply the additional area column and group connected locations consistently. Compare the same number of follow-ups with and without sensors before proposing wider use.</li>
+<li>Compare history alone, history plus season, and history plus season and sensors. Count missed elevated results, false alarms and the number of extra follow-ups the partner could manage. Set a follow-up limit to compare the same workload across methods. Expand the seasonal table to check each quarter. The regional tool is a separate research experiment. It produces no firmware update or public alert.</li>
+</ol>
+<div class="actions"><a class="button" href="Regional.html">Run the local comparison ↗</a><a href="Markets.html">Markets and pilot costs</a><a href="Model.html">Model notes</a></div>
+</section>
+<section id="help">
+<div class="over">08　/　If a check fails</div><h2>Find the first failing step</h2>
+<details><summary>USB cannot see the board or the screen stays blank</summary>
+<p>Check the 4.3B suffix, disconnect external power and the probe, and use a known data cable. Close competing serial monitors. If needed, hold BOOT, tap RESET, then release BOOT. Reconnect the new serial port and retry the verified installer. Press RESET afterward. Stop for an incompatible model or device-protection warning.</p>
+<p>For a custom build, verify the 16 MB flash, OPI PSRAM, USB CDC on boot and app partition. An unresponsive panel or touch controller needs physical verification before the unit can be used.</p></details>
+<details><summary>Waiting for probe, incorrect ID or checksum error</summary>
+<p>Power down. Ask the technician to compare A/B and DC polarity, supply and terminal labeling with the actual manuals. Check the selected probe, address, 4800 baud and 8N1. A Modbus exception can indicate an incompatible register map. Ask the seller for the shipped revision rather than guessing conversion factors.</p></details>
+<details><summary>Check K=1, enable automatic temperature or factor-of-ten error</summary>
+<p>Ask the supplier to verify EC25, K=1, the 0.02 coefficient, auto temperature where applicable, register order, decimal scaling and firmware revision. The app checks a plausible K range of 0.5–1.5 and coefficient 0.02 ±0.0005. It cannot verify the physical electrode. Do not use TDS, salinity or uncompensated EC as substitutes.</p></details>
+<details><summary>Outside range, collecting, settling or expired</summary>
+<p>Allowed input ranges are 0–45 °C, pH 2–12 and 1 ≤ EC25 &lt; 2,000 µS/cm for applicable channels. The five-reading window accepts a span up to 0.41 °C, 0.101 pH and the larger of 10 µS/cm or 4% of median EC. Over three seconds without a fresh reading invalidates the window. These are software checks, independent of vendor accuracy or response time.</p></details>
+<details><summary>Custom build or manual export</summary>
+<p>Source starts in <a href="hardware/ConradField/ConradField.ino">ConradField.ino</a>. The <a href="firmware/manifest.json">build manifest</a> lists the board options, image addresses and checksums. See the <a href="README.md">rebuild notes</a> in the full project.</p>
+<p>At a USB serial monitor set to 115200 and newline, send <code>INFO</code> for hardware status, <code>TEST</code> for the ten replays, or <code>EXPORT</code> for records. Save the header and rows between <code>BEGIN_CONRAD_CSV</code> and <code>END_CONRAD_CSV</code>. Disconnect the serial monitor before opening the web reader.</p></details>
+</section>
+</div></div>
+<footer><span>Conrad Field · Research prototype · V8.1</span><a href="Sources.html">Sources and credits</a><a href="#order">Back to top ↑</a></footer>
+</main>
+<script>
+const list=[...document.querySelectorAll('.check input')],key='conrad-bench-v8.1';
+const el=id=>document.getElementById(id);
+function update(){
+ const done=list.filter(i=>i.checked).map(i=>i.id);
+ el('status').textContent=done.length+' of '+list.length+' checks';el('bar').value=done.length;
+ try{localStorage.setItem(key,JSON.stringify(done));el('storage').textContent='Your manual checklist is saved in this browser. Untick a step to repeat it.'}
+ catch{el('storage').textContent='Storage unavailable. Leave this page open to retain your manual checks.'}
+}
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))list.forEach(i=>i.checked=saved.includes(i.id))}catch{}
+list.forEach(i=>i.addEventListener('change',update));update()
+</script></body></html>

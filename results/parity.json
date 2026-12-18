@@ -1,0 +1,33 @@
+{
+  "rows": 4615,
+  "synthetic": 12,
+  "valid_comparisons": 76690,
+  "profiles": {
+    "temp_dry": 4613,
+    "temp_wet": 4583,
+    "ph_dry": 4613,
+    "ph_wet": 4583,
+    "ec_dry": 4612,
+    "ec_wet": 4582,
+    "full_dry": 4612,
+    "full_wet": 4582,
+    "map_dry": 4612,
+    "map_wet": 4582,
+    "station_dry": 3851,
+    "station_wet": 3827,
+    "s_temp_dry": 3852,
+    "s_temp_wet": 3828,
+    "s_ph_dry": 3852,
+    "s_ph_wet": 3828,
+    "s_ec_dry": 3851,
+    "s_ec_wet": 3827
+  },
+  "cpp": {
+    "max_absolute_error": 2.220446049250313e-16,
+    "changed_decisions": 0
+  },
+  "js": {
+    "max_absolute_error": 5.960464477539063e-08,
+    "changed_decisions": 0
+  }
+}

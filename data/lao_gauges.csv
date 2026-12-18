@@ -1,0 +1,6 @@
+id,latitude,longitude,element,first,last,url,sha256
+LAM00048930,19.8970,102.1610,PRCP,1973,2025,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/LAM00048930.dly,14754e61716e0f96bd45faf192441a2fb2b3ec7c72dc9fa4a9e638e63eef5536
+LAM00048940,17.9880,102.5630,PRCP,1950,2025,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/LAM00048940.dly,c0e3dc5a0ca276ee5fb487ab04109dd6f36b77cd9f5f06045085a8de11257497
+LAM00048946,17.3830,104.6500,PRCP,1983,2025,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/LAM00048946.dly,db33f320ab62dedd4e746439ffbd5670c1cd18e158dadb0877dde903a8b7a385
+LAM00048948,16.6670,105.0000,PRCP,1950,2024,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/LAM00048948.dly,702e12c219ed38844b01d5610fff25eddbae5831ab1eeae092e1ea19b3af5fd7
+TH000048357,17.4170,104.7830,PRCP,1953,2024,https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/TH000048357.dly,aa23ae7f5a8b3a3e5445d10b6f0ca35e888505167cb066ce6937ab6b28692c81

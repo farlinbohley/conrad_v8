@@ -1,0 +1,62 @@
+{
+  "chosen": {
+    "calendar": {
+      "cutoff": 0.707,
+      "features": [
+        "sin",
+        "cos"
+      ]
+    },
+    "temperature": {
+      "cutoff": 0.015,
+      "features": [
+        "sin",
+        "cos",
+        "temp"
+      ]
+    },
+    "ph": {
+      "cutoff": 0.418,
+      "features": [
+        "sin",
+        "cos",
+        "temp",
+        "ph"
+      ]
+    },
+    "ec": {
+      "cutoff": 0.707,
+      "features": [
+        "sin",
+        "cos",
+        "temp",
+        "ec"
+      ]
+    },
+    "combo": {
+      "cutoff": 0.621,
+      "features": [
+        "sin",
+        "cos",
+        "temp",
+        "ph",
+        "ec"
+      ]
+    },
+    "combo_ntu": {
+      "cutoff": 0.635,
+      "features": [
+        "sin",
+        "cos",
+        "temp",
+        "ph",
+        "ec",
+        "ntu"
+      ]
+    }
+  },
+  "source": "bfba9830a1568b5f73accf34f58868ce435e55cd368027371f1954322bb46f61",
+  "code": "7d87e1beb2c7f21b3caa50d2c522721b46e27c226df51e6fe3c722e228b18931",
+  "years": "2010-2022",
+  "holdout": "2023-2025"
+}

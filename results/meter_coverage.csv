@@ -1,0 +1,4 @@
+cohort,all_rows,all_meters,valid_combo,missing_any,temp_out,ec_high,complete_rain,matched_device
+archive,1681,1678,1557,3,15,112,1659,1542
+transfer,674,674,647,0,2,26,673,646
+regional_test,583,583,545,0,0,38,573,535

@@ -1,0 +1,248 @@
+{
+  "through": "2024-12-17",
+  "all_historical": 20030,
+  "models": {
+    "temp_wet": {
+      "weights": {
+        "small:r:150": 0.25,
+        "medium:r:80": 0.25,
+        "balanced:r:80": 0.5
+      },
+      "cutoff": 0.265,
+      "n_train": 17713,
+      "inputs": [
+        "temp",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ]
+    },
+    "temp_dry": {
+      "weights": {
+        "medium:r:150": 0.375,
+        "medium:r:240": 0.25,
+        "balanced:r:80": 0.375
+      },
+      "cutoff": 0.241,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "ph_wet": {
+      "weights": {
+        "small:r:80": 0.125,
+        "balanced:r:80": 0.125,
+        "detail:r:150": 0.75
+      },
+      "cutoff": 0.27,
+      "n_train": 17713,
+      "inputs": [
+        "temp",
+        "ph",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ]
+    },
+    "ph_dry": {
+      "weights": {
+        "medium:r:150": 0.375,
+        "balanced:r:240": 0.375,
+        "balanced:r:260": 0.25
+      },
+      "cutoff": 0.256,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "ph",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "ec_wet": {
+      "weights": {
+        "small:r:80": 0.125,
+        "medium:r:240": 0.375,
+        "detail:r:150": 0.5
+      },
+      "cutoff": 0.252,
+      "n_train": 17713,
+      "inputs": [
+        "temp",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ]
+    },
+    "ec_dry": {
+      "weights": {
+        "medium:r:80": 0.25,
+        "medium:r:240": 0.375,
+        "balanced:r:260": 0.375
+      },
+      "cutoff": 0.261,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "full_wet": {
+      "weights": {
+        "medium:r:240": 0.375,
+        "balanced:r:150": 0.25,
+        "balanced:r:260": 0.375
+      },
+      "cutoff": 0.267,
+      "n_train": 17713,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted"
+      ]
+    },
+    "full_dry": {
+      "weights": {
+        "medium:r:240": 0.375,
+        "balanced:r:150": 0.25,
+        "detail:r:150": 0.375
+      },
+      "cutoff": 0.283,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour"
+      ]
+    },
+    "map_wet": {
+      "weights": {
+        "small:c:240": 0.125,
+        "medium:r:240": 0.5,
+        "detail:r:240": 0.375
+      },
+      "cutoff": 0.274,
+      "n_train": 17713,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "r1",
+        "r2",
+        "r3",
+        "r7",
+        "day2",
+        "day3",
+        "day4_7",
+        "weighted",
+        "lat",
+        "lon"
+      ]
+    },
+    "map_dry": {
+      "weights": {
+        "medium:r:80": 0.125,
+        "detail:c:150": 0.375,
+        "detail:r:240": 0.5
+      },
+      "cutoff": 0.269,
+      "n_train": 19618,
+      "inputs": [
+        "temp",
+        "ph",
+        "log_ec",
+        "sin",
+        "cos",
+        "hour",
+        "lat",
+        "lon"
+      ]
+    }
+  },
+  "hashes": {
+    "field_model.py": "3618135ecabd4d837bf3b38e1e4eca484ef25405ce226e5737e84ab62b999828",
+    "train.py": "f21df4c7fc15025821af999ee9f0ccaffc9f0561938973989eed56c918e38d22",
+    "data/train.csv": "ee19411366623ec16de11a578bf1ca6b2fab3c52fe64faf146d24d493638d3dc",
+    "results/models/temp_wet-small-r-150.ubj": "e0a374b8c790c06f9c3cc8d9de83dc0f963e972cc1fb4727c300e222304517b3",
+    "results/models/temp_wet-medium-r-80.ubj": "da67af309baf75ee91b90818ba5b0430bd23354ae8ec1142ed9b489ad4eb17f5",
+    "results/models/temp_wet-balanced-r-80.ubj": "4553741f3ae8a3cd136d04eb9c75b0def43615d8242f66005bff39484c208f23",
+    "results/models/temp_dry-medium-r-150.ubj": "3e7100a1f1fd0c5961e836acd240a360e0ca97bb71654cde9c3f9910c763661d",
+    "results/models/temp_dry-medium-r-240.ubj": "2867e8335f529df224e347713e0ff96b523ae8b1f51dc2ba3846fc4919756948",
+    "results/models/temp_dry-balanced-r-80.ubj": "6853f7cb61a5cb284a0bb55d82a0b5f50d2ac5478ada8c64e9924f99471c906e",
+    "results/models/ph_wet-small-r-80.ubj": "0cf51ba7ad0c00059312bcab3d770fb86c7e47ff47f7030856c6cf8f1cbbae39",
+    "results/models/ph_wet-balanced-r-80.ubj": "1e7dbaba0d144ceba7f197c5f30da24d21125fe039574ec8b09474c57223349c",
+    "results/models/ph_wet-detail-r-150.ubj": "d3e57fd46f6f2e401335209c9b9b315be07c625ff717db75b4ce7de3f02d4eb9",
+    "results/models/ph_dry-medium-r-150.ubj": "8b7658d20c64cba292596268621042fbf19922bf2225dd40aab0de7bfd3e29cf",
+    "results/models/ph_dry-balanced-r-240.ubj": "4bc95ae851e156e45cf626df552132f942fd09ee29ffdfdea44172382743aa55",
+    "results/models/ph_dry-balanced-r-260.ubj": "2b241799034f1e9b4f9ec658c8dba41e07395545fe992471497b976a0d566871",
+    "results/models/ec_wet-small-r-80.ubj": "b3072ddcfdbc5a44207eb39e651bae84f5e19390332a5d8be4db28ce0aee5e4a",
+    "results/models/ec_wet-medium-r-240.ubj": "af2bd9cda85134ca26421607d01f8cb9e25f0a88c30a35783eb842a560f20f18",
+    "results/models/ec_wet-detail-r-150.ubj": "57cd1aa5f4799ca6ea772c40c426971dec99a9b50c7953211905f140aed4b549",
+    "results/models/ec_dry-medium-r-80.ubj": "87adcac3a03c5ad6cb3de0d93760d0fb89446adcc4fce833947a712b1670cf54",
+    "results/models/ec_dry-medium-r-240.ubj": "ab3432915e731b37cc4dfd17c46723a8c4dc7f1588b0ce38a6173fd19073218b",
+    "results/models/ec_dry-balanced-r-260.ubj": "587ff58d18747bb0452d5fd2e0fd6218ded005517c72a1081cb6d561db22111e",
+    "results/models/full_wet-medium-r-240.ubj": "f48a30f99e2a4f0443885acc8a0cadec019a3737e87e2e6c7099dfb2d186c3eb",
+    "results/models/full_wet-balanced-r-150.ubj": "2d9ca257cefa3853e8dbac45d61d3d8c23442a604f80030e381f6c8b6f9fa9a2",
+    "results/models/full_wet-balanced-r-260.ubj": "0da8ba3b0759d9fea49956046cd2488a19c6c9d6d92d4e24895e22d07f1985bf",
+    "results/models/full_dry-medium-r-240.ubj": "7deb5c97b800946d8e7d84b184a53d6278d916402b4dfe059db54832a5359b85",
+    "results/models/full_dry-balanced-r-150.ubj": "35e540b427a6d5f56e1bb15845e6421cb92a0d202327df5a716a674520f86e8b",
+    "results/models/full_dry-detail-r-150.ubj": "a4b970a76ae1559f34f3867a4a3aa04a7ba2d8daad8ff052924bbbd92870769c",
+    "results/models/map_wet-small-c-240.ubj": "d1a6ee65073c7072771e3873a99cc6b85f8825f8fac4140f1fc06240829714e1",
+    "results/models/map_wet-medium-r-240.ubj": "543e6ac192725cacc96e07c01b1a54117d74abc3feda965d4c312d8f2c387c39",
+    "results/models/map_wet-detail-r-240.ubj": "ab4c1d5591679c02b13d63f45764fe5ed9cbe3af1f66460a1b08759c9cfbb3de",
+    "results/models/map_dry-medium-r-80.ubj": "479c391b01227e369d156db788e51403638dafc40911c38e16f67a016745a0bf",
+    "results/models/map_dry-detail-c-150.ubj": "ea6462cc5f2432f9ce10898fac0d307412e5c22ab8521fa83641ba0d7a09be0a",
+    "results/models/map_dry-detail-r-240.ubj": "d74ab9fc8146c70052330ce58336e6e2df16b3d87e0210661e2d38ea60c4620d",
+    "results/validation.csv": "3b7b4d2e7fc5bfe345ac5321cf6da644e26813af9697a07b6a16da31013cd189"
+  }
+}

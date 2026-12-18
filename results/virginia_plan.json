@@ -1,0 +1,17 @@
+{
+  "title": "Additional Virginia transfer check after James-basin analysis. Offline only.",
+  "target": "Every listed new station in Rapidan-Upper Rappahannock, Lower Rappahannock, Mattaponi and Pamunkey HUC8s. Previously seen watersheds but new station IDs. Same Virginia provider. No evidence of international validity.",
+  "scoring": "Historical data from 2013 to 17 Dec 2024 only for station summaries and regional cutoffs. Test 1 Jan 2025 to 11 Dec 2026. V8 quality filters from the James basin, evaluate complete readings in K=1 range rounded to register resolution. No inferences for missing fields. Match all sensor tiers on the same rows.",
+  "comparisons": "Primary unchanged V8.0 three-probe station or map with review vs same model at a single threshold selected for 85% recall separately for profiled and new sites using only prior Virginia James records. Secondary calibrate on earlier local data and compare sensor subsets, false alerts and ranking. Report all outcomes and coverage. No material from this cohort added to the device.",
+  "files": {
+    "results/compact/lock.json": "0ab50f6f98fe0dbb1ae8ced2cd837047a2f854b0a0e6c90d9a88c15c1d4fa575",
+    "results/release.json": "71ed0456461566a19b7daea915b903df2ab2187fbd769c38f78c80a5150aa2a7",
+    "research/raw/51_station.zip": "51b2a4ee72a9ecfd74f4ace865d2c3ab4eb133c3c6c401ee89716adca5812a3f",
+    "data/virginia_candidates.csv": "34e5109adc3f5ee166569af92c9303bbe5fd3b6cc325340d254bcb74a1ce608f",
+    "research/virginia_source.py": "88b1f2bc382934b9c02474a75980d7307f7088708b774bc3a93d8f3894141c4a",
+    "research/more_rows.py": "b1bdb043432fb280f28215fb76f18f4adbd4874b2659765675cbc142293433da",
+    "research/transfer.py": "0767be71899a22a0a1856067d114f41a8fd66c84e94239450cf2134e220b5cb9",
+    "data/james_past.csv": "135f5011005773159d37d09f22f57a33a397405cd90677cd0e38a3027d03dd57",
+    "research/field_check.py": "035621b5643be40f464d525569204a9913d0866f9934dee773efb3dd2a88d1e2"
+  }
+}

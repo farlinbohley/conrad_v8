@@ -1,0 +1,38 @@
+{
+  "weights": {
+    "small:c:150": 0.25,
+    "balanced:c:240": 0.25,
+    "balanced:r:150": 0.5
+  },
+  "cutoff": 0.289,
+  "n_train": 32554,
+  "inputs": [
+    "temp",
+    "ph",
+    "log_ec",
+    "sin",
+    "cos",
+    "hour",
+    "lat",
+    "lon",
+    "log_n",
+    "level",
+    "rate",
+    "normal_ec",
+    "normal_ph",
+    "normal_temp",
+    "spread",
+    "last_age",
+    "delta_ec",
+    "delta_ph",
+    "delta_temp",
+    "season_level",
+    "season_rate",
+    "season_ec",
+    "season_ph",
+    "season_temp",
+    "season_d_ec",
+    "season_d_ph",
+    "season_d_temp"
+  ]
+}

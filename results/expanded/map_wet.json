@@ -1,0 +1,26 @@
+{
+  "weights": {
+    "detail:c:360": 0.625,
+    "detail:r:360": 0.375
+  },
+  "cutoff": 0.272,
+  "inputs": [
+    "temp",
+    "ph",
+    "log_ec",
+    "sin",
+    "cos",
+    "hour",
+    "r1",
+    "r2",
+    "r3",
+    "r7",
+    "day2",
+    "day3",
+    "day4_7",
+    "weighted",
+    "lat",
+    "lon"
+  ],
+  "n_train": 37868
+}

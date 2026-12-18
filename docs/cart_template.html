@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Taobao • Conrad Field</title><style>
+*{box-sizing:border-box}body{margin:0 auto;background:#edf3f3;color:#143441;font:16px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;max-width:790px;padding:26px 16px 70px}
+a{color:#006963;text-underline-offset:.16em}h1,h2,p{margin:0}h1{font-size:clamp(29px,5vw,42px);line-height:1.16;letter-spacing:-.04em;margin:16px 0 8px}h2{font-size:clamp(20px,3vw,25px);margin:12px 0 5px;line-height:1.3;overflow-wrap:anywhere}
+p{color:#435e68;margin:8px 0 15px}.banner,article,aside{padding:clamp(15px,4vw,26px);background:white;border:1px solid #d1dfdf;border-radius:16px;margin-bottom:15px}.banner{background:#113641;color:white;padding-top:28px}.banner p{color:#d4e7e6;font-size:15px}.banner a{color:#abf4df}.small{font-size:12px;letter-spacing:1.7px;font-weight:700;color:#98ead8}.row,.search{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.search{background:#ecf7f3;padding:6px 7px 6px 13px;border-radius:10px;margin:8px 0;flex-wrap:nowrap}.search a{overflow-wrap:anywhere;font-size:15px;font-weight:600}
+.row b,.total{font-variant-numeric:tabular-nums}.row b{color:#006963}.row label{font-weight:650;display:flex;align-items:center;gap:8px}input[type=checkbox]{width:22px;height:22px;accent-color:#067569;flex-shrink:0;margin:0}.links{margin:16px 0 0;font-size:14px}.quote{margin-left:auto;font-size:13px}.quote input{border:1px solid #b9caca;border-radius:7px;width:98px;min-height:40px;padding:5px;font:inherit;font-size:16px}
+button,summary{cursor:pointer;color:#155854}button{font:600 14px -apple-system,Arial,sans-serif;background:white;padding:10px 12px;min-height:41px;border:1px solid #92bdb5;border-radius:8px}summary{font-weight:600;padding:11px 0}details{border-bottom:1px solid #e4ecec}details[open]{padding-bottom:10px}details p{font-size:16px}small{font-size:13px;line-height:1.45;display:block}.banner .row{border-top:1px solid #50727a;margin:18px 0 10px;padding-top:14px}.total{font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:700}#notice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#0b4a47;color:white;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px}#notice:empty{display:none}textarea{width:100%;height:145px;font-size:16px}aside h2{margin-top:0}article:has(input:checked){border-color:#56a28e}*:focus-visible{outline:3px solid #f2a843;outline-offset:2px}
+select{width:100%;color:#123743;background:white;border:1px solid #d5e4e4;padding:11px;font:inherit;border-radius:9px;margin:7px 0 3px}#kitHelp{margin:8px 0 5px;color:#cde9e6}.banner label{font-weight:620;font-size:14px}#checks{color:#0b6860}button:focus-visible,select:focus-visible{outline:3px solid #d78624}
+#compare{background:#fff;border:1px solid #b9d6d3;border-radius:15px;margin-bottom:16px;padding:4px clamp(14px,3vw,22px);scroll-margin-top:12px}
+#compare summary{display:list-item;list-style:revert;font-size:17px}
+#compare[open]{padding-bottom:18px}#compare select{margin-bottom:11px}#compare small{color:#46616b}
+#compare label{font-size:14px;font-weight:640;color:#29515d}
+#compare label select{font-size:16px;font-weight:450}
+.compair{display:grid;grid-template-columns:1fr 1fr;gap:13px}.compair label{min-width:0}
+#panelInfo{font-weight:620;margin-top:3px;line-height:1.44;color:#133a43}
+.quotaTable{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.quotaTable th,.quotaTable td{padding:9px 7px;text-align:right;border-bottom:1px solid #d1e1e1}
+.quotaTable thead th{font-size:13px;color:#365560;background:#f3f7f8}
+.quotaTable th:first-child{text-align:left}.quotaTable tbody th{font-size:14px;line-height:1.28}
+.quotaTable tbody small{font-size:12px;font-weight:450}
+.quotaTable tr.active{background:#e3f4f0;color:#035b52}.quotaTable tr.active th{box-shadow:inset 3px 0 #067569}
+#selectedResult{font-size:15px;color:#064f47}#explainPrice{font-size:15px}
+@media(max-width:600px){.compair{grid-template-columns:minmax(0,1fr);gap:0}.quotaTable th,.quotaTable td{padding:9px 3px}.quotaTable th:first-child{padding-left:7px}.quotaTable thead th{font-size:12px}.quotaTable tbody th{font-size:13px}}
+@media(max-width:360px){.quotaTable{font-size:13px}.quotaTable th,.quotaTable td{padding:8px 2px}.quotaTable thead th{font-size:11px}}
+</style></head><body><header class="banner"><div class="small">CONRAD FIELD　/　深圳 · 淘宝</div>
+<h1>Your Taobao checklist</h1><p>One automatic freshwater probe, one touchscreen. Tap a green search term or copy it into 淘宝. Confirm the selected option with the seller and check delivery to Shenzhen before paying. <a href="output/pdf/Shenzhen.pdf">Wiring PDF ↗</a></p>
+<label>Build to quote
+<select id="build"><option value="0">5-in-1 · pH, EC + water temp</option><option value="1">pH + water temp</option><option value="2">EC + water temp</option><option value="3">Temperature demonstration</option></select></label>
+<small id="kitHelp"></small>
+<div class="row"><output class="total" id="total">¥991 – 1,191</output><strong id="progress">0 / 5 checked</strong></div>
+<small id="kind">Budget estimate. The probe and screen use reference prices from outside Taobao. Shipping and assembly are extra.</small></header>
+<p>Each build has a separate checklist. Enter a quote for each group. The accessory allowance stays broad for all options. For group 5, include only <b id="checks"></b>. Use zero for included accessories. Check off a group when you have it. This file sends no messages and places no orders.</p>
+<details id="compare"><summary>Compare the four kits by region</summary>
+<div class="compair">
+<label>Historical visits
+<select id="sample">
+<optgroup label="V8 device simulation · no rain">
+<option value="device_B">U.S. · 13 states, group B</option>
+<option value="device_James">Virginia · James River</option>
+<option value="device_VA">Virginia · separate sites</option>
+<option value="device_networks">Four U.S. networks</option>
+<option value="device_AZ">Arizona network</option>
+<option value="device_FL">Florida network</option>
+<option value="device_IN">Indiana network</option>
+<option value="device_MN">Minnesota network</option></optgroup>
+<optgroup label="Local study · returning sites">
+<option value="returning_VA">Virginia · known sites</option>
+<option value="returning_networks">Four networks · known sites</option>
+<option value="returning_LAO">Laos · known sites</option></optgroup>
+<optgroup label="Local study · withhold each area">
+<option value="other_networks">Four networks · new areas</option>
+<option value="other_LAO">Laos · withhold each site</option></optgroup>
+</select></label>
+<label>Follow-up rule
+<select id="costRule"><option value="limit">Same limit · one in three</option>
+<option value="review">Flags + review band</option><option value="standard">Flags only</option></select></label>
+</div>
+<div aria-live="polite"><p id="panelInfo"></p>
+<table class="quotaTable" aria-label="Historical outcome comparison for the four budget options"><thead><tr>
+<th scope="col">Readings</th><th scope="col">Caught</th><th scope="col">Missed</th><th scope="col">False<br>alerts</th><th scope="col">Follow-<br>ups</th>
+</tr></thead><tbody id="kitStats"></tbody></table>
+<p id="selectedResult"></p></div><p id="explainPrice"></p>
+<small id="priceLimits"></small>
+<small>All kits include temperature. Prices are estimates before delivery and assembly. Elevated means an independent E. coli result above 235 per 100 mL. These retrospective rankings cannot determine water safety or set a live cutoff. See <a href="Model.html#part2">study notes</a> and the <a href="Regional.html">regional test</a>.</small>
+</details>
+<main>@@ITEMS@@</main>
+<aside><h2>Before flying with a power pack</h2>
+<p>Check your route and carrier before paying. Ask for a photo of the Wh rating, certification mark and exact model. The <a href="https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries" target="_blank" rel="noreferrer">FAA</a> requires lithium power banks in carry-on baggage. <a href="https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html" target="_blank" rel="noreferrer">China’s domestic flight rules</a> exclude recalled power banks and ones without a clear 3C mark. A seller’s claim does not guarantee airline acceptance. If uncertain, get a compatible supply at your destination.</p></aside>
+<aside><h2>Keeping the cost down</h2>
+<p>Order one probe. The pH build saves about ¥270 in reference parts. The combination probe also logs conductivity for testing whether that extra measurement helps. Ask for the exact model, connector photos, register sheet, stock and dispatch date in writing.</p>
+<details><summary>Compare alternative probe searches</summary>@@CHEAP@@<p>For temperature alone, request a water-rated probe with the RS-WD-N01-2-1 protocol. A complete build under ¥500 depends on actual quotes. Keep only the sensor tip in water and confirm register order before buying. Select your choice at the top to include that probe in the total.</p></details></aside>
+<aside><h2>Before first power</h2><p>Ask a teacher or technician to verify the polarity and wiring with power disconnected. Keep the screen, power and connections dry. Use only the marked DC input for 12 V. Start with clean tap water. The U.S. model cannot verify water safety or measure bacteria.</p><small id="storage">Quotes and checkmarks stay in this browser when local storage is available. Actual seller stock, prices and delivery dates remain unconfirmed.</small></aside>
+<div id="notice" role="status"></div><script>
+const $=s=>document.querySelector(s), key='conrad.field.cart.v1';
+const optionsData=@@COMPARISON@@;
+@@COMPARE_JS@@
+let state={},config='0',inputs=[];
+try{state=JSON.parse(localStorage.getItem(key)||'{}')||{};if(typeof state!=='object')state={}}catch(e){}
+const fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+const slot=i=>config==='0'?i.id:'kit'+config+'_'+i.id;
+function refresh(){let n=0,lo=0,hi=0,checked=0,missingProbe=false;
+ for(const i of inputs){if(i.type==='checkbox'){state[slot(i)]=i.checked;checked+=Number(i.checked);continue}
+ const valid=i.value.trim()!==''&&i.checkValidity();state[slot(i)]=valid?i.value:'';n+=Number(valid);
+ if(!valid&&!i.dataset.lo)missingProbe=true;
+ lo+=valid?+i.value:+i.dataset.lo;hi+=valid?+i.value:+i.dataset.hi}
+ $('#total').textContent=(lo===hi?'¥'+fmt(lo):'¥'+fmt(Math.round(lo))+' – '+fmt(Math.round(hi)))+(missingProbe?' + probe':'');
+ $('#kind').textContent=n===5?'Total of your five quotes. Add shipping and assembly if excluded.':n+' of 5 quoted. Other amounts are estimates using non-Taobao prices and accessory allowances. Shipping and assembly are extra.';
+ $('#progress').textContent=checked+' / 5 checked';
+ state.selectedBuild=config;
+ try{localStorage.setItem(key,JSON.stringify(state))}catch(e){$('#storage').textContent='This browser limits offline storage. Copy your quotes before closing.'}}
+function choose(){
+ config=$('#build').value;
+ $('#sensor').replaceChildren($('#option'+config).content.cloneNode(true));
+ inputs=[...document.querySelectorAll('main input')];
+ for(const i of inputs){if(i.type==='checkbox')i.checked=state[slot(i)]===true;else i.value=state[slot(i)]||'';i.oninput=refresh}
+ $('#kitHelp').textContent=['Use all three readings. The wiring PDF is for this combination probe and board.','Select pH + temp. For supplies, skip the EC standard. Confirm cable colors with the supplied manual.','Select EC K=1 + temp. Skip pH buffers and pH storage solution. Confirm cable colors.','Confirm a water-rated tip. Skip pH and EC supplies. No probe price is included until you enter a quote.'][+config];
+ $('#checks').textContent=['pH, EC, storage and rinse supplies','pH buffers, storage and rinse supplies','EC solution and rinse supplies','Reference temperature check and rinse supplies'][+config];
+ refresh();showComparison();
+}
+$('#build').value=['0','1','2','3'].includes(state.selectedBuild)?state.selectedBuild:'0';
+$('#build').onchange=choose;choose();
+let timer;document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+ const txt=b.dataset.copy;let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const t=document.createElement('textarea'); t.value=txt;b.parentElement.after(t);t.select();try{ok=document.execCommand('copy')}catch(e){}if(ok)t.remove()}
+ $('#notice').textContent=ok?'Copied for Taobao':'Select the text and copy it manually';clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',1900)});
+</script></body></html>

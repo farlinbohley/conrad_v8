@@ -1,0 +1,24 @@
+{
+  "purpose": "Research comparison of four U.S. agencies. No device changes and no international use authorization.",
+  "primary": "For each agency, keep a target basin entirely out of the local fit. Require 30 or more earlier valid MPN observations, three sites and two basins in the rest of the agency. Compare season plus the three sensors against season alone. Use the same regularized logistic fits with a shared intercept and earlier regional rather than station centering. Test the untouched 2025\u201326 MPN observations of those target basins.",
+  "endpoint": "Matched ranking workload in each agency, floor(one third of retained later visits). Split the final tied scores evenly. Pool by summing catches and slots. Estimate change per 100 available follow-ups. Conditional percentile interval, 5000 paired whole-basin resamples within each agency; fixed predictions with no refits. Do not choose agencies by performance.",
+  "secondary": "Also report pure rate, the shipped no-location and coordinate models, standard U.S. cutoffs and the review option, and ordinary cutoffs 0.50 and 0.35 for local rules. For sites with three earlier measurements in the agency apply the unchanged regional comparison and a reconstructed U.S. station profile. Primary comparator for returning sites is earlier station rate. These site IDs are absent from the field lookup. Compare full records and unscored counts. No weather and apply register rounding.",
+  "exploratory": "Additional Lao sensitivity check. The seven recurring stations are already familiar. Withhold one entire site at a time from the earlier local fit. These sites may be hydrologically connected. No claim of independent watersheds, country transfer or new validation in Asia.",
+  "inputs": {
+    "results/agency_plan.json": "29d95ac75536d137211f442b45c374bf9f69817bdace2f52ac70b1b920006e5e",
+    "research/agency_eval.py": "ad286a89914e91007a848f067fea86860e7c6f1b0039bf691996bc50402d4c4d",
+    "data/agency_past.csv": "9fa0e67bb7b6c5096329c12939f34dfc387c6ad841bc016de068d90271d61ed4",
+    "data/agency_past_sources.json": "33883e493c577a97b9035b1b015058f4dc5917ea6623670121c09d51f27da960",
+    "results/release.json": "71ed0456461566a19b7daea915b903df2ab2187fbd769c38f78c80a5150aa2a7",
+    "results/review.json": "b450bab128c5670eb1bb6d913e6ae609fd13cbf603107da84d39fbd9ec44d487",
+    "research/capacity.py": "13ea28705eb4cdf47824ee46d0e37af1cc6cbb40c49e7d72c1b658a881008e45",
+    "regional/local.py": "d81f08fc063982d8a843d360c0b3e1250ecbdc1a8b9ad373d8ef10751362ff9a",
+    "research/hardware_effect.py": "cef53b6b8836002647f37ef3cb8688a4c836ee7310c5de6175fd96c217959985",
+    "research/field_check.py": "035621b5643be40f464d525569204a9913d0866f9934dee773efb3dd2a88d1e2",
+    "field_release.py": "93bf5f37e4036d905f7006417232bb7d87f1ec45343c9006de6929c30a07e1c2",
+    "field_model.py": "3618135ecabd4d837bf3b38e1e4eca484ef25405ce226e5737e84ab62b999828",
+    "season.py": "6977c96c7637f9cddbff4b8b183123d2c587b6d1f0066e1710c62d945c350e48",
+    "context_model.py": "d13b768b5742866596c269182e47ce618ed87d1fa4ac45a89c5c9ac5beb15e1f",
+    "data/firmware_sites.csv": "9ee4e27622695d18835460a8263a06a6289573cb27c5167b38baef8fb9bbd6b8"
+  }
+}

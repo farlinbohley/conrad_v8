@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Conrad Field · V8 freshwater research</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="mark"><svg viewBox="0 0 40 30" width="36" height="28" aria-hidden="true"><path d="M3 9L13 4L28 11L37 6" stroke="#79e0cc"/><path d="M3 21L13 16L28 23L37 18" stroke="white"/></svg> Conrad Field <small>V8</small></div>
+<nav aria-label="Sections">
+<button data-to="replay" aria-pressed="true">Replay</button><button data-to="read">Try inputs</button><button data-to="proof">Performance</button><button data-to="regions">Markets</button><button data-to="kit">Build</button>
+</nav>
+<span class="local">Offline</span>
+</div></header>
+<main class="wrap">
+<noscript>Open this file in a browser with JavaScript enabled to try the model.</noscript>
+<p id="load" role="status">Loading local model…</p>
+<section id="bench" hidden>
+<div class="headline"><div><div id="eyebrow" class="over">FIELD VISITS　/　U.S. FRESHWATER</div>
+<h1 id="benchTitle">Replay a field visit</h1><p id="benchNote">Choose a U.S. record, see what V8 would have flagged, then reveal the independent result.</p></div>
+<button class="secondary" id="switch">Try your own readings ↗</button></div>
+<div class="grid benchGrid">
+<div>
+<div class="paper search" id="browse">
+<div class="inline equal"><label>Visit collection
+<select id="set"><option value="short">10 device examples</option><option value="all">All 4,603 records</option><option value="0">V7 archive · 1,681</option><option value="1">New watersheds A · 674</option><option value="2">New watersheds B · 583</option><option value="3">James · new 1,665</option><option value="rivanna">Rivanna · 118</option><option value="james">James · initial 68</option></select></label>
+<label>Find in collection<input id="find" type="search" placeholder="Station, date or state" autocomplete="off"></label></div>
+<div class="inline pick"><button id="prev" class="secondary" aria-label="Previous visit">‹</button><select id="visit" aria-label="Choose a visit"></select><button id="next" class="secondary" aria-label="Next visit">›</button></div>
+<div id="meta" class="muted"></div>
+</div>
+<div id="measures" class="paper">
+<button class="jump secondary wide" id="jump">See model result ↓</button><div class="spread"><h2>Water measurements</h2><button class="link" id="reset">Restore visit</button></div>
+<div class="triplet measures">
+<label>Temp. <small>°C</small><input id="temp" type="number" inputmode="decimal" step="any" placeholder="–"></label>
+<label>pH <small>2–12</small><input id="ph" type="number" inputmode="decimal" step="any" placeholder="–"></label>
+<label>EC <small>µS/cm</small><input id="ec" type="number" inputmode="decimal" step="any" placeholder="–"></label>
+</div>
+<p class="muted">Use specific conductance at 25 °C. TDS in ppm and raw conductivity are different measurements.</p>
+<div class="inline equal">
+<label>Probe set<select id="probe"><option value="full">Combo · K=1</option><option value="ph">pH + temperature</option><option value="ec">EC + temperature</option><option value="temp">Temperature only</option><option value="pair">Two separate probes</option></select></label>
+<label>Research context<select id="place"><option value="none">Readings only · worldwide</option><option value="us">U.S. · no location</option><option value="map">U.S. · coordinates</option><option value="station">U.S. · station history</option></select></label></div>
+<p id="where" class="muted"></p>
+<div id="when" class="inline equal">
+<label>Local date<input type="date" id="date" min="2025-01-01" max="2099-12-31"></label><label>Local time<input type="time" step="1" id="time"></label></div>
+<div id="coords" class="inline equal" hidden>
+<label>Latitude · °N<input id="lat" type="number" step="any" inputmode="decimal"></label>
+<label>Longitude · °W (positive)<input id="west" type="number" step="any" inputmode="decimal"></label></div>
+<div id="station" hidden>
+<label>Exact station code or ID<input id="code" list="known" autocomplete="off" spellcheck="false" placeholder="Keep the leading zeros"></label>
+<datalist id="known"></datalist>
+<small id="siteInfo"></small>
+</div>
+<div class="divider">
+<label class="check"><input id="wet" type="checkbox"><span>Use prior rainfall totals</span></label>
+<small id="rainNote">Cumulative totals ending yesterday. Leave off if any are unknown.</small>
+<div class="rain" id="totals" hidden>
+<label>1 day<input id="d1" type="number" inputmode="decimal" step="any"></label>
+<label>2 days<input id="d2" type="number" inputmode="decimal" step="any"></label>
+<label>3 days<input id="d3" type="number" inputmode="decimal" step="any"></label>
+<label>7 days<input id="d7" type="number" inputmode="decimal" step="any"></label>
+</div>
+</div>
+</div>
+</div>
+<div id="resultCol">
+<article class="dark" id="result" aria-live="polite">
+<div class="spread"><span id="recordType" class="over">HISTORIC VISIT</span><span id="mode"></span></div>
+<h2 id="label">Readings only</h2>
+<p id="action"></p>
+<div id="scoreBlock">
+<div class="scoreRow"><strong id="score"></strong><span>model score<br>0 to 1</span></div>
+<div id="scale" aria-hidden="true"><div id="band"></div><div id="needle"></div></div>
+<div class="spread marks"><span id="review"></span><span id="standard"></span></div>
+<div class="note" id="stress"></div>
+</div>
+</article>
+<article class="paper" id="answer">
+<div class="spread"><h2>Lab comparison</h2><span id="tag" class="pill"></span></div>
+<p id="labText"></p><div id="old" hidden></div>
+<button id="reveal" class="wide">Reveal lab result</button>
+</article>
+<aside class="care"><b>For research only.</b> These probes measure water conditions. The model estimates whether a historical E. coli result would exceed 235 per 100 mL. The score is not a probability. No label establishes drinking or swimming safety.</aside>
+<details class="paper help"><summary>What changes the score?</summary>
+<p>V8 uses separate models for each set of inputs. The station option uses prior records through December 2024 and seasonal patterns. A code must match that site exactly. Never substitute a nearby station.</p><p>Rain means total millimeters in the preceding 1, 2, 3 and 7 complete calendar days. With rain off, V8 uses a separately trained model. In the field, rain entry is manual.</p><p>The combo probe check tries eight combinations of ±0.5 °C, ±0.15 pH and ±20 µS/cm. It cannot rule out changes elsewhere or detect drift. A recheck warning means the displayed category changed at one or more extremes.</p>
+</details>
+</div></div>
+</section>
+<section id="proof" hidden>
+<div class="headline"><div><div class="over">VALIDATION　/　2025–26</div><h1>What the model gets right</h1><p>Check the missed results and extra follow-ups alongside accuracy.</p></div></div>
+<div class="grid">
+<article class="paper">
+<h2>Standalone device simulation</h2><p>Rain off. Historical measurements rounded to probe resolution, with the K=1 limits applied. Uses the exact prior station profile when available and U.S. coordinates otherwise.</p>
+<div class="inline equal"><label>Test set<select id="group"><option value="regional_test">New watersheds B</option><option value="transfer">New watersheds A</option><option value="archive">V7 archive</option><option value="james_test">James · new stations</option><option value="rivanna">Rivanna · new stations</option><option value="combined">James · initial 68</option></select></label>
+<label>Station history<select id="subset"><option value="all">All eligible visits</option><option value="known">Has prior profile</option><option value="unknown">No prior profile</option></select></label></div>
+<label class="check"><input type="checkbox" id="sensitive" checked>Count the review band as a follow-up</label>
+<div id="scopeInfo" class="muted"></div>
+</article>
+<article class="dark performance" aria-live="polite">
+<div class="over" id="cohortName"></div>
+<div class="triplet" id="rates"></div>
+<div class="matrix" id="matrix"></div>
+<p id="caveat"></p></article>
+</div>
+<article class="paper">
+<div class="spread"><h2>What a bigger budget buys</h2><a href="conrad_v8/Taobao.html">Taobao list ↗</a></div>
+<p>Compare configurations on the same visits. Try a location setting to see how much station history changes the value of an extra sensor.</p>
+<div class="inline equal">
+<label>Matched set<select id="budgetSet"><option value="regional_test">New watersheds B</option><option value="transfer">New watersheds A</option><option value="archive">V7 archive</option><option value="james_test">James · new stations</option><option value="rivanna">Rivanna · new stations</option></select></label>
+<label>Rain data<select id="budgetRain"><option value="dry">Unavailable · offline default</option><option value="wet">Prior totals supplied</option></select></label>
+<label>Follow-up rule<select id="budgetBand"><option value="review">Include review band</option><option value="standard">Flagged only</option></select></label></div>
+<div class="inline equal"><label>Location information<select id="route"><option value="auto">Station if available, otherwise fallback</option><option value="none">No location for any probe</option><option value="known">Only sites with earlier profiles</option></select></label></div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Setup</th><th>Planned RMB</th><th>Accuracy</th><th>Recall</th><th>Precision</th><th>Missed</th><th>False alerts</th></tr></thead><tbody id="budgetRows"></tbody></table></div>
+<p class="muted" id="priceNote"></p><p class="muted">Over ¥2,000, prioritize independent checks, replacement parts and partner testing. The present software has no optical input. Prices use mainland reference listings and accessory allowances. Get a seller quote before ordering.</p>
+<p><a href="conrad_v8/Taobao.html#compare">Compare kits with the same number of follow-ups ↗</a> Try the four U.S. networks, Virginia and the separate Lao study.</p>
+</article>
+<article class="paper">
+<h2>Improvement over V7</h2>
+<p>On 1,659 archived U.S. visits with complete weather and meter inputs, the standard rule with station history or coordinates produced 50 fewer false alerts and caught two more elevated results. This is a retrospective comparison. It includes readings outside the proposed probe range.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Accuracy</th><th>Recall</th><th>Precision</th><th>Missed</th><th>False alerts</th></tr></thead><tbody>
+<tr><th>V7</th><td>70.6%</td><td>85.4%</td><td>60.6%</td><td>101</td><td>386</td></tr>
+<tr class="picked"><th>V8</th><td>73.8%</td><td>85.7%</td><td>63.9%</td><td>99</td><td>336</td></tr></tbody></table></div>
+<p class="muted">A paired watershed bootstrap puts the accuracy change at +0.9 to +6.0 percentage points (95% interval). The recall difference is uncertain. The independent B set comes from other watersheds. The original three-reading weights and cutoffs were fixed before B. The reduced station models came later.</p>
+<details><summary>How did V8 compare on unfamiliar watersheds?</summary>
+<p>On 673 complete visits in group A, the earlier V7 model caught 132 of 185 elevated results with 241 false alerts. V8 using the same readings, weather and coordinates caught 145 with 236 false alerts. Accuracy rose from 56.3% to 59.0%. The 95% watershed interval for this change ranges from −2.5 to +7.5 points, so the gain is uncertain. This comparison predates adding local profiles for group A.</p></details>
+<details><summary>Which results should I present?</summary><p>Use B for the closest simulation of field use. It has 583 records and includes 38 visits outside the EC range. For B the budget table uses 545 records without rain and 535 when rain is required. Compare rows within a single setting. The U.S. training pool has 40,294 site-days. Different models use different eligible subsets. Archive and A informed later research. Coverage varies by state and year.</p><p>Recall is the share of elevated results caught. Precision is the share of follow-ups that were elevated. A false alert prompts extra work. A miss leaves an elevated result unflagged. Software tests do not measure probe reliability.</p></details>
+</article>
+</section>
+<section id="regions" hidden>
+<div class="headline"><div><div class="over">MARKET STRATEGY　/　FRESHWATER</div><h1>Where to test first</h1><p>Start with a monitoring team that revisits the same stations and already receives independent results.</p></div>
+<a class="button" href="conrad_v8/Markets.html">Open the pilot brief ↗</a></div>
+<div class="grid">
+<article class="dark market"><span class="over">01　/　U.S. PILOT</span><h2>Virginia’s James River</h2><p>Ask the <a href="https://www.rivannariver.org/bacteria/" target="_blank" rel="noreferrer">Rivanna Conservation Alliance</a> to run a silent pilot at non-tidal freshwater sites. Use the existing monitoring schedule to check flags and misses. Public messages and regular lab testing continue unchanged.</p>
+<div class="bigNumber">11 <small>of 20 elevated visits caught</small></div>
+<p>At 11 new public stations in the Rivanna watershed, the offline combo with review raised 28 false alerts and missed nine elevated results. These public records do not establish performance at a partner’s sites.</p>
+<button class="aqua" id="james">Explore the 118 visits →</button><p><a href="conrad_v8/Pilot.html">Try the pilot log with the same visits ↗</a></p></article>
+<article class="paper market"><span class="over">02　/　REGIONAL VALIDATION</span><h2>Laos, Mekong basin</h2>
+<p>Use the <a href="https://essd.copernicus.org/articles/14/2883/2022/" target="_blank" rel="noreferrer">public Lao monitoring series</a> to test a local version. The U.S. three-sensor model without location or weather missed 525 of 889 elevated results across 1,305 visits.</p>
+<div class="bigNumber">40.9% <small>recall without local adaptation</small></div>
+<p>On a separate analysis of 762 later visits at seven returning stations, a U.S.-trained experiment with local history caught 445 of 492. A simpler historical rule caught 469. Test against that baseline before any rollout.</p><a class="button" href="conrad_v8/Regional.html">Check a local dataset ↗</a>
+</article>
+</div>
+<article class="paper"><div class="spread"><h2>Do sensors help at the same workload?</h2><a href="conrad_v8/Regional.html">Compare both archives ↗</a></div>
+<p>We gave each approach one follow-up for every three eligible visits in a retrospective ranking test. The local model uses earlier history, season, temperature, pH and EC. Each region was fitted separately. Tied scores share the last slots, which can give fractional counts.</p>
+<div class="scroll"><table><thead><tr><th>Regional tool</th><th>Visits</th><th>Elevated</th><th>Slots</th><th>History caught</th><th>Local model caught</th><th>Local model missed</th></tr></thead>
+<tbody><tr><th>Additional Virginia sites</th><td>1,426</td><td>304</td><td>475</td><td>146.5</td><td>187</td><td>117</td></tr>
+<tr><th>Seven Lao sites</th><td>762</td><td>492</td><td>254</td><td>243.9</td><td>248</td><td>244</td></tr></tbody></table></div>
+<p class="muted">An additional 678 Virginia visits did not qualify, including 190 elevated results. Virginia gained 8.5 catches per 100 slots versus history, with a 95% interval from +2.9 to +14.1 across 24 watersheds. The Lao gain is uncertain across only seven sites. This comparison ranks whole archives. It cannot set an operational cutoff.</p></article>
+<article class="paper"><div class="spread"><h2>What if that station has no history?</h2><a href="conrad_v8/Regional.html#transfer">Test another watershed ↗</a></div>
+<p>At 270 additional U.S. stations, local models were trained without any earlier reports from the watershed being tested. Given 439 follow-ups, season alone and season plus the three sensors each caught about 167 of 449 elevated reports. Minnesota gained 12 catches. The other three networks lost ground.</p>
+<p class="muted">1,320 of 1,577 visits qualified. The combined gain was uncertain, with a 95% interval of −5.4 to +3.3 catches per 100 follow-ups. Compare all four networks and <a href="conrad_v8/Markets.html#contacts">see the interview drafts</a>.</p></article>
+<article class="paper"><h2>What happened when we changed the cutoff?</h2>
+<p>In a separate Virginia check across 162 other stations, earlier James cutoffs caught 50 more elevated results at the cost of 222 more false alerts compared with the normal review rule. They would flag 70% of visits. The experimental cutoffs stay off the device.</p>
+<div class="scroll"><table><thead><tr><th>Same 1,506 scored visits</th><th>Caught</th><th>Missed</th><th>False alerts</th><th>Recall</th><th>Precision</th></tr></thead><tbody>
+<tr><th>Standard flags</th><td>259</td><td>148</td><td>356</td><td>63.6%</td><td>42.1%</td></tr>
+<tr><th>Include review band</th><td>296</td><td>111</td><td>486</td><td>72.7%</td><td>37.9%</td></tr>
+<tr><th>Earlier James cutoffs</th><td>346</td><td>61</td><td>708</td><td>85.0%</td><td>32.8%</td></tr>
+<tr><th>Earlier local cutoffs</th><td>323</td><td>84</td><td>593</td><td>79.4%</td><td>35.3%</td></tr>
+</tbody></table></div>
+<p class="muted">Six other visits were outside range. The study used 2013–24 station histories for research and the same agency’s 2025–26 reports. The extra stations in this comparison are outside the device directory. Lab and field reports share the same sampling time, under different activity IDs.</p></article>
+<article class="paper"><div class="over">03　/　BUYER INTERVIEWS</div><h2>Inland Vietnam</h2>
+<p>Discuss a freshwater-only pilot with a monitoring group such as <a href="https://des.ctu.edu.vn/en/khmt-introduction/qlmt-facility.html" target="_blank" rel="noreferrer">Can Tho University</a>. Confirm matched E. coli measurements, conductivity units, service capacity and purchasing interest. Exclude brackish and tidal sites. Local demand and addressable market size remain unverified.</p>
+<aside class="care">All of these are proposed partners. No partnership or endorsement is implied. Outside the U.S., use readings-only mode. Performance in one river cannot establish performance in another.</aside></article>
+</section>
+<section id="kit" hidden>
+<div class="headline"><div><div class="over">STANDALONE BUILD　/　SHENZHEN</div><h1>From Taobao to a field prototype</h1><p>One automatic RS485 probe, one touch display and a shared regulated supply. No phone or network is required for field operation.</p></div></div>
+<div class="grid">
+<article class="paper">
+<div class="over">01　/　GET QUOTES</div><h2>Budget ¥991–1,191</h2>
+<p>Choose the Waveshare ESP32-S3-Touch-LCD-4.3B-BOX and a compatible Renke RS-PHEC5-N01-3 K=1 five-in-one transmitter. Use its temperature, pH and compensated conductivity channels. Request the register sheet before purchasing.</p>
+<p>Planning estimate for a first kit before freight, assembly and ongoing checks. Taobao stock, variants and delivered prices are unconfirmed.</p>
+<div class="inline"><a class="button" href="conrad_v8/Taobao.html">Shop by specification ↗</a><a href="conrad_v8/output/pdf/Shenzhen.pdf">Wiring PDF ↗</a></div>
+</article>
+<article class="paper"><div class="over">02　/　INSTALL &amp; CHECK</div><h2>Run the ten replays first</h2>
+<p>Connect only the matching display by USB. The installer checks the chip and flash size. Check the board label yourself. Disconnect USB before testing external power. Have an experienced adult verify the low-voltage harness and keep electronics dry.</p>
+<p>Firmware compiled and simulated. The physical panel, serial bus, probes, power and calibration still need a bench test.</p>
+<div class="inline"><a class="button" href="conrad_v8/USB.html">Installer &amp; export ↗</a><a href="conrad_v8/Guide.html">Setup steps ↗</a><a href="conrad_v8/Pilot.html">Merge backups ↗</a></div></article>
+</div>
+<div class="grid">
+<article class="paper"><div class="over">03　/　STATION DIRECTORY</div><h2>Find a device code</h2>
+<p>Use an exact ID, code or partial text to search @@COUNT@@ profiles. Six-digit aliases are specific to this build. Keep leading zeros. Only use history at that exact station.</p>
+<label>Filter station list<input id="directory" type="search" autocomplete="off" placeholder="Try 06893830"></label><small id="dirCount"></small>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Code</th><th>Station ID</th><th>Lat / lon</th></tr></thead><tbody id="dirRows"></tbody></table></div>
+<a href="conrad_v8/data/firmware_sites.csv" download>Download the full station list ↓</a></article>
+<figure class="paper"><img class="screen" src="data:image/png;base64,@@SCREEN@@" alt="Firmware simulation showing a false alert from 23 July 2025"><figcaption>Simulated 800 × 480 display, rendered from the firmware. Replay 3 shows a false alert.</figcaption></figure>
+</div>
+</section>
+<footer><span>Conrad Field　/　<span id="build"></span></span><span>U.S. records from the <a href="https://www.waterqualitydata.us/" target="_blank" rel="noreferrer">Water Quality Portal</a>. Research benchmark only. <a href="conrad_v8/Model.html">Methods &amp; limits</a></span></footer>
+</main>
+<script type="application/json" id="weights">@@MODEL@@</script>
+<script type="application/json" id="visits">@@CASES@@</script>
+<script type="application/json" id="metrics">@@RESULTS@@</script>
+<script>
+@@ENGINE@@
+@@LOGIC@@
+</script></body></html>

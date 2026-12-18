@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Taobao • Conrad Field</title><style>
+*{box-sizing:border-box}body{margin:0 auto;background:#edf3f3;color:#143441;font:16px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;max-width:790px;padding:26px 16px 70px}
+a{color:#006963;text-underline-offset:.16em}h1,h2,p{margin:0}h1{font-size:clamp(29px,5vw,42px);line-height:1.16;letter-spacing:-.04em;margin:16px 0 8px}h2{font-size:clamp(20px,3vw,25px);margin:12px 0 5px;line-height:1.3;overflow-wrap:anywhere}
+p{color:#435e68;margin:8px 0 15px}.banner,article,aside{padding:clamp(15px,4vw,26px);background:white;border:1px solid #d1dfdf;border-radius:16px;margin-bottom:15px}.banner{background:#113641;color:white;padding-top:28px}.banner p{color:#d4e7e6;font-size:15px}.banner a{color:#abf4df}.small{font-size:12px;letter-spacing:1.7px;font-weight:700;color:#98ead8}.row,.search{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.search{background:#ecf7f3;padding:6px 7px 6px 13px;border-radius:10px;margin:8px 0;flex-wrap:nowrap}.search a{overflow-wrap:anywhere;font-size:15px;font-weight:600}
+.row b,.total{font-variant-numeric:tabular-nums}.row b{color:#006963}.row label{font-weight:650;display:flex;align-items:center;gap:8px}input[type=checkbox]{width:22px;height:22px;accent-color:#067569;flex-shrink:0;margin:0}.links{margin:16px 0 0;font-size:14px}.quote{margin-left:auto;font-size:13px}.quote input{border:1px solid #b9caca;border-radius:7px;width:98px;min-height:40px;padding:5px;font:inherit;font-size:16px}
+button,summary{cursor:pointer;color:#155854}button{font:600 14px -apple-system,Arial,sans-serif;background:white;padding:10px 12px;min-height:41px;border:1px solid #92bdb5;border-radius:8px}summary{font-weight:600;padding:11px 0}details{border-bottom:1px solid #e4ecec}details[open]{padding-bottom:10px}details p{font-size:16px}small{font-size:13px;line-height:1.45;display:block}.banner .row{border-top:1px solid #50727a;margin:18px 0 10px;padding-top:14px}.total{font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:700}#notice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#0b4a47;color:white;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px}#notice:empty{display:none}textarea{width:100%;height:145px;font-size:16px}aside h2{margin-top:0}article:has(input:checked){border-color:#56a28e}*:focus-visible{outline:3px solid #f2a843;outline-offset:2px}
+select{width:100%;color:#123743;background:white;border:1px solid #d5e4e4;padding:11px;font:inherit;border-radius:9px;margin:7px 0 3px}#kitHelp{margin:8px 0 5px;color:#cde9e6}.banner label{font-weight:620;font-size:14px}#checks{color:#0b6860}button:focus-visible,select:focus-visible{outline:3px solid #d78624}
+#compare{background:#fff;border:1px solid #b9d6d3;border-radius:15px;margin-bottom:16px;padding:4px clamp(14px,3vw,22px);scroll-margin-top:12px}
+#compare summary{display:list-item;list-style:revert;font-size:17px}
+#compare[open]{padding-bottom:18px}#compare select{margin-bottom:11px}#compare small{color:#46616b}
+#compare label{font-size:14px;font-weight:640;color:#29515d}
+#compare label select{font-size:16px;font-weight:450}
+.compair{display:grid;grid-template-columns:1fr 1fr;gap:13px}.compair label{min-width:0}
+#panelInfo{font-weight:620;margin-top:3px;line-height:1.44;color:#133a43}
+.quotaTable{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.quotaTable th,.quotaTable td{padding:9px 7px;text-align:right;border-bottom:1px solid #d1e1e1}
+.quotaTable thead th{font-size:13px;color:#365560;background:#f3f7f8}
+.quotaTable th:first-child{text-align:left}.quotaTable tbody th{font-size:14px;line-height:1.28}
+.quotaTable tbody small{font-size:12px;font-weight:450}
+.quotaTable tr.active{background:#e3f4f0;color:#035b52}.quotaTable tr.active th{box-shadow:inset 3px 0 #067569}
+#selectedResult{font-size:15px;color:#064f47}#explainPrice{font-size:15px}
+@media(max-width:600px){.compair{grid-template-columns:minmax(0,1fr);gap:0}.quotaTable th,.quotaTable td{padding:9px 3px}.quotaTable th:first-child{padding-left:7px}.quotaTable thead th{font-size:12px}.quotaTable tbody th{font-size:13px}}
+@media(max-width:360px){.quotaTable{font-size:13px}.quotaTable th,.quotaTable td{padding:8px 2px}.quotaTable thead th{font-size:11px}}
+</style></head><body><header class="banner"><div class="small">CONRAD FIELD　/　深圳 · 淘宝</div>
+<h1>Your Taobao checklist</h1><p>One automatic freshwater probe, one touchscreen. Tap a green search term or copy it into 淘宝. Confirm the selected option with the seller and check delivery to Shenzhen before paying. <a href="output/pdf/Shenzhen.pdf">Wiring PDF ↗</a></p>
+<label>Build to quote
+<select id="build"><option value="0">5-in-1 · pH, EC + water temp</option><option value="1">pH + water temp</option><option value="2">EC + water temp</option><option value="3">Temperature demonstration</option></select></label>
+<small id="kitHelp"></small>
+<div class="row"><output class="total" id="total">¥991 – 1,191</output><strong id="progress">0 / 5 checked</strong></div>
+<small id="kind">Budget estimate. The probe and screen use reference prices from outside Taobao. Shipping and assembly are extra.</small></header>
+<p>Each build has a separate checklist. Enter a quote for each group. The accessory allowance stays broad for all options. For group 5, include only <b id="checks"></b>. Use zero for included accessories. Check off a group when you have it. This file sends no messages and places no orders.</p>
+<details id="compare"><summary>Compare the four kits by region</summary>
+<div class="compair">
+<label>Historical visits
+<select id="sample">
+<optgroup label="V8 device simulation · no rain">
+<option value="device_B">U.S. · 13 states, group B</option>
+<option value="device_James">Virginia · James River</option>
+<option value="device_VA">Virginia · separate sites</option>
+<option value="device_networks">Four U.S. networks</option>
+<option value="device_AZ">Arizona network</option>
+<option value="device_FL">Florida network</option>
+<option value="device_IN">Indiana network</option>
+<option value="device_MN">Minnesota network</option></optgroup>
+<optgroup label="Local study · returning sites">
+<option value="returning_VA">Virginia · known sites</option>
+<option value="returning_networks">Four networks · known sites</option>
+<option value="returning_LAO">Laos · known sites</option></optgroup>
+<optgroup label="Local study · withhold each area">
+<option value="other_networks">Four networks · new areas</option>
+<option value="other_LAO">Laos · withhold each site</option></optgroup>
+</select></label>
+<label>Follow-up rule
+<select id="costRule"><option value="limit">Same limit · one in three</option>
+<option value="review">Flags + review band</option><option value="standard">Flags only</option></select></label>
+</div>
+<div aria-live="polite"><p id="panelInfo"></p>
+<table class="quotaTable" aria-label="Historical outcome comparison for the four budget options"><thead><tr>
+<th scope="col">Readings</th><th scope="col">Caught</th><th scope="col">Missed</th><th scope="col">False<br>alerts</th><th scope="col">Follow-<br>ups</th>
+</tr></thead><tbody id="kitStats"></tbody></table>
+<p id="selectedResult"></p></div><p id="explainPrice"></p>
+<small id="priceLimits"></small>
+<small>All kits include temperature. Prices are estimates before delivery and assembly. Elevated means an independent E. coli result above 235 per 100 mL. These retrospective rankings cannot determine water safety or set a live cutoff. See <a href="Model.html#part2">study notes</a> and the <a href="Regional.html">regional test</a>.</small>
+</details>
+<main><template id="option0"><article><div class="row"><label><input type="checkbox" id="got0"> <span>01  /  Renke 5-in-1 water probe</span></label><b>¥560</b></div>
+    <h2 lang="zh-CN">建大仁科 RS-PHEC5-N01-3</h2><p>Select <b>RS485 型 · 水质 · K=1</b> (1–2,000 µS/cm). Ask for EC at 25°C and actual water temperature. The phone version, K=10, a soil sensor and a TDS pen are incompatible.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20%E4%BA%94%E5%90%88%E4%B8%80%20%E6%B0%B4%E8%B4%A8%20RS485%20%E7%94%B5%E5%AF%BC%E7%8E%87">建大仁科 五合一 水质 RS485 电导率 ↗</a><button type="button" data-copy="建大仁科 五合一 水质 RS485 电导率">Copy</button></div>
+    <details><summary>Probe seller message</summary><p lang="zh-CN">你好，请发建大仁科 RS-PHEC5-N01-3 一体式水质五要素探头的淘宝链接和选项截图。要 RS485 型、K=1、1–2000 µS/cm、12 V、带四芯线。请确认是温补到 25°C 的电导率和实测水温，出厂已校准，有电极保护帽。能否一起配保存液和校验液？请报价含运费到深圳、现货和预计到货日。</p><button type="button" data-copy="你好，请发建大仁科 RS-PHEC5-N01-3 一体式水质五要素探头的淘宝链接和选项截图。要 RS485 型、K=1、1–2000 µS/cm、12 V、带四芯线。请确认是温补到 25°C 的电导率和实测水温，出厂已校准，有电极保护帽。能否一起配保存液和校验液？请报价含运费到深圳、现货和预计到货日。">Copy Chinese message</button></details><details><summary>Compatibility follow-up</summary><p lang="zh-CN">请确认 Modbus RTU 地址 01，4800、8N1。功能码 03 从 0x0000 连读五个寄存器，前三个为 pH×100、电导率×10、水温×10。0x0056 起读四个寄存器是温补系数 0.02 和 K 值（大端浮点），0x0060 自动温补为 0。请发铭牌照片和寄存器表。请勿替换成 K=10、手机版、手持机或土壤探头。</p><button type="button" data-copy="请确认 Modbus RTU 地址 01，4800、8N1。功能码 03 从 0x0000 连读五个寄存器，前三个为 pH×100、电导率×10、水温×10。0x0056 起读四个寄存器是温补系数 0.02 和 K 值（大端浮点），0x0060 自动温补为 0。请发铭牌照片和寄存器表。请勿替换成 K=10、手机版、手持机或土壤探头。">Copy Chinese message</button></details>
+    <div class="row links"><a target="_blank" rel="noreferrer" href="https://www.rkckth.com/product/qbcp/4832.html?id=214">Register table ↗</a> <a target="_blank" rel="noreferrer" href="https://www.instrument.com.cn/netshow/SH104639/C398560.htm">¥560 reference ↗</a>
+    <label class="quote">Your total ¥ <input id="q0" data-lo="560" data-hi="560" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article></template><template id="option1"><article><div class="row"><label><input type="checkbox" id="got0"> <span>01  /  Water pH + temperature</span></label><b>¥290</b></div>
+    <h2 lang="zh-CN">建大仁科 RS-PH-N01-3</h2><p>Select the water pH and measured temperature RS485 version. On the display select <b>pH + temp</b>. Keep the pH checks and storage supplies. Omit the EC standard. This build cannot measure conductivity.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20%E4%B8%80%E4%BD%93%E5%BC%8F%E6%B0%B4%E8%B4%A8%20PH%20%E5%8F%98%E9%80%81%E5%99%A8%20RS485%20%E6%B8%A9%E5%BA%A6">建大仁科 一体式水质 PH 变送器 RS485 温度 ↗</a><button type="button" data-copy="建大仁科 一体式水质 PH 变送器 RS485 温度">Copy</button></div>
+    <details><summary>pH probe seller message</summary><p lang="zh-CN">你好，请发建大仁科 RS-PH-N01-3 一体式水质 pH 和实测水温探头的淘宝链接和选项截图。要 12 V 供电，四芯线 RS485 Modbus RTU，地址 01，4800、8N1。功能码 03 从 0x0000 连读两个寄存器，分别为 pH×100、温度×10，0x0060 为 0 自动温补。请提供铭牌和寄存器表，确认可配电极保存液、保护帽、标准液、含运费到深圳价格和交期。不要 ORP、模拟量或土壤款。</p><button type="button" data-copy="你好，请发建大仁科 RS-PH-N01-3 一体式水质 pH 和实测水温探头的淘宝链接和选项截图。要 12 V 供电，四芯线 RS485 Modbus RTU，地址 01，4800、8N1。功能码 03 从 0x0000 连读两个寄存器，分别为 pH×100、温度×10，0x0060 为 0 自动温补。请提供铭牌和寄存器表，确认可配电极保存液、保护帽、标准液、含运费到深圳价格和交期。不要 ORP、模拟量或土壤款。">Copy Chinese message</button></details>
+    <div class="row links"><a target="_blank" rel="noreferrer" href="https://www.rkckth.com/product/qbcp/shuizhi/zxsszjcbsq/1631.html?id=214">Manufacturer ↗</a> <a target="_blank" rel="noreferrer" href="https://www.instrument.com.cn/netshow/SH104639/C399329.htm">¥290 reference ↗</a>
+    <label class="quote">Your total ¥ <input id="q0" data-lo="290" data-hi="290" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article></template><template id="option2"><article><div class="row"><label><input type="checkbox" id="got0"> <span>01  /  Water EC + temperature</span></label><b>¥300</b></div>
+    <h2 lang="zh-CN">建大仁科 RS-EC-N01-3 · K=1</h2><p>Select the K=1 (1–2,000 µS/cm) RS485 probe and confirm EC normalized to 25 °C. On the display choose <b>EC K=1 + temp</b>. Keep EC checks and rinse supplies. The reference is for the series and may differ by variant.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20RS485%20%E4%B8%80%E4%BD%93%E5%BC%8F%20EC%20%E6%B0%B4%E8%B4%A8%20%E7%94%B5%E5%AF%BC%E7%8E%87%20%E5%8F%98%E9%80%81%E5%99%A8">建大仁科 RS485 一体式 EC 水质 电导率 变送器 ↗</a><button type="button" data-copy="建大仁科 RS485 一体式 EC 水质 电导率 变送器">Copy</button></div>
+    <details><summary>EC probe seller message</summary><p lang="zh-CN">你好，想买建大仁科 RS-EC-N01-3 水质电导率和实测水温一体式探头，K=1，1–2000 µS/cm，12 V，四芯线 RS485。请发淘宝链接、选项截图及寄存器表。需 Modbus RTU 地址 01，4800、8N1，功能码 03 读 0x0000 起两个寄存器，依次为 25°C 温补电导率×10、温度×10。请确认 0x0052 起四个寄存器为温补系数 0.02 和电极常数 K=1，均为大端浮点。含配套校验液到深圳多少钱，预计哪天送到？</p><button type="button" data-copy="你好，想买建大仁科 RS-EC-N01-3 水质电导率和实测水温一体式探头，K=1，1–2000 µS/cm，12 V，四芯线 RS485。请发淘宝链接、选项截图及寄存器表。需 Modbus RTU 地址 01，4800、8N1，功能码 03 读 0x0000 起两个寄存器，依次为 25°C 温补电导率×10、温度×10。请确认 0x0052 起四个寄存器为温补系数 0.02 和电极常数 K=1，均为大端浮点。含配套校验液到深圳多少钱，预计哪天送到？">Copy Chinese message</button></details>
+    <div class="row links"><a target="_blank" rel="noreferrer" href="https://www.rkckth.com/product/qbcp/shuizhi/zxsszjcbsq/1630.html">Manufacturer ↗</a> <a target="_blank" rel="noreferrer" href="https://m.instrument.com.cn/netshow/SH104639/C399071.html">¥300 series reference ↗</a>
+    <label class="quote">Your total ¥ <input id="q0" data-lo="300" data-hi="300" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article></template><template id="option3"><article><div class="row"><label><input type="checkbox" id="got0"> <span>01  /  Temperature demonstration</span></label><b>Get quote</b></div>
+    <h2 lang="zh-CN">建大仁科 RS-WD-N01-2-1 · 防水测头</h2><p>Only order a variant with a manufacturer-confirmed immersible tip and compatible register order. Keep the transmitter dry. Choose <b>Temperature</b> on the screen. No pH or EC checks are needed. Include a reference thermometer. Under ¥500 is an unconfirmed target. An ordinary USB temperature sensor will not fit.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20RS485%20%E6%B8%A9%E5%BA%A6%E5%8F%98%E9%80%81%E5%99%A8%20%E9%98%B2%E6%B0%B4%E6%8E%A2%E5%A4%B4%20RS-WD-N01-2-1">建大仁科 RS485 温度变送器 防水探头 RS-WD-N01-2-1 ↗</a><button type="button" data-copy="建大仁科 RS485 温度变送器 防水探头 RS-WD-N01-2-1">Copy</button></div>
+    <details><summary>Temperature probe seller message</summary><p lang="zh-CN">你好，请确认有 RS-WD-N01-2-1 兼容的 RS485 单温度变送器，配厂家明确可浸水的不锈钢防水测头，主机保持干燥。12 V，地址 01，4800、8N1，功能码 03 从 0x0000 连读两个寄存器，第二个 0x0001 为有符号水温×10。请发淘宝链接、测头防水说明、接线图和寄存器表，报价含运费到深圳和交期。</p><button type="button" data-copy="你好，请确认有 RS-WD-N01-2-1 兼容的 RS485 单温度变送器，配厂家明确可浸水的不锈钢防水测头，主机保持干燥。12 V，地址 01，4800、8N1，功能码 03 从 0x0000 连读两个寄存器，第二个 0x0001 为有符号水温×10。请发淘宝链接、测头防水说明、接线图和寄存器表，报价含运费到深圳和交期。">Copy Chinese message</button></details>
+    <div class="row links"><a target="_blank" rel="noreferrer" href="https://www.rkckth.com/product/qbcp/dwendu/rs485x/189.html">Manufacturer ↗</a>
+    <label class="quote">Your total ¥ <input id="q0" data-lo="" data-hi="" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article></template><div id="sensor"></div><article><div class="row"><label><input type="checkbox" id="got1"> <span>02  /  Waveshare touchscreen</span></label><b>¥240.74</b></div>
+    <h2 lang="zh-CN">微雪 ESP32-S3-Touch-LCD-4.3B-BOX</h2><p>Choose <b>SKU 28141</b> with case, N16R8, 800 × 480, RS485 and matching terminal plugs. The 4.3B without case (27848) also fits. Confirm the letter B. Ask whether a data cable is included.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=ESP32-S3-Touch-LCD-4.3B-BOX">ESP32-S3-Touch-LCD-4.3B-BOX ↗</a><button type="button" data-copy="ESP32-S3-Touch-LCD-4.3B-BOX">Copy</button></div>
+    <details><summary>Screen seller message</summary><p lang="zh-CN">你好，请发微雪 ESP32-S3-Touch-LCD-4.3B-BOX（SKU 28141，N16R8，800×480，带壳）的淘宝链接。请确认有 RS485 A/B、DC 7–36 V 输入以及配套插拔接线端子。附 USB-C 数据线吗？请发背面实拍和含运费到深圳价格、预计到货日。</p><button type="button" data-copy="你好，请发微雪 ESP32-S3-Touch-LCD-4.3B-BOX（SKU 28141，N16R8，800×480，带壳）的淘宝链接。请确认有 RS485 A/B、DC 7–36 V 输入以及配套插拔接线端子。附 USB-C 数据线吗？请发背面实拍和含运费到深圳价格、预计到货日。">Copy Chinese message</button></details>
+    <div class="row links"><a target="_blank" rel="noreferrer" href="https://weixuesm.tmall.com/">Waveshare on Tmall ↗</a> <a target="_blank" rel="noreferrer" href="https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/">Board specifications ↗</a> <a target="_blank" rel="noreferrer" href="https://shop.aerpu.com/product/esp32-s3-touch-lcd-4-3b-box/">Price reference ↗</a>
+    <label class="quote">Your total ¥ <input id="q1" data-lo="240.74" data-hi="240.74" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article><article><div class="row"><label><input type="checkbox" id="got2"> <span>03  /  Protected portable supply</span></label><b>¥100–200</b></div>
+    <h2 lang="zh-CN">12 V 稳压直流移动电源 · 常开</h2><p>Choose a finished, enclosed, regulated <b>12 V DC</b> output rated for at least 2 A, with a matching charger and a switch. Verify that small loads keep it awake. Get the plug size and polarity in writing before ordering the harness.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=12V%202A%20%E7%A8%B3%E5%8E%8B%20%E7%9B%B4%E6%B5%81%20%E7%A7%BB%E5%8A%A8%E7%94%B5%E6%BA%90%20%E5%B8%B8%E5%BC%80%20%E5%B8%A6%E4%BF%9D%E6%8A%A4%20%E6%88%90%E5%93%81">12V 2A 稳压 直流 移动电源 常开 带保护 成品 ↗</a><button type="button" data-copy="12V 2A 稳压 直流 移动电源 常开 带保护 成品">Copy</button></div>
+    <details><summary>Power seller message</summary><p lang="zh-CN">你好，需要固定 12 V 稳压直流输出的成品移动电源，持续额定 2 A 以上，带保护、开关、配套充电器，低负载常开。请确认直流输出插头内外径、极性、额定能量 Wh 和深圳交期。请发清晰的产品铭牌、型号、3C 标识照片，确认非召回批次。不要裸电芯、散装电池和需要协议触发的输出。</p><button type="button" data-copy="你好，需要固定 12 V 稳压直流输出的成品移动电源，持续额定 2 A 以上，带保护、开关、配套充电器，低负载常开。请确认直流输出插头内外径、极性、额定能量 Wh 和深圳交期。请发清晰的产品铭牌、型号、3C 标识照片，确认非召回批次。不要裸电芯、散装电池和需要协议触发的输出。">Copy Chinese message</button></details>
+    <div class="row links">
+    <label class="quote">Your total ¥ <input id="q2" data-lo="100" data-hi="200" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article><article><div class="row"><label><input type="checkbox" id="got3"> <span>04  /  Prewired harness & tools</span></label><b>¥45–90</b></div>
+    <h2 lang="zh-CN">带保险分线束 · 接线盒 · 数据线</h2><p>Send the seller page 2 of the wiring PDF. Ask for an insulated fused Y harness built to match the supply and plugs, labelled polarity and strain relief. Include a dry junction box, matching USB-C data cable and small terminal screwdriver.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=DC%E6%AF%8D%E5%A4%B4%20%E5%B8%A6%E4%BF%9D%E9%99%A9%E4%B8%9D%20%E4%B8%80%E5%88%86%E4%BA%8C%20%E6%8E%A5%E7%BA%BF%E7%AB%AF%E5%AD%90%20%E5%AE%9A%E5%88%B6%E7%BA%BF%E6%9D%9F%20%E5%85%8D%E7%84%8A">DC母头 带保险丝 一分二 接线端子 定制线束 免焊 ↗</a><button type="button" data-copy="DC母头 带保险丝 一分二 接线端子 定制线束 免焊">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E9%98%B2%E6%B0%B4%E6%8E%A5%E7%BA%BF%E7%9B%92%20%E5%B8%A6%E9%98%B2%E6%B0%B4%E6%8E%A5%E5%A4%B4%20%E7%BB%9D%E7%BC%98%20%E7%AB%AF%E5%AD%90">防水接线盒 带防水接头 绝缘 端子 ↗</a><button type="button" data-copy="防水接线盒 带防水接头 绝缘 端子">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=USB%20C%20%E6%95%B0%E6%8D%AE%E7%BA%BF%20%E6%94%AF%E6%8C%81%E6%95%B0%E6%8D%AE%E4%BC%A0%E8%BE%93">USB C 数据线 支持数据传输 ↗</a><button type="button" data-copy="USB C 数据线 支持数据传输">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%B0%8F%E5%8F%B7%E4%B8%80%E5%AD%97%E8%9E%BA%E4%B8%9D%E5%88%80%20%E7%AB%AF%E5%AD%90">小号一字螺丝刀 端子 ↗</a><button type="button" data-copy="小号一字螺丝刀 端子">Copy</button></div>
+    <details><summary>Harness seller message</summary><p lang="zh-CN">你好，想定做图中免焊线束。请按我确认的电源接口尺寸和极性，配带保险的 12 V 一分二绝缘分线束，一路至屏幕 DC 端子，一路接四芯探头电源，另两芯接 RS485 A/B。请做绝缘、标注正负极，确认线径和保护规格，附接线盒与端子，并发通断及极性测试照片和报价。</p><button type="button" data-copy="你好，想定做图中免焊线束。请按我确认的电源接口尺寸和极性，配带保险的 12 V 一分二绝缘分线束，一路至屏幕 DC 端子，一路接四芯探头电源，另两芯接 RS485 A/B。请做绝缘、标注正负极，确认线径和保护规格，附接线盒与端子，并发通断及极性测试照片和报价。">Copy Chinese message</button></details>
+    <div class="row links">
+    <label class="quote">Your total ¥ <input id="q3" data-lo="45" data-hi="90" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article><article><div class="row"><label><input type="checkbox" id="got4"> <span>05  /  Checks & storage</span></label><b>¥45–100</b></div>
+    <h2 lang="zh-CN">校验液 · 电极保存液 · 冲洗用品</h2><p>Select only the supplies named for this build, listed above group 1. For the combo check what comes in the box and get compatible ready-to-use checks for pH 4.01, 6.86, 9.18 and EC 1413 µS/cm as needed, approved storage solution, deionized rinse water and separate cups. Follow the supplier’s handling and storage directions with a teacher.</p>
+    <div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=pH%20%E6%A0%87%E5%87%86%E7%BC%93%E5%86%B2%E6%B6%B2%204.01%206.86%209.18%20%E6%88%90%E5%93%81">pH 标准缓冲液 4.01 6.86 9.18 成品 ↗</a><button type="button" data-copy="pH 标准缓冲液 4.01 6.86 9.18 成品">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E7%94%B5%E5%AF%BC%E7%8E%87%E6%A0%87%E5%87%86%E6%B6%B2%201413%20%CE%BCS%2Fcm%2025%E2%84%83">电导率标准液 1413 μS/cm 25℃ ↗</a><button type="button" data-copy="电导率标准液 1413 μS/cm 25℃">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20pH%20%E7%94%B5%E6%9E%81%20%E4%BF%9D%E5%AD%98%E6%B6%B2">建大仁科 pH 电极 保存液 ↗</a><button type="button" data-copy="建大仁科 pH 电极 保存液">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%8E%BB%E7%A6%BB%E5%AD%90%E6%B0%B4%20%E6%B4%97%E7%93%B6%20%E5%B0%8F%E7%83%A7%E6%9D%AF">去离子水 洗瓶 小烧杯 ↗</a><button type="button" data-copy="去离子水 洗瓶 小烧杯">Copy</button></div>
+    
+    <div class="row links">
+    <label class="quote">Your total ¥ <input id="q4" data-lo="45" data-hi="100" type="number" min="0" max="99999" step=".01" inputmode="decimal" placeholder="Quote"></label></div></article></main>
+<aside><h2>Before flying with a power pack</h2>
+<p>Check your route and carrier before paying. Ask for a photo of the Wh rating, certification mark and exact model. The <a href="https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries" target="_blank" rel="noreferrer">FAA</a> requires lithium power banks in carry-on baggage. <a href="https://www.caac.gov.cn/XWZX/MHYW/202506/t20250626_227805.html" target="_blank" rel="noreferrer">China’s domestic flight rules</a> exclude recalled power banks and ones without a clear 3C mark. A seller’s claim does not guarantee airline acceptance. If uncertain, get a compatible supply at your destination.</p></aside>
+<aside><h2>Keeping the cost down</h2>
+<p>Order one probe. The pH build saves about ¥270 in reference parts. The combination probe also logs conductivity for testing whether that extra measurement helps. Ask for the exact model, connector photos, register sheet, stock and dispatch date in writing.</p>
+<details><summary>Compare alternative probe searches</summary><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20%E4%B8%80%E4%BD%93%E5%BC%8F%E6%B0%B4%E8%B4%A8%20PH%20%E5%8F%98%E9%80%81%E5%99%A8%20RS485%20%E6%B8%A9%E5%BA%A6">建大仁科 一体式水质 PH 变送器 RS485 温度 ↗</a><button type="button" data-copy="建大仁科 一体式水质 PH 变送器 RS485 温度">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20RS485%20%E4%B8%80%E4%BD%93%E5%BC%8F%20EC%20%E6%B0%B4%E8%B4%A8%20%E7%94%B5%E5%AF%BC%E7%8E%87%20%E5%8F%98%E9%80%81%E5%99%A8">建大仁科 RS485 一体式 EC 水质 电导率 变送器 ↗</a><button type="button" data-copy="建大仁科 RS485 一体式 EC 水质 电导率 变送器">Copy</button></div><div class="search"><a target="_blank" rel="noreferrer" href="https://s.taobao.com/search?q=%E5%BB%BA%E5%A4%A7%E4%BB%81%E7%A7%91%20RS485%20%E6%B8%A9%E5%BA%A6%E5%8F%98%E9%80%81%E5%99%A8%20%E9%98%B2%E6%B0%B4%E6%8E%A2%E5%A4%B4%20RS-WD-N01-2-1">建大仁科 RS485 温度变送器 防水探头 RS-WD-N01-2-1 ↗</a><button type="button" data-copy="建大仁科 RS485 温度变送器 防水探头 RS-WD-N01-2-1">Copy</button></div><p>For temperature alone, request a water-rated probe with the RS-WD-N01-2-1 protocol. A complete build under ¥500 depends on actual quotes. Keep only the sensor tip in water and confirm register order before buying. Select your choice at the top to include that probe in the total.</p></details></aside>
+<aside><h2>Before first power</h2><p>Ask a teacher or technician to verify the polarity and wiring with power disconnected. Keep the screen, power and connections dry. Use only the marked DC input for 12 V. Start with clean tap water. The U.S. model cannot verify water safety or measure bacteria.</p><small id="storage">Quotes and checkmarks stay in this browser when local storage is available. Actual seller stock, prices and delivery dates remain unconfirmed.</small></aside>
+<div id="notice" role="status"></div><script>
+const $=s=>document.querySelector(s), key='conrad.field.cart.v1';
+const optionsData={"device_B":{"n":545,"events":135,"slots":181,"method":"device","limit":{"temp":94.0,"ph":94.0,"ec":90.0,"full":90.0,"control":88.0},"ci":[-2.2,-7.7,4.8],"standard":{"temp":[117,264],"ph":[112,246],"ec":[101,224],"full":[93,197],"control":[92,199]},"available":583,"unscored_high":14,"review":{"temp":[120,301],"ph":[118,282],"ec":[106,253],"full":[106,236],"control":[103,236]}},"device_James":{"n":1662,"events":270,"slots":554,"method":"device","limit":{"temp":139.0,"ph":149.0,"ec":151.0,"full":157.0,"control":159.0},"ci":[1.4,-1.0,3.7],"standard":{"temp":[142,574],"ph":[166,634],"ec":[133,460],"full":[139,481],"control":[138,435]},"available":1665,"unscored_high":1,"review":{"temp":[166,701],"ph":[197,768],"ec":[157,587],"full":[172,640],"control":[168,593]}},"device_VA":{"n":2027,"events":488,"slots":675,"method":"device","limit":{"temp":232.0,"ph":226.0,"ec":199.0,"full":222.0,"control":190.0},"ci":[-0.6,-5.3,3.8],"standard":{"temp":[384,1410],"ph":[376,1393],"ec":[357,1389],"full":[419,1550],"control":[302,1100]},"available":2104,"unscored_high":6,"review":{"temp":[399,1510],"ph":[403,1541],"ec":[385,1521],"full":[458,1744],"control":[336,1254]}},"device_networks":{"n":1503,"events":566,"slots":500,"method":"device","limit":{"control":209.0,"ec":180.0,"full":222.0,"ph":202.0,"temp":185.0},"ci":[4.0,0.2,9.0],"standard":{"control":[501,1216],"ec":[491,1231],"full":[502,1129],"ph":[490,1210],"temp":[490,1247]},"available":1577,"unscored_high":18,"review":{"control":[530,1293],"ec":[514,1295],"full":[525,1245],"ph":[518,1288],"temp":[513,1306]}},"device_AZ":{"n":233,"events":33,"slots":77,"method":"device","limit":{"temp":11.0,"ph":14.0,"ec":10.0,"full":13.0,"control":13.0},"standard":{"temp":[26,200],"ph":[24,152],"ec":[27,174],"full":[12,64],"control":[25,149]},"available":263,"unscored_high":9,"review":{"temp":[28,211],"ph":[27,170],"ec":[30,185],"full":[14,95],"control":[27,158]}},"device_FL":{"n":487,"events":127,"slots":162,"method":"device","limit":{"temp":44.0,"ph":45.0,"ec":40.0,"full":52.0,"control":41.0},"standard":{"temp":[94,352],"ph":[107,400],"ec":[92,353],"full":[110,367],"control":[112,394]},"available":520,"unscored_high":5,"review":{"temp":[109,390],"ph":[119,434],"ec":[103,388],"full":[123,422],"control":[119,432]}},"device_IN":{"n":528,"events":281,"slots":176,"method":"device","limit":{"temp":78.0,"ph":100.0,"ec":80.0,"full":106.0,"control":107.0},"standard":{"temp":[250,449],"ph":[251,457],"ec":[248,451],"full":[262,478],"control":[249,458]},"available":539,"unscored_high":4,"review":{"temp":[252,454],"ph":[261,473],"ec":[256,467],"full":[268,496],"control":[263,477]}},"device_MN":{"n":255,"events":125,"slots":85,"method":"device","limit":{"temp":52.0,"ph":43.0,"ec":50.0,"full":51.0,"control":48.0},"standard":{"temp":[120,246],"ph":[108,201],"ec":[124,253],"full":[118,220],"control":[115,215]},"available":255,"unscored_high":0,"review":{"temp":[124,251],"ph":[111,211],"ec":[125,255],"full":[120,232],"control":[121,226]}},"returning_VA":{"n":1426,"events":304,"slots":475,"method":"returning","limit":{"temp":165.0,"ph":177.0,"ec":180.0,"full":187.0,"season":163.0,"rate":146.5},"ci":[2.1,-0.4,5.1],"available":2104,"unscored_high":190},"returning_networks":{"n":897,"events":348,"slots":298,"method":"returning","limit":{"ec":194.0,"full":192.0,"ph":193.0,"rate":185.48636363636365,"season":196.0,"temp":194.0},"ci":[-0.3,-2.1,1.4],"available":1577,"unscored_high":236},"returning_LAO":{"n":762,"events":492,"slots":254,"method":"returning","limit":{"temp":247.0,"ph":248.0,"ec":248.0,"full":248.0,"season":247.0,"rate":243.92592592592592},"ci":[0.0,-0.8,4.7],"available":762,"unscored_high":0},"other_networks":{"n":1320,"events":449,"slots":439,"method":"other","limit":{"ec":163.0,"full":167.0,"ph":159.0,"rate":86.49019607843138,"season":167.25,"temp":161.0},"ci":[1.8,-2.9,4.0],"available":1577,"unscored_high":135},"other_LAO":{"n":762,"events":492,"slots":254,"method":"other","limit":{"temp":172.0,"ph":174.0,"ec":153.0,"full":154.0,"season":171.0,"rate":89.72222222222223},"ci":[-7.9,-15.7,-1.6],"available":762,"unscored_high":0}};
+// The shopping tool embeds aggregate tables only. No model is fitted to quotes.
+function showComparison(){
+  const key=$('#sample').value,item=optionsData[key],device=item.method==='device';
+  const rule=$('#costRule');
+  rule.disabled=!device;
+  if(!device)rule.value='limit';
+  const limited=rule.value==='limit',probe=+$('#build').value;
+  const number=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
+  const signed=x=>(x>0?'+':'')+x.toFixed(1);
+  const plural=key.endsWith('_networks');
+  const labels=['All three','pH + temp','EC + temp','Temp only'];
+  const cost=['¥991–1,191','¥721–921','¥731–931','Get quote'];
+  const outcome=name=>limited?[item.limit[name],item.slots]:item[rule.value][name];
+  const title=device?'V8 device simulation':item.method==='returning'?'Local study at repeat sites':'Local study with each area held out';
+  $('#panelInfo').textContent=title+' · '+number(item.events)+' elevated results in '+number(item.n)+' eligible visits.';
+  const target=$('#kitStats');target.replaceChildren();
+  for(const [i,name] of ['full','ph','ec','temp'].entries()){
+    const [caught,slots]=outcome(name);
+    const tr=document.createElement('tr'),th=document.createElement('th'),tag=document.createElement('small');
+    th.scope='row';th.textContent=labels[i];tag.textContent=cost[i];th.append(tag);tr.append(th);
+    for(const n of [caught,item.events-caught,slots-caught,slots]){
+      const cell=document.createElement('td');cell.textContent=number(n);tr.append(cell);
+    }
+    if(i===probe){
+      tr.className='active';
+      const recall=number(100*caught/item.events);
+      $('#selectedResult').textContent=labels[i]+' caught '+number(caught)+' of '+number(item.events)+' elevated results ('+recall+'%). '+
+        'Of '+number(slots)+' follow-ups, '+number(slots-caught)+' were false alerts.';
+    }
+    target.append(tr);
+  }
+  let text=limited?'Each kit gets one follow-up per three eligible visits, rounding down'+(plural?' in each network.':'.'):
+    'Each kit uses its own V8 cutoff, so some kits flag many more visits than others.';
+  if(device){
+    text+=' At sites without a saved profile only the full kit uses coordinates. Without those coordinates, it would catch '+
+       number(outcome('control')[0])+' in '+number(outcome('control')[1])+' follow-ups.';
+  }else{
+    text+=' These models use earlier regional records and season. They run separately from the device. Season with '+
+       (item.method==='returning'?'site history':'only other areas for training')+' caught '+number(item.limit.season)+' without sensors.';
+  }
+  if(limited&&item.ci){
+    const [effect,lo,hi]=item.ci;
+    text+=' The full kit’s change versus pH + temperature was '+signed(effect)+' catches per 100 follow-ups (95% interval '+signed(lo)+' to '+signed(hi)+').';
+  }
+  $('#explainPrice').textContent=text;
+  const skipped=item.available-item.n;
+  $('#priceLimits').textContent=(skipped?number(skipped)+' of '+number(item.available)+' visits did not qualify, including '+number(item.unscored_high)+' elevated results. ':'')+
+     (key.endsWith('_LAO')?'Seven Lao sites only. Keep the device in readings-only mode. ':'')+
+     (limited?'Tied ranks share credit. ':'')+'These are exploratory comparisons. No physical sensor errors were simulated.';
+}
+$('#costRule').onchange=showComparison;
+$('#sample').onchange=showComparison;
+function openComparison(){
+  if(location.hash==='#compare')$('#compare').open=true;
+}
+window.addEventListener('hashchange',openComparison);
+openComparison();
+
+let state={},config='0',inputs=[];
+try{state=JSON.parse(localStorage.getItem(key)||'{}')||{};if(typeof state!=='object')state={}}catch(e){}
+const fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+const slot=i=>config==='0'?i.id:'kit'+config+'_'+i.id;
+function refresh(){let n=0,lo=0,hi=0,checked=0,missingProbe=false;
+ for(const i of inputs){if(i.type==='checkbox'){state[slot(i)]=i.checked;checked+=Number(i.checked);continue}
+ const valid=i.value.trim()!==''&&i.checkValidity();state[slot(i)]=valid?i.value:'';n+=Number(valid);
+ if(!valid&&!i.dataset.lo)missingProbe=true;
+ lo+=valid?+i.value:+i.dataset.lo;hi+=valid?+i.value:+i.dataset.hi}
+ $('#total').textContent=(lo===hi?'¥'+fmt(lo):'¥'+fmt(Math.round(lo))+' – '+fmt(Math.round(hi)))+(missingProbe?' + probe':'');
+ $('#kind').textContent=n===5?'Total of your five quotes. Add shipping and assembly if excluded.':n+' of 5 quoted. Other amounts are estimates using non-Taobao prices and accessory allowances. Shipping and assembly are extra.';
+ $('#progress').textContent=checked+' / 5 checked';
+ state.selectedBuild=config;
+ try{localStorage.setItem(key,JSON.stringify(state))}catch(e){$('#storage').textContent='This browser limits offline storage. Copy your quotes before closing.'}}
+function choose(){
+ config=$('#build').value;
+ $('#sensor').replaceChildren($('#option'+config).content.cloneNode(true));
+ inputs=[...document.querySelectorAll('main input')];
+ for(const i of inputs){if(i.type==='checkbox')i.checked=state[slot(i)]===true;else i.value=state[slot(i)]||'';i.oninput=refresh}
+ $('#kitHelp').textContent=['Use all three readings. The wiring PDF is for this combination probe and board.','Select pH + temp. For supplies, skip the EC standard. Confirm cable colors with the supplied manual.','Select EC K=1 + temp. Skip pH buffers and pH storage solution. Confirm cable colors.','Confirm a water-rated tip. Skip pH and EC supplies. No probe price is included until you enter a quote.'][+config];
+ $('#checks').textContent=['pH, EC, storage and rinse supplies','pH buffers, storage and rinse supplies','EC solution and rinse supplies','Reference temperature check and rinse supplies'][+config];
+ refresh();showComparison();
+}
+$('#build').value=['0','1','2','3'].includes(state.selectedBuild)?state.selectedBuild:'0';
+$('#build').onchange=choose;choose();
+let timer;document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+ const txt=b.dataset.copy;let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const t=document.createElement('textarea'); t.value=txt;b.parentElement.after(t);t.select();try{ok=document.execCommand('copy')}catch(e){}if(ok)t.remove()}
+ $('#notice').textContent=ok?'Copied for Taobao':'Select the text and copy it manually';clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',1900)});
+</script></body></html>

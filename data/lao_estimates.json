@@ -1,0 +1,44 @@
+{
+  "LA-A6": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=102.18112&latitude=19.7601&start=20110101&end=20210531&format=JSON&time-standard=LST",
+    "sha256": "ec5101bc8dae76388b1e280b054a200c0db760f07d417fb9527af7d365b07735",
+    "units": "mm/day",
+    "time": "LST"
+  },
+  "LA-MK_17": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=102.13074&latitude=19.89267&start=20110101&end=20210531&format=JSON&time-standard=LST",
+    "sha256": "3cebfdc162438b194aa391bf4c365a7d0be528d8633bbfa9fb83c2690415276a",
+    "units": "mm/day",
+    "time": "LST"
+  },
+  "LA-NK20": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=102.18336&latitude=19.78602&start=20110101&end=20210531&format=JSON&time-standard=LST",
+    "sha256": "1e69d597f2557622b499040b0e85c77dfd205015435034c2129f3f2b3841b01f",
+    "units": "mm/day",
+    "time": "LST"
+  },
+  "LA-NK26": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=102.21755&latitude=19.75536&start=20110101&end=20210531&format=JSON&time-standard=LST",
+    "sha256": "b1cf0086001802edf6f7915d5bb70cfb2c97457a1e8d26f6d1fed1b5154b7061",
+    "units": "mm/day",
+    "time": "LST"
+  },
+  "LA-NOU_1": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=102.26406&latitude=20.08642&start=20110101&end=20210531&format=JSON&time-standard=LST",
+    "sha256": "d154f6c3913b473704ff71a62eeefb70182c12d9176fc45d3f92d3b3fea741bb",
+    "units": "mm/day",
+    "time": "LST"
+  },
+  "LA-NSE_1": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=102.24728&latitude=19.97931&start=20110101&end=20210531&format=JSON&time-standard=LST",
+    "sha256": "c8116e24a68343cfcebf179094fa5de08cc054c59019167dfa3848082ea544d1",
+    "units": "mm/day",
+    "time": "LST"
+  },
+  "LA-S4": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=102.16912&latitude=19.85262&start=20110101&end=20210531&format=JSON&time-standard=LST",
+    "sha256": "4ef7cbc27a406affc585b358b68927f7d649f606d005efd642055ede7214df4b",
+    "units": "mm/day",
+    "time": "LST"
+  }
+}

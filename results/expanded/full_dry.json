@@ -1,0 +1,17 @@
+{
+  "weights": {
+    "medium:c:300": 0.375,
+    "balanced:r:150": 0.125,
+    "balanced:r:240": 0.5
+  },
+  "cutoff": 0.289,
+  "inputs": [
+    "temp",
+    "ph",
+    "log_ec",
+    "sin",
+    "cos",
+    "hour"
+  ],
+  "n_train": 39882
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Conrad V8.1 ｜ 中文烧录与免焊接线</title>
+<style>
+*{box-sizing:border-box}html{color:#153843;background:#eef3f3;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0}main{margin:auto;width:min(958px,100%);padding:28px 18px 64px}header,.paper{padding:clamp(18px,4vw,32px);border-radius:20px}
+header{background:#103542;color:white}header .id,.id{font:700 12px/1.5 Arial;letter-spacing:1.5px}
+header .id{color:#8dedd6;display:flex;align-items:center;gap:12px}.id{color:#0b736b}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4.2vw,38px);line-height:1.32;margin:13px 0 8px;letter-spacing:-.03em}
+header p{color:#d9eaec}a{color:#00675e;text-underline-offset:4px}
+.paper{margin-top:16px;background:white;border:1px solid #cedddd}h2{font-size:clamp(21px,3vw,27px);line-height:1.45;letter-spacing:-.015em}
+h3{font-size:18px;margin-bottom:4px}p{color:#42616a}strong,b{color:#133c48}label{display:block}button,select,.btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.45;border-radius:10px;cursor:pointer;border:0;min-height:46px;padding:11px 19px}
+button,.btn{background:#007264;color:white;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover:not(:disabled),.btn:hover{background:#00574f}
+button:disabled{background:#dce6e6;color:#51696e;cursor:default}.quiet,a.quiet{background:#e6f1f0;color:#0d5e58}.quiet:hover:not(:disabled){color:white}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ec9a41;outline-offset:3px}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:16px}
+nav button,nav .btn{background:#fff;color:#21424d;border:1px solid #cddcdc;gap:7px}
+nav button[aria-pressed="true"]{color:#fff;background:#153c49;border-color:#153c49}
+nav button:hover:not(:disabled),nav .btn:hover{background:#125c5b;color:white}
+[hidden]{display:none!important}.intro{margin:6px 0 14px}.notice{color:#783e12;background:#fff3de;border-left:4px solid #e6a34c;border-radius:4px 9px 9px 4px;padding:12px 15px;font-size:15px}
+.notice b{color:inherit}select{width:100%;display:block;margin-top:6px;min-width:0;background:white;border:1px solid #93aaae;color:#113a43;padding-left:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin:19px 0 0}.action{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.check{display:flex;gap:10px;align-items:start;margin:14px 0 10px}.check input{width:22px;height:22px;flex:0 0 22px;margin:2px 0;accent-color:#086f62}
+.guide{padding:15px 18px;background:#f0f6f5;border-radius:12px;font-size:15px}.guide strong{display:block;color:#0e605a}
+.guide p+p{margin-top:8px}.guide figure{margin-top:10px}small,footer{color:#536c74;font-size:14px}
+progress{width:100%;height:10px;margin:19px 0 5px;background:#e5efef;border:none;border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e5efef}progress::-webkit-progress-value{background:#058475}
+#status{font-size:16px;font-weight:620;color:#036559;overflow-wrap:anywhere}
+#status[data-error="true"]{color:#963619}
+pre{font:12px/1.6 ui-monospace,Menlo,monospace;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:8px;background:#ecf3f4;color:#284957}
+#events:empty{display:none}details{border-top:1px solid #dbe6e6;margin-top:15px;padding-top:12px}summary{cursor:pointer;color:#245864;font-weight:650}details p{margin-top:8px}
+ol{padding-left:23px;margin:9px 0 0;line-height:1.65}li+li{margin-top:7px}li::marker{color:#06746b;font-weight:bold}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 0 11px}.head a{font-size:14px}
+#wire{scroll-margin-top:15px}
+#diagram{display:block;overflow-x:auto;margin:18px 0 8px}#diagram>svg{display:block;width:100%;min-width:580px}
+.swipe{display:none}.wires{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
+.wires p{background:#f0f6f6;padding:12px 15px;border-radius:10px}.wires b{display:block}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:21px 0 3px}
+figure{margin:0}img{width:100%;height:auto;display:block;border:1px solid #cfdddd;border-radius:10px}figcaption{color:#415f67;font-size:14px;margin-top:5px}
+.ref{margin:18px 0 0;color:#506e72;font-size:14px}.ref a{display:inline-block;margin-right:14px}
+footer{padding:21px 5px}#wire h3{margin-top:19px}.guide svg{max-width:100%}
+.terminal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.terminal figure{background:#eff6f5;padding:12px 8px;text-align:center;border-radius:12px}
+.terminal svg{display:block;width:100%;height:auto;max-width:235px;margin:auto}.terminal figcaption{font-size:15px;color:#19404a}
+@media(max-width:590px){.terminal{grid-template-columns:1fr}.terminal figure{display:flex;align-items:center;text-align:left;gap:10px}.terminal svg{width:42%;margin:0}.terminal figcaption{margin:0}}
+@media print{.terminal{display:none}}
+@media(max-width:680px){main{padding:12px 10px 32px}.grid,.screens,.wires{grid-template-columns:minmax(0,1fr);gap:12px}.grid{margin-top:13px}.paper,header{padding:17px 15px;border-radius:15px}nav{gap:5px}
+nav button,nav .btn{font-size:14px;line-height:1.4;min-height:45px;padding:8px 2px}.id,header .id{font-size:11px;letter-spacing:1px}.action button,.action .btn{flex:auto}.swipe{display:block;font-size:13px;margin:4px 0 7px}.wires{margin-top:12px}
+#diagram{margin-top:6px}.guide{padding:12px 13px}select{padding:10px 4px;font-size:15px}#logsView .guide img{max-width:340px}.head{gap:6px}}
+@media print{html,body,main{background:white;padding:0;margin:0;font-size:12px}header,nav,#usb,footer,#first .screens,#first details,#first .ref,#wire details,.head a,.swipe{display:none}
+.paper{padding:4mm;border:none;margin:0}#diagram>svg{width:100%;min-width:0;max-height:102mm}.notice{font-size:12px}.wires{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.wires p{padding:6px}h2{font-size:20px}h3,#wire h3{font-size:15px;margin-top:8px}#first{padding-top:0}#diagram{overflow:visible}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div class="id"><svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><path d="M3 7 Q10 1 18 6 T33 6 M3 17 Q10 11 18 16 T33 16" fill="none" stroke="#87ebd7" stroke-width="4" stroke-linecap="round"/></svg>CONRAD FIELD　 /　 V8.1</div>
+<h1>先给屏幕写程序，再接探头</h1>
+<p>适用微雪 ESP32-S3-Touch-LCD-4.3B-BOX 与 4.3B。这个文件已内置固件和模型，用电脑上的 Chrome 或 Edge 打开，无需另装 Arduino 或 Python。</p></header>
+<nav aria-label="操作步骤"><button id="installTab" aria-pressed="true">1　写入程序</button><button id="logsTab" aria-pressed="false">2　自检与导出</button><a class="btn" href="#wire">3　接线图 ↓</a></nav>
+<section class="paper" id="usb">
+<div id="installView">
+<h2>用 USB-C 数据线连接电脑和屏幕</h2>
+<p class="intro">在干燥的桌面上操作。拔掉探头、外接电池和 12 V 电源，只保留 USB。关掉占用串口的软件和其他烧录网页。</p>
+<p class="notice"><b>先备份，再安装。</b>连接检查会重启设备。写入会替换原程序和分区表，可能丢失旧数据。请只操作自己的专用开发板。</p>
+<div class="grid"><div>
+<label for="board"><b>按板上实际型号选择</b></label>
+<select id="board"><option value="">选择型号…</option><option value="28141">28141 · 4.3B-BOX（带壳）</option><option value="27848">27848 · 4.3B（裸板）</option></select>
+<div class="action"><button id="connect" disabled>连接并检查</button><button class="quiet" id="disconnect" hidden>断开连接</button></div>
+<div id="step2" hidden><label class="check"><input id="confirm" type="checkbox"><span>已核对 4.3B 型号及 N16R8 配置，已断开探头和外接电源，同意覆盖原程序及分区表。</span></label>
+<button id="flash" disabled>写入并校验</button></div>
+</div>
+<aside class="guide">
+<p><strong>弹出串口列表时</strong>选刚接上屏幕后新增的 USB 串口。Mac 上名称可能包含 <code>usbmodem</code>。不确定就取消，拔插 USB 核对后重选。</p>
+<p><strong>检查通过后</strong>网页只能确认芯片和闪存，屏幕型号及 8 MB OPI PSRAM 要自己核对。勾选确认并写入，等页面显示「写入成功」。</p></aside></div></div>
+<div id="logsView" hidden>
+<h2>屏幕进入 Live 后，运行模型自检</h2>
+<p class="intro">此时仍只连接 USB。屏幕显示 <b>Waiting for probe</b> 很正常，表示还没接探头。自检时可能需要重新选串口。</p>
+<div class="grid"><div>
+<h3>首次安装</h3><p>点击下方按钮，等网页显示 <b>10/10</b>。再点屏幕上的 Replay，试试翻页和触控。历史回放只检查程序。</p>
+<div class="action"><button id="test" disabled>运行模型自检</button></div>
+<h3 style="margin-top:20px">以后备份读数</h3><p>先断开 12 V 和探头，再单独接 USB。屏幕最多保留 32 条记录，建议每次使用后导出。</p>
+<div class="action"><button class="quiet" id="export" disabled>读取记录</button><a id="download" class="btn" hidden>保存 CSV</a></div></div>
+<aside class="guide"><strong>屏幕示例 · Replay</strong><figure><img alt="屏幕的历史样本回放界面" src="@@REPLAY@@"><figcaption>这是模拟屏幕。英文界面保留在设备上。出现错误请先解决，再连接探头。</figcaption></figure></aside></div></div>
+<progress id="progress" value="0" max="100" aria-label="处理进度"></progress>
+<p id="status" role="status">正在检查内置固件…</p><pre id="events"></pre>
+<details><summary>没有串口、连接失败或写完没亮屏？</summary>
+<ol><li>关闭串口监视器，核对 USB-C 数据线能传文件。用电脑 Chrome 或 Edge 直接打开 HTML 文件，避免聊天窗口或系统预览。</li>
+<li>如果无法进入下载模式，确认没有正在写入，断开其他所有线。按住 <b>BOOT</b>，短按并松开 <b>RESET</b>，再松开 BOOT。也可按住 BOOT 后接 USB，待端口出现后松开。重新选择新出现的串口。</li>
+<li>如显示型号不符、设备受保护或闪存容量不符，请停下。写入中途失败可在确认板型后重新进入下载模式，用同一完整文件重试。校验成功却没进入 Live 时短按 RESET。</li></ol></details>
+</section>
+<section id="wire" class="paper">
+<div class="id">03　 /　 RS485　·　K=1</div>
+<div class="head"><h2>四根探头线怎么接</h2><a href="#usb">返回电脑操作 ↑</a></div>
+<p class="notice"><b>先等写入和自检结束，再拔掉 USB，断开全部电源。</b>请老师或技术人员核对端子、线序、保险和极性后再通电。所有接头和电源保持干燥。</p>
+<p class="swipe">左右滑动查看整张图。下方还有对应的文字说明。</p>
+<div id="diagram" tabindex="0" aria-label="双路供电和两根通信线的连接图">@@DIAGRAM@@</div>
+<div class="wires"><p><b>供电分两路</b>用带保护的成品 12 V 稳压直流电源，建议额定 2 A 或以上。一路正接探头棕线、负接黑线。另一路接屏幕 DC 7–36 V 处的正、负端子。</p>
+<p><b>黄接 A，蓝接 B</b>原厂黄线接屏幕 RS485 A，蓝线接 RS485 B。按标签辨认，避开旁边的 CAN。严禁将 12 V 接到 A/B、USB、GPIO、I²C 或 3.7 V 电池口。</p></div>
+<h3>用配套端子免焊固定</h3>
+<p>以下是螺丝端子的侧面示意，金属夹片画成可见，方便看清线头的位置。请先断电。</p>
+<div class="terminal">
+<figure>
+<svg viewBox="0 0 220 100" role="img" aria-label="松开顶部螺丝，夹片与底座之间留出空隙">
+<defs>
+<g id="baseTerm"><rect x="123" y="30" width="80" height="64" rx="6" fill="#acdcd0" stroke="#227870" stroke-width="2"/><path d="M121 55H188V83H121" fill="#fff" stroke="#34666d" stroke-width="2"/><path d="M124 80H188" stroke="#b08139" stroke-width="5"/></g>
+<g id="terminalScrew"><rect x="156" y="20" width="14" height="32" fill="#718a91"/><rect x="144" y="16" width="38" height="9" rx="3" fill="#2a515e"/><rect x="140" y="48" width="46" height="7" fill="#456672" rx="3"/></g>
+<g id="ferrule"><path d="M8 69H99" stroke="#2874ad" stroke-width="11" stroke-linecap="round"/><rect x="105" y="63" width="72" height="12" fill="#8ca2ac" rx="2"/><rect x="95" y="60" width="28" height="18" rx="3" fill="#163f51"/></g>
+</defs>
+<use href="#baseTerm"/><use href="#terminalScrew"/><path d="M194 16Q164 -8 133 16L134 4M133 16H145" fill="none" stroke="#087569" stroke-width="3"/>
+<path d="M15 69H66" stroke="#2874ad" stroke-width="11" stroke-linecap="round"/><rect x="59" y="63" width="43" height="12" rx="2" fill="#8ca2ac"/><rect x="46" y="60" width="21" height="18" rx="3" fill="#163f51"/>
+</svg><figcaption><b>① 松螺丝</b><br>稍微拧松，保留螺丝。</figcaption></figure>
+<figure><svg viewBox="0 0 220 100" role="img" aria-label="线头插入侧面的夹线孔"><use href="#baseTerm"/><use href="#terminalScrew"/><use href="#ferrule"/>
+<path d="M40 37H101L90 27M101 37L90 47" fill="none" stroke="#087569" stroke-width="4" stroke-linecap="round"/></svg>
+<figcaption><b>② 插线头</b><br>金属端头插进夹线孔。</figcaption></figure>
+<figure><svg viewBox="0 0 220 100" role="img" aria-label="拧紧螺丝夹住线并轻拉确认"><use href="#baseTerm"/><use href="#terminalScrew" y="9"/><use href="#ferrule"/>
+<path d="M133 18Q164 -6 194 18L193 6M194 18H182" fill="none" stroke="#087569" stroke-width="3"/>
+<path d="M91 37H30L41 27M30 37L41 47" fill="none" stroke="#087569" stroke-width="4" stroke-linecap="round"/></svg>
+<figcaption><b>③ 拧紧检查</b><br>轻拉不松动，金属不外露。</figcaption></figure>
+</div>
+<ol><li>请卖家配好屏幕的电源和 RS485 端子插头、绝缘分线束及压好冷压端头的线。探头已有四根散线时，无需另外买 0.7 m 公头线。</li>
+<li>如果是螺丝端子，断电后将对应螺丝稍微拧松，把压好端头的线插入夹线孔，再拧紧螺丝。轻拉确认夹牢，金属部分不能外露。若是弹簧端子，按插头说明操作。不要把多根裸线缠在一起。</li>
+<li>只在探头线尾是母头、没有配线且商家确认针脚匹配时，才选公头转四芯散线。转接后的颜色可能改变，请按线序表确认每根线的功能。固定好防拉脱线夹和接线盒。</li></ol>
+<details><summary>发给淘宝客服的配线要求</summary>
+<p>你好，微雪 4.3B-BOX（28141）要接建大仁科 RS-PHEC5-N01-3，K=1。想要免焊接线，请确认是否配齐 DC 电源和 RS485 端子插头。需要 12 V 稳压直流电源配带保险的一分二绝缘线束，一路给屏幕 DC 输入，一路给探头供电，另两根信号线进屏幕 RS485 A/B。请按实物配好端头、标清正负和 A/B，发接头照片及针脚表。探头如需 0.7 米对插线请一并说明。</p></details>
+</section>
+<section class="paper" id="first">
+<div class="id">04　 /　 FIRST READING</div><div class="head"><h2>第一次读数</h2><a href="#wire">回到接线图 ↑</a></div>
+<p>确认 USB 已拔掉、接线已经复核，仅用 12 V 供电。屏幕可独立运行。以后每次接 USB 前，先断开 12 V 和探头。</p>
+<ol><li>点屏幕 <b>Setup → Probe profile</b>，轻点切换到 <b>Combo K=1</b>，在 <b>Local date and time</b> 设当地时间。输入 12 位数字，依次是四位年份、两位月、日、时、分。</li>
+<li>点 <b>Check</b> 检查水温、pH 和 25 °C 电导率。请老师按探头说明书用独立参考值核对。课堂试机只用清洁自来水，仅将说明书允许的探头部分浸入，按厂家要求等待稳定。</li>
+<li>保留 <b>Readings only</b>，点 <b>Live</b>，稳定后按 <b>Save</b>，再到 <b>Log</b> 确认。探头不能直接检测大肠杆菌，读数不能判定水能否饮用。用后按说明书清洁并湿存 pH 电极。</li></ol>
+<div class="screens"><figure><img src="@@SETUP@@" alt="Setup 屏幕左上选探头，右上设时间"><figcaption>模拟界面 · 左上选探头，右上设时间。</figcaption></figure>
+<figure><img src="@@CHECK@@" alt="Check 显示三项读数及重新检查按钮"><figcaption>模拟界面 · Check 里的示例数值不能作为校准标准。</figcaption></figure></div>
+<details><summary>接好探头却读不到数据？</summary>
+<p><b>Waiting for probe</b>　断电后核对探头供电、A/B 与实际线序，让卖家确认 Modbus RTU，地址 01，4800 波特，8N1。</p>
+<p><b>Enable auto temp</b> 或 <b>Check K=1 setting</b>　让卖家确认实测水温、自动温补（0x0060 = 0）、温补系数 0.02、EC25 和 K=1。固件只读，不会改写探头参数。</p>
+<p><b>Outside range</b>　该版本接受水温 0–45 °C、pH 2–12、电导率 1 至小于 2,000 µS/cm。若读数差十倍，请先核对寄存器倍率，不要直接使用。</p></details>
+<div class="ref"><a href="https://docs.waveshare.net/ESP32-S3-Touch-LCD-4.3B/" target="_blank" rel="noreferrer">微雪接口图（3、13、16）↗</a><a href="@@MANUAL@@#page=6" target="_blank" rel="noreferrer">建大仁科手册第 6 页 ↗</a><a href="https://www.rkckth.com/product/qbcp/4832.html?id=214" target="_blank" rel="noreferrer">探头官网 ↗</a></div>
+</section>
+<footer>Conrad Field V8.1　·　固件 @@BUILD@@　·　离线操作，外部说明书需联网。软件经模拟测试，实物接线及性能待验证。
+<details><summary>开源软件与许可</summary>@@NOTICES@@</details></footer>
+</main>
+@@APP@@

@@ -1,0 +1,13 @@
+cohort,weather,model,n,any_corner_change
+archive,dry,full,1511,437
+archive,dry,route,1511,207
+archive,wet,full,1511,275
+archive,wet,route,1511,136
+transfer,dry,full,631,201
+transfer,dry,route,631,162
+transfer,wet,full,631,128
+transfer,wet,route,631,100
+regional_test,dry,full,534,141
+regional_test,dry,route,534,106
+regional_test,wet,full,534,105
+regional_test,wet,route,534,70

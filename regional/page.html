@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Conrad Field · Regional validation</title>
+<style>@@CSS@@
+.top a{color:#9eebdc;font-size:14px}
+.mini{font-weight:600;color:#127469}
+input[type=file]{text-overflow:ellipsis;cursor:pointer}
+input::file-selector-button{background:#dceaea;color:var(--navy);padding:7px 12px;border:0;border-radius:6px;margin-right:10px;font:inherit;font-size:14px;cursor:pointer}
+pre{font:14px/1.6 ui-monospace,monospace;background:#eaf3f3;padding:14px 16px;border-radius:9px;white-space:pre;overflow:auto}
+code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+#message[data-error=true],#fromMsg[data-error=true]{color:#893713;font-weight:630}
+#message{overflow-wrap:anywhere}
+.dark .bigNumber{color:var(--gold);margin-top:15px}
+.dark .bigNumber small{display:block;margin-top:8px}
+#tool{align-items:stretch}
+#summary{margin-top:10px}
+.stack{margin-top:14px}li{margin-bottom:9px}ol{padding-left:20px}
+@media(max-width:630px){#tool .inline.equal{display:grid;grid-template-columns:1fr}.top{justify-content:space-between}.mark{font-size:18px}.top a{font-size:13px}.top{padding:15px 0}}
+.samples{display:flex;gap:10px;margin:15px 0}
+.samples button{padding:10px 14px;background:#edf5f5;color:#2a4d5a;flex:1}
+.samples button[aria-pressed=true]{background:#143543;color:#fff}
+#slots .bar{display:block;padding:12px 0}
+#slots .bar>div{display:flex;gap:12px;font-size:15px;align-items:center;justify-content:space-between}
+#slots .bar b{font-size:16px}
+#slots .bar>div span{font-size:14px;color:var(--dim)}
+#slots .rail{background:#f7e7cf;border-radius:7px;margin:8px 0 0;height:17px;overflow:hidden}
+#slots .rail i{display:block;background:#587e8d;height:100%}
+#slots .bar:last-child i{background:#00796d}
+#quotaCard{border-top:1px solid var(--edge);margin-top:22px;padding-top:25px}
+#quotaCard .spread{align-items:center}#quotaCard select{min-width:152px}
+#quotaResult{font-size:18px;font-weight:640;color:#163747}
+#capCases,#quotaNote{color:var(--dim);font-size:14px}
+br.mobile{display:none}
+@media(max-width:550px){#slots .bar>div{flex-wrap:wrap;gap:2px}br.mobile{display:block}#quotaCard .spread label{width:100%}}
+#transfer{scroll-margin-top:16px}#transfer h3{line-height:1.34;font-size:19px;letter-spacing:-.016em}
+#areaNote[data-error=true]{color:#8b3b15}#areaUpload{margin-top:12px}
+.chooser{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+@media(max-width:600px){.chooser{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap top"><div class="mark"><svg viewBox="0 0 40 30" width="36" height="28" aria-hidden="true"><path d="M3 9L13 4L28 11L37 6" stroke="#79e0cc"/><path d="M3 21L13 16L28 23L37 18" stroke="white"/></svg>Conrad Field <small>V8</small></div>
+<a href="../Conrad%20V8.html">Open demo ↗</a><span class="local">Offline</span></div></header>
+<main class="wrap">
+<div class="headline"><div><div class="over">LOCAL VALIDATION　/　RESEARCH</div><h1>Do the sensors add value here?</h1>
+<p>Use earlier paired records to learn each station’s baseline. Compare three approaches on later dates, without sending your data anywhere. <a href="#transfer">Try a watershed with no history ↗</a></p></div></div>
+<noscript>Open the local file in a browser with JavaScript enabled.</noscript>
+<div class="grid" id="tool">
+<article class="paper"><h2>Choose a region’s records</h2><div class="samples"><button id="sample" aria-pressed="true">Laos example</button><button id="virginia" aria-pressed="false">Virginia example</button></div>
+<p class="muted" id="info">The supplied example uses 1,252 earlier and later visits at seven recurring Lao stations.</p>
+<label>Matched historical CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+<div class="inline equal stack"><label>First test year<input type="number" id="year" min="1902" max="2099" step="1" value="2018"></label>
+<label>Local history<select id="policy"><option value="frozen">Fixed at start</option><option value="annual">Yearly</option></select></label>
+<label>Shared cutoff<select id="cut"><option value="0.5">0.50</option><option value="0.35">0.35</option></select></label></div>
+<p id="message" class="muted" role="status"></p>
+<button id="run">Test on later visits</button></article>
+<article class="dark" id="comparison" aria-live="polite">
+<div class="over" id="kind">LAOS　/　EXAMPLE</div><h2 id="summary">Later visits</h2>
+<div id="gain" class="bigNumber"></div><p id="delta"></p><p id="coverage"></p></article>
+</div>
+<article class="paper" id="output">
+<div class="spread"><h2>Compare the same visits</h2><button class="link" id="save">Save summary CSV ↓</button></div>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Approach</th><th>Caught</th><th>Missed</th><th>False alerts</th><th>Correctly below</th><th>Accuracy</th><th>Recall</th><th>Precision</th><th>Brier ↓</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="reading"></p>
+<details><summary>How to read this comparison</summary>
+<p>All models use only earlier results from this region. The history baseline uses a weighted fraction above the project benchmark at that station. The next model adds annual and half-year cycles. The third adds temperature, pH and log conductivity relative to each station’s earlier levels. It does not use U.S. geography, rainfall, sample time or the U.S. device model.</p>
+<p>The benchmark is strictly above 235 reported E. coli per 100 mL for a comparable research exercise. A higher recall catches more elevated results. Precision is the fraction of flags that were elevated. A lower Brier score means a smaller average squared gap between the estimated score and the observed zero or one. A dash means no denominator.</p>
+<p>The primary cutoff is 0.50. The 0.35 option explores alert workload. Choose a rule before examining held-out results. A single retrospective comparison cannot select a deployment threshold. It cannot establish performance at new stations.</p>
+<p>The fit uses at most 12 earlier years through December 17 of the year preceding the first test year. Older results lose half their weight every six years. Annual mode re-fits at each new January with prior years only. Use it only if earlier results would actually have been available. All station histories need three earlier in-range visits at minimum for this software comparison. A much larger independent sample is needed for validation.</p></details>
+<div id="quotaCard">
+<div class="spread"><div><div class="over">Second comparison　/　Same workload</div>
+<h2>Which approach catches more?</h2></div>
+<label>Follow-up limit<select id="fraction">
+<option value="6">1 in 6 visits</option><option value="3" selected>1 in 3 visits</option><option value="2">1 in 2 visits</option></select></label></div>
+<p id="quotaResult" aria-live="polite"></p>
+<div id="slots"></div>
+<p id="quotaNote"></p>
+<details><summary>Check each quarter and month at one in three</summary>
+<p>Each quarter combines the same three calendar months across years. The final row sets a separate limit for each year and month. Rounding down separately can reduce available slots.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Window</th><th>Elevated</th><th>Slots</th><th>History caught</th><th>+ season</th><th>+ sensors</th></tr></thead>
+<tbody id="quarterRows"></tbody></table></div></details>
+<p id="capCases"></p>
+<button id="saveCapacity" class="link">Save workload comparison CSV ↓</button>
+</div>
+</article>
+<article class="paper" id="transfer">
+<div class="over">New locations　/　Separate experiment</div><h2>Can a team start in a new watershed?</h2>
+<p>Test a harder case. For each area, train only on earlier records from <strong>other</strong> areas in that network. Compare season alone with season plus temperature, pH and conductivity. This panel has its own records and controls.</p>
+<div class="chooser">
+<label>Monitoring records<select id="areaSource"><option value="FL">Florida</option><option value="AZ">Arizona</option><option value="IN">Indiana</option><option value="MN">Minnesota</option><option value="LAO">Laos</option><option value="local">My eight-column file</option></select></label>
+<label>First test year<input id="areaYear" type="number" min="1902" max="2099" step="1" value="2025"></label>
+<button id="areaRun">Compare areas</button>
+</div>
+<div id="areaUpload" hidden><label>Paired records with area IDs<input id="areaFile" type="file" accept=".csv,text/csv"></label>
+<p class="explain">Use one reporting network with a consistent E. coli method. Fill the same seven columns as the returning-site test, plus <b>area</b>. Give all sites in one catchment the same code. Keep a site in one area throughout.</p></div>
+<p class="muted" id="areaNote" role="status"></p>
+<div id="areaResults" hidden>
+<h3 id="areaHeadline"></h3><p id="areaCoverage"></p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Comparison</th><th>Visits</th><th>Elevated</th><th>Slots</th><th>Season caught</th><th>+ sensors caught</th><th>+ sensors missed</th><th>+ sensors false alerts</th></tr></thead>
+<tbody id="areaBody"></tbody></table></div>
+<p class="muted">Read across each row. The second row applies the same ranking with a separate budget for each area. The final row uses a station’s own history and may cover different visits. Fractional counts share credit when scores tie. No historical ranking can set a live cutoff.</p>
+<p id="areaRead"></p>
+<button id="areaSave" class="link">Save area results ↓</button>
+</div>
+<details><summary>What happened in four additional U.S. networks?</summary>
+<p>Among 1,320 eligible visits, the season-only approach caught 167.25 elevated results in 439 follow-ups. Adding sensors caught 167, missing 282 of 449. A paired 95% interval for the change was −5.4 to +3.3 per 100 follow-ups. With separate limits by basin, the sensor model caught 161 compared with about 168 for season alone.</p>
+<p>All four agency files use 2013–24 records for the earlier period and 2025–26 for evaluation. The example files apply the instrument limits and simulate register resolution. All 1,577 later visits, including exclusions, remain in the full study. See the <a href="Markets.html#networks">four-state comparison</a> and <a href="Model.html">methods</a>.</p></details>
+<details><summary>How are these groups held out?</summary><p>Choose a split before seeing results. Each target area is removed from the earlier data. The remaining areas need at least 30 prior in-range visits, three stations and two distinct areas. One local intercept and shared slopes are refit from up to 12 prior years through December 17 of the preceding year. The two fits use the seasonal and sensor features of the main comparison. There is no U.S. location or time-of-day input.</p>
+<p>Allow one follow-up in three and round down, once across all later visits in a network and again separately by area. Different training areas can change the baseline, so compare both rows. The last row reuses the original local method on sites with at least three earlier in-range records. Local files are restricted to 6 MB and 1.6 million combinations of prior visits and test areas for browser speed.</p></details>
+<div class="inline"><button id="areaDownload" class="link">Save selected example ↓</button><button id="areaTemplate" class="link">Save eight-column template ↓</button></div>
+</article>
+<div class="grid">
+<article class="paper"><div class="over">01　/　DATA PREPARATION</div><h2>Make a paired file</h2>
+<p><a href="Pilot.html">Running a pilot?</a> Combine overlapping backups and check your planned visits before you prepare the paired file.</p>
+<p>Start with the empty seven-column template, or select an export from the <a href="USB.html">USB reader</a>. A device export creates a draft with empty lab columns.</p>
+<button id="blank" class="secondary">Empty template ↓</button>
+<label class="stack">Optional V8 device log<input id="log" type="file" accept=".csv,text/csv"></label><p class="muted" id="fromMsg" role="status">Use an exact station code, or choose Local tag in firmware. Only complete meter sets with site IDs can be paired.</p><button class="secondary" id="draft" hidden>Download draft ↓</button>
+</article>
+<article class="paper"><div class="over">02　/　CHECK THE RECORDS</div><h2>Keep the comparison fair</h2>
+<ol>
+<li>Use one region and one consistent lab method. Include both flagged and unflagged visits. Keep the original visit IDs and local timestamps in a separate record.</li>
+<li>Ask the monitoring partner to match the same location, visit and time. Use verified reports only. Resolve duplicate station-days by a rule fixed in advance, independent of the lab result.</li>
+<li>Fill the two lab columns for confirmed pairs. Leave censored or unpaired counts out of this exact-value audit and report how many were omitted. Never use a blank or a zero as a substitute.</li>
+<li>Keep one row per station-day, save as a UTF-8 CSV, and select it above. Do not include personal data. Retain a separate untouched evaluation period.</li>
+</ol></article>
+</div>
+<article class="paper"><h2>File format</h2><pre id="schema"></pre>
+<p>Use a consistent text ID starting with a letter or digit. Use the local visit date as YYYY-MM-DD. Enter water temperature in °C, pH, and conductance normalized to 25 °C in µS/cm. Do not substitute TDS or salinity. The final columns are the independently reported E. coli count and <code>MPN/100ML</code> or <code>CFU/100ML</code>. Use one unit and a consistent method per file.</p>
+<p>Rows beyond 0–45 °C, pH 2–12, or 1 to less than 2,000 µS/cm are excluded from the fitted models. The audit reports the number of skipped later visits. Select files up to 50,000 records and 6 MB. This browser does not save your file after the tab closes.</p>
+<aside class="care"><b>Historical evaluation only.</b> This page never enables live alerts or changes the device. Use readings-only mode outside confirmed U.S. research sites. No output determines water safety or replaces official testing.</aside></article>
+<article class="paper"><h2>About the Virginia example</h2>
+<p>From the U.S. <a href="https://www.waterqualitydata.us/" target="_blank" rel="noreferrer">Water Quality Portal</a>. We reserved new station IDs for this check and fixed the comparison before getting their 2025–26 measurements. Same-time field and E. coli records have separate activity IDs. Only CFU/100 mL was retained. This is an archive study, independent of any partner pilot.</p>
+<p>The example includes 3,372 earlier and 2,027 later in-range visits rounded to register resolution. Another 77 later visits, six of them elevated, were excluded before making the file. At the original split, 1,426 of all 2,104 later visits had both usable readings and enough prior history. Of 494 total elevated results, 190 were outside this comparison.</p>
+<button class="secondary" id="downloadVA">Download Virginia example CSV ↓</button>
+</article>
+<article class="paper"><h2>About the Laos example</h2>
+<p>Adapted from Ribolzi and colleagues, IRD DataSuds, <a href="https://doi.org/10.23708/1YZQHH" target="_blank" rel="noreferrer">10.23708/1YZQHH</a> and <a href="https://doi.org/10.23708/EWOYNK" target="_blank" rel="noreferrer">10.23708/EWOYNK</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Columns were renamed, dates normalized and the first complete in-range station-day retained. One-off surveys are excluded. See <a href="https://essd.copernicus.org/articles/14/2883/2022/" target="_blank" rel="noreferrer">Boithias et al. (2022)</a>. Local conductivity conventions and methods may differ from the device. The example is a sensitivity study.</p>
+<button class="secondary" id="download">Download Laos example CSV ↓</button>
+</article>
+<footer><span>Conrad Field　/　Regional research</span><a href="Markets.html">Pilot brief ↗</a></footer>
+</main>
+<script>
+@@AUDIT@@
+const sampleCSV=@@EXAMPLE@@;
+const virginiaCSV=@@USFILE@@;
+const deviceHeader=@@HEADER@@;
+@@UI@@
+const areaSources=@@AREAS@@;
+@@AREA_UI@@
+</script></body></html>

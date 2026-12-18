@@ -1,0 +1,10 @@
+policy,agency,prior,prior_sites,later,valid,total_sites,eligible,reports_high,excluded_high,sites,clusters
+other,AZ,101,34,263,233,87,233,42,9,83,17
+other,FL,2869,30,520,487,96,487,132,5,93,46
+other,IN,777,19,539,528,72,345,285,121,58,8
+other,MN,2591,83,255,255,36,255,125,0,36,14
+other,LAO,483,7,762,762,7,762,492,0,7,7
+returning,AZ,101,34,263,233,87,56,42,31,11,4
+returning,FL,2869,30,520,487,96,424,132,22,30,27
+returning,IN,777,19,539,528,72,183,285,168,14,2
+returning,MN,2591,83,255,255,36,234,125,15,34,13

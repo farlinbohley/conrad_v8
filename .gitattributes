@@ -1,0 +1,2 @@
+# Preserve the exact bytes used by the project's SHA-256 checks on all platforms.
+* -text
